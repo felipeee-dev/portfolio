@@ -1,0 +1,68 @@
+# Segredos e chaves (nunca versionar)
+.env
+.env.*
+!.env.example
+!.env.sample
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.crt
+*.cer
+id_rsa
+id_rsa.*
+id_ed25519
+id_ed25519.*
+*.ppk
+.npmrc
+.netrc
+.pypirc
+.aws/
+.ssh/
+.gnupg/
+.vercel
+.netlify
+secrets/
+secret*.json
+credentials*.json
+service-account*.json
+*-credentials.json
+*.secret
+*.secrets
+.secrets
+
+# Impeccable (config pessoal da máquina)
+.impeccable/config.local.json
+.impeccable/hook.cache.json
+
+# Dependências e build (Next.js)
+node_modules/
+.next/
+out/
+build/
+dist/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Remotion
+out/
+.remotion/
+
+# Sistema e editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+*.swp
+.vscode/*
+!.vscode/extensions.json
