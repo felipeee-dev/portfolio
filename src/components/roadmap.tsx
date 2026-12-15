@@ -187,7 +187,9 @@ export function Roadmap3D({ steps, here }: { steps: Steps; here: string }) {
             {/* marcas no chão */}
             {NODES.map((n, i) => (
               <g key={i} className="roadmap-node">
-                <ellipse cx={n.x} cy={n.y} rx="30" ry="30" fill="#fff" fillOpacity="0.05" />
+                {/* clareira: a trilha para antes do marcador e não cruza o pino */}
+                <circle cx={n.x} cy={n.y} r="30" fill="#0a0a0c" />
+                <circle cx={n.x} cy={n.y} r="30" fill="#fff" fillOpacity="0.04" stroke="#fff" strokeOpacity="0.12" />
                 <circle cx={n.x} cy={n.y} r="16" fill="none" stroke="#fff" strokeOpacity={i === last ? 0.9 : 0.45} strokeWidth="1.5" strokeDasharray={i === last ? undefined : "3 3"} />
                 <path d={`M ${n.x - 6} ${n.y} H ${n.x + 6} M ${n.x} ${n.y - 6} V ${n.y + 6}`} stroke="#fff" strokeOpacity="0.8" />
                 <circle cx={n.x} cy={n.y} r="16" fill="none" stroke="#fff" strokeOpacity="0.5" className="roadmap-ping" />

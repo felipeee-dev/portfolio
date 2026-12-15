@@ -59,6 +59,8 @@ export function Focus({
   const containerRef = useRef<HTMLDivElement | null>(null);
   const wordElements = useRef<(HTMLSpanElement | null)[]>([]);
   const [currentIndex, setCurrentIndex] = useState(0);
+  // Ao terminar (sem loop), todas as palavras ficam nítidas e a moldura abraça a frase.
+  const [revealed, setRevealed] = useState(false);
   const [focusRect, setFocusRect] = useState({ x: 0, y: 0, width: 0, height: 0 });
   const wordCount = useLiveRef(words.length);
   const onCompleteRef = useLiveRef(onComplete);
@@ -78,7 +80,15 @@ export function Focus({
       const container = containerRef.current;
       if (!wordEl || !container) return;
       const parentRect = container.getBoundingClientRect();
-      const wordRect = wordEl.getBoundingClientRect();
+      let wordRect: { left: number; top: number; width: number; height: number } = wordEl.getBoundingClientRect();
+      if (revealed) {
+        const rects = wordElements.current.filter(Boolean).map((el) => el!.getBoundingClientRect());
+        const left = Math.min(...rects.map((r) => r.left));
+        const top = Math.min(...rects.map((r) => r.top));
+        const right = Math.max(...rects.map((r) => r.right));
+        const bottom = Math.max(...rects.map((r) => r.bottom));
+        wordRect = { left, top, width: right - left, height: bottom - top };
+      }
       setFocusRect({
         x: wordRect.left - parentRect.left,
         y: wordRect.top - parentRect.top,
@@ -89,7 +99,7 @@ export function Focus({
     measure();
     window.addEventListener("resize", measure);
     return () => window.removeEventListener("resize", measure);
-  }, [currentIndex]);
+  }, [currentIndex, revealed]);
 
   // Os tempos são lidos uma vez, na montagem (como no original).
   const startupRef = useRef({ manualMode, animationDuration, pauseBetweenAnimations, loop });
@@ -101,6 +111,7 @@ export function Focus({
     const id = setInterval(() => {
       if (!loop && index >= wordCount.current - 1) {
         clearInterval(id);
+        setRevealed(true);
         onCompleteRef.current?.();
         return;
       }
@@ -119,10 +130,10 @@ export function Focus({
           ref={(node) => {
             wordElements.current[index] = node;
           }}
-          className={cn("focus-word", manualMode && "manual", index === currentIndex && !manualMode && "active")}
+          className={cn("focus-word", manualMode && "manual", (revealed || index === currentIndex) && !manualMode && "active")}
           style={
             {
-              filter: index === currentIndex ? "blur(0px)" : `blur(${blurAmount}px)`,
+              filter: revealed || index === currentIndex ? "blur(0px)" : `blur(${blurAmount}px)`,
               "--focus-duration": `${animationDuration}s`,
               "--border-color": borderColor,
             } as CSSProperties

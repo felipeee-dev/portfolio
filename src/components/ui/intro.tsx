@@ -29,13 +29,12 @@ function pickQuote(quotes: Quote[]): number {
   return i;
 }
 
-// Frases curtas ("Pense!") ficam na tela pelo menos este tempo.
-const MIN_QUOTE_MS = 1400;
+// Depois da última palavra, a frase inteira fica nítida por este tempo.
+const REVEAL_MS = 2500;
 
 export function Intro({ quotes, skip }: { quotes: Quote[]; skip: string }) {
   const [phase, setPhase] = useState<Phase>("quote");
   const [index, setIndex] = useState<number | null>(null);
-  const startedAt = useRef(0);
   const timers = useRef<number[]>([]);
 
   const later = (fn: () => void, ms: number) => {
@@ -66,7 +65,6 @@ export function Intro({ quotes, skip }: { quotes: Quote[]; skip: string }) {
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
     root.classList.add("intro-lock");
     setIndex(pickQuote(quotes));
-    startedAt.current = performance.now();
     return () => {
       root.classList.remove("intro-lock");
       timers.current.forEach(clearTimeout);
@@ -80,12 +78,12 @@ export function Intro({ quotes, skip }: { quotes: Quote[]; skip: string }) {
     }
   }, [phase]);
 
+  // Frase completa e nítida por 2,5 s, depois o logo.
   const onQuoteDone = useCallback(() => {
-    const wait = Math.max(0, MIN_QUOTE_MS - (performance.now() - startedAt.current));
     later(() => {
       setPhase("logo");
       later(finish, 1400);
-    }, wait);
+    }, REVEAL_MS);
   }, [finish]);
 
   if (phase === "done") return null;
@@ -103,8 +101,8 @@ export function Intro({ quotes, skip }: { quotes: Quote[]; skip: string }) {
           onComplete={onQuoteDone}
           blurAmount={6}
           borderColor="#ffffff"
-          animationDuration={0.18}
-          pauseBetweenAnimations={0.15}
+          animationDuration={0.12}
+          pauseBetweenAnimations={0.08}
           className="intro-focus px-6 text-[2rem] font-semibold leading-tight tracking-tight sm:text-5xl lg:text-6xl"
         />
         <p className="mt-10 font-mono text-xs uppercase tracking-[0.35em] text-muted sm:text-sm">— {current.author}</p>

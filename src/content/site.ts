@@ -1313,12 +1313,91 @@ const faq: Record<Locale, { eyebrow: string; title: string; subtitle: string; to
   },
 };
 
-export const sectionIds = ["inicio", "sobre-mim", "premios", "manifesto", "sobre", "servicos", "prazo", "projetos", "stack", "processo", "proximos-passos", "contratacao", "faq", "contato"] as const;
-const sectionTabs: Record<Locale, string[]> = {
-  pt: ["Início", "Sobre mim", "Prêmios", "Manifesto", "Habilidades", "Serviços", "Prazo", "Projetos", "Stack", "Processo", "Próximos passos", "Contratação", "FAQ", "Contato"],
-  en: ["Home", "About me", "Awards", "Manifesto", "Skills", "Services", "Timing", "Projects", "Stack", "Process", "Next steps", "Hiring", "FAQ", "Contact"],
-  es: ["Inicio", "Sobre mí", "Premios", "Manifiesto", "Habilidades", "Servicios", "Plazo", "Proyectos", "Stack", "Proceso", "Próximos pasos", "Contratación", "FAQ", "Contacto"],
-  fr: ["Accueil", "Qui suis-je", "Prix", "Manifeste", "Compétences", "Services", "Délais", "Projets", "Stack", "Méthode", "Prochaines étapes", "Collaboration", "FAQ", "Contact"],
+// Ordem das seções na página (a barra de abas segue esta ordem).
+export const sectionIds = ["inicio", "servicos", "projetos", "exemplos", "premios", "contato", "processo", "prazo", "stack", "contratacao", "sobre-mim", "sobre", "manifesto", "proximos-passos", "faq"] as const;
+type SectionId = (typeof sectionIds)[number];
+const sectionLabels: Record<Locale, Record<SectionId, string>> = {
+  pt: { inicio: "Início", servicos: "Serviços", projetos: "Projetos", exemplos: "Exemplos", premios: "Prêmios", contato: "Orçamento", processo: "Processo", prazo: "Prazo", stack: "Stack", contratacao: "Contratação", "sobre-mim": "Sobre mim", sobre: "Habilidades", manifesto: "Manifesto", "proximos-passos": "Próximos passos", faq: "FAQ" },
+  en: { inicio: "Home", servicos: "Services", projetos: "Projects", exemplos: "Examples", premios: "Awards", contato: "Quote", processo: "Process", prazo: "Timing", stack: "Stack", contratacao: "Hiring", "sobre-mim": "About me", sobre: "Skills", manifesto: "Manifesto", "proximos-passos": "Next steps", faq: "FAQ" },
+  es: { inicio: "Inicio", servicos: "Servicios", projetos: "Proyectos", exemplos: "Ejemplos", premios: "Premios", contato: "Presupuesto", processo: "Proceso", prazo: "Plazo", stack: "Stack", contratacao: "Contratación", "sobre-mim": "Sobre mí", sobre: "Habilidades", manifesto: "Manifiesto", "proximos-passos": "Próximos pasos", faq: "FAQ" },
+  fr: { inicio: "Accueil", servicos: "Services", projetos: "Projets", exemplos: "Exemples", premios: "Prix", contato: "Devis", processo: "Méthode", prazo: "Délais", stack: "Stack", contratacao: "Collaboration", "sobre-mim": "Qui suis-je", sobre: "Compétences", manifesto: "Manifeste", "proximos-passos": "Prochaines étapes", faq: "FAQ" },
+};
+const sectionTabs = (locale: Locale) => sectionIds.map((id) => sectionLabels[locale][id]);
+
+type ExampleStep = { title: string; description: string; log: string };
+const examples: Record<Locale, { eyebrow: string; title: string; subtitle: string; demo: string; file: string; live: string; play: string; pause: string; form: { name: string; company: string; email: string; phone: string; submit: string }; message: string; steps: ExampleStep[] }> = {
+  pt: {
+    eyebrow: "Exemplos",
+    title: "Um lead, do formulário ao WhatsApp",
+    subtitle: "Um exemplo do tipo de automação que eu construo. Acompanhe cada etapa acontecendo ou clique para navegar.",
+    demo: "dados fictícios",
+    file: "novo-lead.workflow",
+    live: "ao vivo",
+    play: "Reproduzir",
+    pause: "Pausar",
+    form: { name: "Nome", company: "Empresa", email: "E-mail", phone: "WhatsApp", submit: "Enviar" },
+    message: "Olá, Ana! Recebi seu pedido de orçamento para a Café Aurora. Amanhã às 10h te chamo para entender o projeto. 👋",
+    steps: [
+      { title: "Lead recebido", description: "O cliente preenche o formulário do site e o fluxo começa na hora.", log: "lead recebido via formulário" },
+      { title: "Validado e enriquecido", description: "E-mail e telefone conferidos, e os dados da empresa completados automaticamente.", log: "dados validados e enriquecidos" },
+      { title: "Registrado no banco", description: "O lead entra no banco de dados, pronto para o CRM, os relatórios e o time.", log: "registro salvo no banco" },
+      { title: "Mensagem enviada", description: "Em segundos, o cliente recebe uma mensagem personalizada no WhatsApp.", log: "mensagem enviada ao cliente" },
+    ],
+  },
+  en: {
+    eyebrow: "Examples",
+    title: "One lead, from form to WhatsApp",
+    subtitle: "An example of the kind of automation I build. Watch each step happen, or click to explore.",
+    demo: "sample data",
+    file: "new-lead.workflow",
+    live: "live",
+    play: "Play",
+    pause: "Pause",
+    form: { name: "Name", company: "Company", email: "Email", phone: "WhatsApp", submit: "Send" },
+    message: "Hi Ana! I got your quote request for Café Aurora. I'll call you tomorrow at 10am to understand the project. 👋",
+    steps: [
+      { title: "Lead received", description: "The client fills in the website form and the flow starts right away.", log: "lead received from form" },
+      { title: "Validated and enriched", description: "Email and phone checked, and company data filled in automatically.", log: "data validated and enriched" },
+      { title: "Saved to the database", description: "The lead lands in the database, ready for the CRM, reports and the team.", log: "record saved to database" },
+      { title: "Message sent", description: "Within seconds, the client gets a personalized WhatsApp message.", log: "message sent to client" },
+    ],
+  },
+  es: {
+    eyebrow: "Ejemplos",
+    title: "Un lead, del formulario a WhatsApp",
+    subtitle: "Un ejemplo del tipo de automatización que construyo. Mira cada etapa en acción o haz clic para navegar.",
+    demo: "datos ficticios",
+    file: "nuevo-lead.workflow",
+    live: "en vivo",
+    play: "Reproducir",
+    pause: "Pausar",
+    form: { name: "Nombre", company: "Empresa", email: "Correo", phone: "WhatsApp", submit: "Enviar" },
+    message: "¡Hola, Ana! Recibí tu solicitud de presupuesto para Café Aurora. Mañana a las 10h te llamo para entender el proyecto. 👋",
+    steps: [
+      { title: "Lead recibido", description: "El cliente completa el formulario del sitio y el flujo empieza al instante.", log: "lead recibido por formulario" },
+      { title: "Validado y enriquecido", description: "Correo y teléfono verificados, y los datos de la empresa completados automáticamente.", log: "datos validados y enriquecidos" },
+      { title: "Guardado en la base", description: "El lead entra en la base de datos, listo para el CRM, los reportes y el equipo.", log: "registro guardado en la base" },
+      { title: "Mensaje enviado", description: "En segundos, el cliente recibe un mensaje personalizado por WhatsApp.", log: "mensaje enviado al cliente" },
+    ],
+  },
+  fr: {
+    eyebrow: "Exemples",
+    title: "Un prospect, du formulaire à WhatsApp",
+    subtitle: "Un exemple du type d'automatisation que je construis. Suivez chaque étape ou cliquez pour naviguer.",
+    demo: "données fictives",
+    file: "nouveau-lead.workflow",
+    live: "en direct",
+    play: "Lire",
+    pause: "Pause",
+    form: { name: "Nom", company: "Entreprise", email: "E-mail", phone: "WhatsApp", submit: "Envoyer" },
+    message: "Bonjour Ana ! J'ai bien reçu votre demande de devis pour Café Aurora. Je vous appelle demain à 10h pour parler du projet. 👋",
+    steps: [
+      { title: "Prospect reçu", description: "Le client remplit le formulaire du site et le flux démarre aussitôt.", log: "prospect reçu via le formulaire" },
+      { title: "Validé et enrichi", description: "E-mail et téléphone vérifiés, données de l'entreprise complétées automatiquement.", log: "données validées et enrichies" },
+      { title: "Enregistré en base", description: "Le prospect arrive dans la base de données, prêt pour le CRM, les rapports et l'équipe.", log: "enregistrement sauvegardé" },
+      { title: "Message envoyé", description: "En quelques secondes, le client reçoit un message WhatsApp personnalisé.", log: "message envoyé au client" },
+    ],
+  },
 };
 
 const navAbout: Record<Locale, string> = { pt: "Sobre", en: "About", es: "Sobre mí", fr: "À propos" };
@@ -1335,7 +1414,8 @@ export function getContent(locale: Locale) {
     statement: statement[locale],
     hiring: hiring[locale],
     intro: intro[locale],
-    sectionTabs: sectionTabs[locale],
+    sectionTabs: sectionTabs(locale),
+    examples: examples[locale],
     faq: faq[locale],
     roadmap: roadmap[locale],
     delivery: delivery[locale],
