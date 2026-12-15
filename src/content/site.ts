@@ -1076,6 +1076,66 @@ const themeLabels: Record<Locale, { light: string; dark: string }> = {
   es: { light: "Activar tema claro", dark: "Activar tema oscuro" },
   fr: { light: "Activer le thème clair", dark: "Activer le thème sombre" },
 };
+// Chamadas para o formulário (abaixo dele) e chamada final antes do rodapé.
+type CtaStrip = { text: string; button: string };
+const ctas: Record<Locale, { strips: [CtaStrip, CtaStrip, CtaStrip]; final: { eyebrow: string; title: string; text: string; button: string; alt: string } }> = {
+  pt: {
+    strips: [
+      { text: "Já tem um prazo em mente? Me conte e eu monto o plano com você.", button: "Pedir orçamento" },
+      { text: "Contrato, nota fiscal e 3 meses de suporte inclusos. Vamos conversar?", button: "Começar meu projeto" },
+      { text: "Seu projeto pode ser o meu próximo passo.", button: "Falar sobre meu projeto" },
+    ],
+    final: {
+      eyebrow: "Vamos construir",
+      title: "Sua ideia merece sair do papel agora.",
+      text: "Cada semana sem o sistema certo é tempo e dinheiro indo embora em processo manual. Me chame hoje: eu mesmo respondo, entendo o seu objetivo e mostro o caminho mais curto até o produto no ar.",
+      button: "Entrar em Contato",
+      alt: "ou chame direto no WhatsApp",
+    },
+  },
+  en: {
+    strips: [
+      { text: "Already have a deadline in mind? Tell me and we'll plan it together.", button: "Request a quote" },
+      { text: "Contract, invoice and 3 months of support included. Shall we talk?", button: "Start my project" },
+      { text: "Your project could be my next step.", button: "Talk about my project" },
+    ],
+    final: {
+      eyebrow: "Let's build",
+      title: "Your idea deserves to ship now.",
+      text: "Every week without the right system is time and money lost to manual work. Reach out today: I reply myself, understand your goal and show you the shortest path to a live product.",
+      button: "Get in Touch",
+      alt: "or message me on WhatsApp",
+    },
+  },
+  es: {
+    strips: [
+      { text: "¿Ya tienes un plazo en mente? Cuéntame y armamos el plan juntos.", button: "Pedir presupuesto" },
+      { text: "Contrato, factura y 3 meses de soporte incluidos. ¿Hablamos?", button: "Empezar mi proyecto" },
+      { text: "Tu proyecto puede ser mi próximo paso.", button: "Hablar de mi proyecto" },
+    ],
+    final: {
+      eyebrow: "Construyamos",
+      title: "Tu idea merece salir del papel ahora.",
+      text: "Cada semana sin el sistema adecuado es tiempo y dinero perdidos en procesos manuales. Escríbeme hoy: respondo yo mismo, entiendo tu objetivo y te muestro el camino más corto hasta el producto en línea.",
+      button: "Contactar",
+      alt: "o escríbeme por WhatsApp",
+    },
+  },
+  fr: {
+    strips: [
+      { text: "Vous avez déjà un délai en tête ? Parlez-m'en et on construit le plan ensemble.", button: "Demander un devis" },
+      { text: "Contrat, facture et 3 mois de support inclus. On en parle ?", button: "Lancer mon projet" },
+      { text: "Votre projet peut être ma prochaine étape.", button: "Parler de mon projet" },
+    ],
+    final: {
+      eyebrow: "Construisons",
+      title: "Votre idée mérite de voir le jour maintenant.",
+      text: "Chaque semaine sans le bon système, c'est du temps et de l'argent perdus en tâches manuelles. Écrivez-moi aujourd'hui : je réponds moi-même, je comprends votre objectif et je vous montre le chemin le plus court vers un produit en ligne.",
+      button: "Me contacter",
+      alt: "ou écrivez-moi sur WhatsApp",
+    },
+  },
+};
 const languageLabel: Record<Locale, string> = { pt: "Idioma", en: "Language", es: "Idioma", fr: "Langue" };
 
 // Próximos passos (mapa 3D).
@@ -1427,6 +1487,7 @@ export function getContent(locale: Locale) {
     delivery: delivery[locale],
     languageLabel: languageLabel[locale],
     themeLabels: themeLabels[locale],
+    ctas: ctas[locale],
     terminal: terminal[locale],
     story: story[locale],
     awards: awards[locale],

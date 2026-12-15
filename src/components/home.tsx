@@ -1,5 +1,6 @@
 import { getContent, type Locale } from "@/content/site";
 import { Contact } from "./contact";
+import { CtaStrip, FinalCta } from "./cta";
 import { Faq } from "./faq";
 import { Examples } from "./examples";
 import { MotionEffects } from "./ui/motion";
@@ -26,13 +27,17 @@ export function Home({ locale }: { locale: Locale }) {
         <Contact t={t} />
         <Process t={t} />
         <Delivery t={t} />
+        <CtaStrip t={t} index={0} />
         <Stack t={t} />
         <Hiring t={t} />
+        <CtaStrip t={t} index={1} />
         <Story t={t} />
         <About t={t} />
         <Statement t={t} />
         <Roadmap t={t} />
+        <CtaStrip t={t} index={2} />
         <Faq t={t} />
+        <FinalCta t={t} />
       </main>
       <Footer t={t} />
       <MotionEffects />

@@ -135,7 +135,7 @@ export function MobileBottomBar({ locale, languageLabel, themeLabels }: { locale
               target={s.href.startsWith("http") ? "_blank" : undefined}
               rel="noopener noreferrer"
               aria-label={s.label}
-              className="grid h-11 w-11 place-items-center rounded-full text-zinc-200 transition-colors active:bg-white/10"
+              className="grid h-11 w-11 place-items-center rounded-full text-brand transition-colors active:bg-white/10"
             >
               {s.icon}
             </a>

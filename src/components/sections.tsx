@@ -109,7 +109,7 @@ export function Nav({ t, locale }: { t: Content; locale: Locale }) {
           <LangSwitcher locale={locale} />
           <a
             href="#contato"
-            className="hidden rounded-full bg-white px-4 py-2 text-sm font-medium text-black transition-opacity hover:opacity-85 sm:inline-block"
+            className="btn-brand hidden rounded-full px-4 py-2 text-sm font-medium sm:inline-block"
           >
             {t.nav.cta}
           </a>
@@ -135,7 +135,7 @@ function HeroHud() {
       <span className={`${label} right-8 top-[3px]`}>BR · UTC−3</span>
       <span className={`${label} bottom-[3px] left-8`}>No-code · Low-code · IA</span>
       <span className={`${label} bottom-[3px] right-8 flex items-center gap-2`}>
-        <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-zinc-200" /> Online
+        <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-brand" /> Online
       </span>
     </div>
   );
@@ -157,7 +157,7 @@ export function Hero({ t }: { t: Content }) {
         <ParallaxOut>
         <div className="mx-auto max-w-5xl text-center" data-reveal>
           <span className="inline-flex items-center gap-2 rounded-full border border-line bg-white/[0.03] px-3 py-1 text-xs text-muted">
-            <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-zinc-200" />
+            <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-brand" />
             {hero.badge}
           </span>
           <h1 className="text-gradient mt-6 pb-2 text-4xl font-semibold leading-[1.08] tracking-tight sm:text-6xl lg:text-[4.25rem]">
@@ -169,7 +169,7 @@ export function Hero({ t }: { t: Content }) {
           <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <a
               href="#contato"
-              className="btn-shine group inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-medium text-black shadow-[0_0_30px_-6px_rgb(var(--fg-rgb)/0.6)] transition-opacity hover:opacity-90"
+              className="btn-shine btn-brand group inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-medium"
             >
               {hero.primaryCta}
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
@@ -593,7 +593,7 @@ export function Footer({ t }: { t: Content }) {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="LinkedIn"
-            className="transition-colors hover:text-white"
+            className="text-brand transition-opacity hover:opacity-80"
           >
             <LinkedInIcon className="h-4 w-4" />
           </a>
