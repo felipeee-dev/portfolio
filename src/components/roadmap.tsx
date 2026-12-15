@@ -110,24 +110,15 @@ function Pin({ goal, index }: { goal: boolean; index: number }) {
   );
 }
 
-function MapLayer({ id }: { id: string }) {
+function MapLayer() {
   return (
     <>
-      <defs>
-        <radialGradient id={`${id}-fade`} cx="50%" cy="50%" r="60%">
-          <stop offset="0.6" stopColor="var(--fg)" />
-          <stop offset="1" stopColor="var(--fg)" stopOpacity="0" />
-        </radialGradient>
-        <mask id={`${id}-mask`}>
-          <rect x="-50" y="-50" width={PLANE_W + 100} height={PLANE_H + 100} fill={`url(#${id}-fade)`} />
-        </mask>
-      </defs>
-      <g mask={`url(#${id}-mask)`}>
+      <g>
         {HILLS.map((d, i) => (
           <path key={i} d={d} fill="none" stroke="var(--fg)" strokeOpacity={0.07 + (i % 6) * 0.018} strokeWidth="1" />
         ))}
         <path d={RIVER} fill="none" stroke="var(--fg)" strokeOpacity="0.06" strokeWidth="16" strokeLinecap="round" />
-        <path d={RIVER} fill="none" stroke="var(--fg)" strokeOpacity="0.22" strokeWidth="1.2" strokeDasharray="6 6" className="roadmap-river" />
+        <path d={RIVER} fill="none" stroke="var(--fg)" strokeOpacity="0.22" strokeWidth="1.2" strokeDasharray="6 6" />
       </g>
     </>
   );
@@ -154,7 +145,7 @@ export function Roadmap3D({ steps, here }: { steps: Steps; here: string }) {
           <div aria-hidden className="roadmap-paper absolute inset-0 rounded-[28px]" />
           <div aria-hidden className="roadmap-grid absolute inset-0 rounded-[28px]" />
           <svg viewBox={`0 0 ${PLANE_W} ${PLANE_H}`} className="absolute inset-0 h-full w-full overflow-visible" aria-hidden>
-            <MapLayer id="rm-d" />
+            <MapLayer />
 
             {/* coordenadas nas bordas */}
             {COLS.map((c, i) => (
@@ -179,10 +170,7 @@ export function Roadmap3D({ steps, here }: { steps: Steps; here: string }) {
             {/* trilha */}
             <path d={PATH} fill="none" stroke="var(--fg)" strokeOpacity="0.08" strokeWidth="18" strokeLinecap="round" />
             <path d={PATH} fill="none" stroke="var(--fg)" strokeOpacity="0.9" strokeWidth="2.5" strokeLinecap="round" pathLength={1} className="roadmap-path" />
-            <path d={PATH} fill="none" stroke="#000" strokeWidth="3" strokeDasharray="10 9" strokeLinecap="butt" className="roadmap-dash" />
-            <circle r="6" fill="var(--fg)" className="roadmap-runner">
-              <animateMotion path={PATH} dur="7s" repeatCount="indefinite" />
-            </circle>
+            <path d={PATH} fill="none" stroke="#000" strokeWidth="3" strokeDasharray="10 9" strokeLinecap="butt" />
 
             {/* marcas no chão */}
             {NODES.map((n, i) => (
@@ -192,7 +180,6 @@ export function Roadmap3D({ steps, here }: { steps: Steps; here: string }) {
                 <circle cx={n.x} cy={n.y} r="30" fill="var(--fg)" fillOpacity="0.04" stroke="var(--fg)" strokeOpacity="0.12" />
                 <circle cx={n.x} cy={n.y} r="16" fill="none" stroke="var(--fg)" strokeOpacity={i === last ? 0.9 : 0.45} strokeWidth="1.5" strokeDasharray={i === last ? undefined : "3 3"} />
                 <path d={`M ${n.x - 6} ${n.y} H ${n.x + 6} M ${n.x} ${n.y - 6} V ${n.y + 6}`} stroke="var(--fg)" strokeOpacity="0.8" />
-                <circle cx={n.x} cy={n.y} r="16" fill="none" stroke="var(--fg)" strokeOpacity="0.5" className="roadmap-ping" />
               </g>
             ))}
           </svg>

@@ -16,9 +16,9 @@ export function Container({ children, className = "" }: { children: React.ReactN
 }
 
 /** Manchas de luz suaves que flutuam devagar (substituem os degradês secos). */
-export function Aurora({ className = "" }: { className?: string }) {
+export function Aurora({ className = "", still = false }: { className?: string; still?: boolean }) {
   return (
-    <div aria-hidden className={`pointer-events-none absolute inset-0 -z-10 overflow-hidden ${className}`}>
+    <div aria-hidden className={`pointer-events-none absolute inset-0 -z-10 overflow-hidden ${still ? "aurora-still" : ""} ${className}`}>
       <div className="aurora-blob left-[4%] top-[2%] h-[520px] w-[520px]" style={{ ["--blob" as string]: "rgb(var(--fg-rgb) / 0.06)" }} />
       <div className="aurora-blob right-[2%] top-[18%] h-[620px] w-[620px] [animation-delay:-8s]" style={{ ["--blob" as string]: "rgb(var(--fg-rgb) / 0.045)" }} />
       <div className="aurora-blob left-[34%] top-[40%] h-[460px] w-[460px] [animation-delay:-16s]" style={{ ["--blob" as string]: "rgb(var(--fg-rgb) / 0.03)" }} />
@@ -352,7 +352,8 @@ export function Roadmap({ t }: { t: Content }) {
   const r = t.roadmap;
   return (
     <section id="proximos-passos" className="relative isolate scroll-mt-28 overflow-hidden border-t border-line py-24 sm:py-32">
-      <Aurora className="opacity-60" />
+      {/* manchas paradas: se elas se movem atrás do mapa 3D, o navegador repinta o mapa a cada quadro */}
+      <Aurora still className="opacity-60" />
       <Container>
         <SectionHeader eyebrow={r.eyebrow} title={r.title} subtitle={r.subtitle} />
         <Roadmap3D steps={r.steps} here={r.here} />

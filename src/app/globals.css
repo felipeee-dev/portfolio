@@ -86,6 +86,8 @@ body {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  /* o degradê só pinta dentro da caixa: folga para o ç e outras descendentes */
+  padding-bottom: 0.12em;
 }
 
 /* Grade sutil de fundo */
@@ -258,8 +260,9 @@ body {
 }
 
 /* Títulos revelados palavra por palavra */
-.word-mask { display: inline-block; overflow: hidden; padding-bottom: 0.12em; margin-bottom: -0.12em; vertical-align: top; }
-.word { display: inline-block; }
+/* folga embaixo para descendentes (ç, g, p, q) não serem cortados pela máscara nem pelo degradê */
+.word-mask { display: inline-block; overflow: hidden; padding-bottom: 0.22em; margin-bottom: -0.22em; vertical-align: top; }
+.word { display: inline-block; padding-bottom: 0.22em; margin-bottom: -0.22em; }
 .motion-ready [data-reveal] .word {
   transform: translateY(105%);
   transition: transform 0.9s cubic-bezier(0.2, 0.75, 0.15, 1);
@@ -272,6 +275,7 @@ body {
 /* Animações contínuas pausam fora da tela (classe posta pelo MotionEffects) */
 .offscreen, .offscreen * { animation-play-state: paused !important; }
 
+.aurora-still .aurora-blob { animation: none; will-change: auto; }
 @media (prefers-reduced-motion: reduce) {
   .aurora-blob { animation: none; }
 }
@@ -541,16 +545,8 @@ html[data-scroll="down"] .bottom-bar { transform: none; opacity: 1; pointer-even
   border: 1px solid rgb(var(--fg-rgb) / 0.14);
   box-shadow: inset 0 0 0 6px rgb(0 0 0 / 0.6), inset 0 0 0 7px rgb(var(--fg-rgb) / 0.08), inset 0 0 80px rgb(0 0 0 / 0.6);
 }
-.roadmap-dash { animation: roadmap-dash 1.6s linear infinite; }
-@keyframes roadmap-dash { to { stroke-dashoffset: -19; } }
-.roadmap-river { animation: roadmap-dash 3s linear infinite; }
-.roadmap-bob { animation: roadmap-bob 3.2s ease-in-out infinite; animation-delay: calc(var(--i, 0) * -0.8s); }
-@keyframes roadmap-bob { 0%, 100% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(0, -5px, 0); } }
-.roadmap-flag { transform-origin: 9px 14px; animation: roadmap-flag 2.4s ease-in-out infinite; }
-@keyframes roadmap-flag { 0%, 100% { transform: skewY(0deg) scaleX(1); } 50% { transform: skewY(-4deg) scaleX(0.94); } }
-.offscreen .roadmap-dash, .offscreen .roadmap-river, .offscreen .roadmap-bob, .offscreen .roadmap-flag, .offscreen .roadmap-ping { animation-play-state: paused; }
-.roadmap-ping { transform-box: fill-box; transform-origin: center; animation: roadmap-ping 2.6s ease-out infinite; }
-@keyframes roadmap-ping { from { transform: scale(1); opacity: 0.6; } to { transform: scale(2.2); opacity: 0; } }
+/* o plano inclinado é pintado uma vez só: nada animado dentro do SVG grande */
+
 .motion-ready .roadmap .roadmap-plane { transform: rotateX(72deg) rotateZ(-4deg) translateY(60px); opacity: 0; transition: transform 1.4s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.9s ease; }
 .motion-ready .roadmap.is-visible .roadmap-plane { transform: var(--tilt); opacity: 1; }
 .motion-ready [data-reveal].roadmap { transform: none; }
@@ -559,10 +555,6 @@ html[data-scroll="down"] .bottom-bar { transform: none; opacity: 1; pointer-even
 .motion-ready .roadmap-pin { opacity: 0; transform: translate3d(0, 18px, 0); transition: opacity 0.6s ease, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); transition-delay: calc(0.9s + var(--i, 0) * 0.35s); }
 .motion-ready .is-visible .roadmap-pin { opacity: 1; transform: none; }
 .motion-ready .roadmap-mobile .roadmap-pin { transition-delay: calc(0.15s + var(--i, 0) * 0.2s); }
-@media (prefers-reduced-motion: reduce) {
-  .roadmap-ping, .roadmap-dash, .roadmap-river, .roadmap-bob, .roadmap-flag { animation: none; }
-  .roadmap-runner { display: none; }
-}
 
 /* ------------------------------------------------------------------ */
 /* Abas de seção (carrossel fixo abaixo do header)                    */
