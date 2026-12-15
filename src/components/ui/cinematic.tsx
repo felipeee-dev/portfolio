@@ -1,11 +1,12 @@
 "use client";
 
-// Efeitos de rolagem "cinematográficos": rolagem suave, barra de progresso,
+// Efeitos de rolagem "cinematográficos": barra de progresso,
 // parallax do hero, texto que acende com a rolagem, cards de habilidades que
 // se empilham e o brilho fluido do formulário. Todos respeitam
 // prefers-reduced-motion: nesse caso, o conteúdo aparece parado e completo.
+// Desempenho: a rolagem é a nativa do navegador (1:1, sem suavização) e os
+// efeitos só mexem em transform e opacity, que a GPU compõe sem repintar.
 
-import Lenis from "lenis";
 import { useEffect, useRef, type ReactNode } from "react";
 import { usePrefersReducedMotion } from "./use-reduced-motion";
 
@@ -36,26 +37,6 @@ function useScrollFrame(fn: () => void, enabled: boolean) {
   }, [enabled]);
 }
 
-/* ------------------------------ Rolagem suave ----------------------------- */
-export function SmoothScroll() {
-  const reduced = usePrefersReducedMotion();
-  useEffect(() => {
-    if (reduced) return;
-    const lenis = new Lenis({ duration: 1.15, anchors: { offset: -64 }, smoothWheel: true });
-    let raf = 0;
-    const loop = (time: number) => {
-      lenis.raf(time);
-      raf = requestAnimationFrame(loop);
-    };
-    raf = requestAnimationFrame(loop);
-    return () => {
-      cancelAnimationFrame(raf);
-      lenis.destroy();
-    };
-  }, [reduced]);
-  return null;
-}
-
 /* --------------------------- Barra de progresso --------------------------- */
 export function ScrollProgress() {
   const ref = useRef<HTMLDivElement | null>(null);
@@ -84,7 +65,6 @@ export function ParallaxOut({ children, strength = 1, className = "" }: { childr
     const p = clamp(window.scrollY / (window.innerHeight * 0.9));
     el.style.transform = `translate3d(0, ${p * 120 * strength}px, 0) scale(${1 - p * 0.08 * strength})`;
     el.style.opacity = String(1 - p * 0.9);
-    el.style.filter = `blur(${p * 6 * strength}px)`;
   }, !reduced);
   return (
     <div key={String(reduced)} ref={ref} className={`will-change-transform ${className}`}>
@@ -97,6 +77,7 @@ export function ParallaxOut({ children, strength = 1, className = "" }: { childr
 export function ScrollLitText({ eyebrow, text }: { eyebrow: string; text: string }) {
   const reduced = usePrefersReducedMotion();
   const wrap = useRef<HTMLDivElement | null>(null);
+  const spansRef = useRef<HTMLSpanElement[] | null>(null);
   const words = text.split(" ");
 
   useScrollFrame(() => {
@@ -105,13 +86,13 @@ export function ScrollLitText({ eyebrow, text }: { eyebrow: string; text: string
     const r = el.getBoundingClientRect();
     const total = r.height - window.innerHeight;
     const p = clamp(-r.top / (total > 0 ? total : 1));
-    const spans = el.querySelectorAll<HTMLSpanElement>("[data-word]");
+    if (r.bottom < 0 || r.top > window.innerHeight) return;
+    const spans = (spansRef.current ??= Array.from(el.querySelectorAll<HTMLSpanElement>("[data-word]")));
     const lit = p * (spans.length + 2);
     spans.forEach((s, i) => {
-      const v = clamp(lit - i);
-      s.style.opacity = String(0.14 + v * 0.86);
-      s.style.filter = `blur(${(1 - v) * 3}px)`;
-      s.style.textShadow = v > 0.5 && v < 1 ? "0 0 24px rgba(125,211,252,0.6)" : "none";
+      const v = Math.round(clamp(lit - i) * 20) / 20;
+      const next = String(0.14 + v * 0.86);
+      if (s.style.opacity !== next) s.style.opacity = next;
     });
   }, !reduced);
 
@@ -127,7 +108,7 @@ export function ScrollLitText({ eyebrow, text }: { eyebrow: string; text: string
           <p className="font-mono text-xs uppercase tracking-[0.3em] text-accent">{eyebrow}</p>
           <p className="mt-8 text-3xl font-semibold leading-[1.15] tracking-tight text-white sm:text-5xl lg:text-6xl">
             {words.map((w, i) => (
-              <span key={i} data-word className="inline-block transition-[filter] duration-200" style={reduced ? undefined : { opacity: 0.14 }}>
+              <span key={i} data-word className="inline-block transition-opacity duration-150" style={reduced ? undefined : { opacity: 0.14 }}>
                 {w}
                 {i < words.length - 1 ? " " : ""}
               </span>
@@ -148,6 +129,8 @@ export function StackingCards({ items }: { items: { title: string; description: 
   useScrollFrame(() => {
     const el = wrap.current;
     if (!el) return;
+    const box = el.getBoundingClientRect();
+    if (box.bottom < 0 || box.top > window.innerHeight) return;
     const cards = el.querySelectorAll<HTMLElement>("[data-stack-card]");
     cards.forEach((card, i) => {
       const next = cards[i + 1];
@@ -158,9 +141,10 @@ export function StackingCards({ items }: { items: { title: string; description: 
       const cover = clamp(1 - (b.top - a.top) / a.height);
       const depth = n - 1 - i;
       const inner = card.firstElementChild as HTMLElement | null;
+      const shade = inner?.querySelector<HTMLElement>("[data-shade]");
       if (!inner) return;
       inner.style.transform = `scale(${1 - cover * 0.04 * Math.min(depth, 3)})`;
-      inner.style.filter = `brightness(${1 - cover * 0.45})`;
+      if (shade) shade.style.opacity = String(cover * 0.5);
     });
   }, !reduced);
 
@@ -174,7 +158,8 @@ export function StackingCards({ items }: { items: { title: string; description: 
           style={reduced ? undefined : { top: `calc(110px + ${i * 22}px)` }}
         >
           <article className="card relative origin-top overflow-hidden rounded-3xl !bg-[linear-gradient(180deg,#111216,#0a0a0c)] flex min-h-[300px] flex-col justify-end p-8 sm:min-h-[380px] shadow-[0_-20px_60px_rgba(0,0,0,0.6)] will-change-transform sm:p-12">
-            <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-sky-400/10 blur-3xl" />
+            <div aria-hidden className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-[radial-gradient(closest-side,rgb(56_189_248/0.10),transparent)]" />
+            <div aria-hidden data-shade className="pointer-events-none absolute inset-0 z-10 bg-black opacity-0" />
             <div className="relative flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
               <div className="max-w-xl">
                 <span className="font-mono text-sm text-accent">{String(i + 1).padStart(2, "0")} / {String(n).padStart(2, "0")}</span>
@@ -210,7 +195,11 @@ export function FluidHover({ children, className = "" }: { children: ReactNode; 
     ];
     let o = 0;
     let raf = 0;
+    const start = () => {
+      if (!raf) raf = requestAnimationFrame(loop);
+    };
     const loop = () => {
+      raf = 0;
       o += (target.on - o) * 0.08;
       pos.forEach((p, i) => {
         p.x += (target.x - p.x) * p.k;
@@ -221,12 +210,14 @@ export function FluidHover({ children, className = "" }: { children: ReactNode; 
           b.style.opacity = String(o * (1 - i * 0.2));
         }
       });
-      raf = requestAnimationFrame(loop);
+      // continua só enquanto o mouse está em cima ou o brilho ainda some
+      if (target.on || o > 0.01) raf = requestAnimationFrame(loop);
     };
     const move = (e: PointerEvent) => {
       const r = el.getBoundingClientRect();
       target.x = e.clientX - r.left;
       target.y = e.clientY - r.top;
+      start();
     };
     const enter = (e: PointerEvent) => {
       move(e);
@@ -238,11 +229,13 @@ export function FluidHover({ children, className = "" }: { children: ReactNode; 
       });
       target.on = 1;
     };
-    const leave = () => (target.on = 0);
+    const leave = () => {
+      target.on = 0;
+      start();
+    };
     el.addEventListener("pointermove", move);
     el.addEventListener("pointerenter", enter);
     el.addEventListener("pointerleave", leave);
-    raf = requestAnimationFrame(loop);
     return () => {
       cancelAnimationFrame(raf);
       el.removeEventListener("pointermove", move);
@@ -264,8 +257,8 @@ export function FluidHover({ children, className = "" }: { children: ReactNode; 
               blobs.current[i] = node;
             }}
             aria-hidden
-            className="pointer-events-none absolute left-0 top-0 -z-10 rounded-full blur-3xl"
-            style={{ width: sizes[i], height: sizes[i], background: c, opacity: 0 }}
+            className="pointer-events-none absolute left-0 top-0 -z-10 rounded-full will-change-transform"
+            style={{ width: sizes[i] * 1.6, height: sizes[i] * 1.6, background: `radial-gradient(closest-side, ${c}, transparent)`, opacity: 0 }}
           />
         ))}
       {children}

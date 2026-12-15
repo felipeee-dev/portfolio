@@ -9,13 +9,13 @@ export function Container({ children, className = "" }: { children: React.ReactN
   return <div className={`mx-auto w-full max-w-6xl px-5 sm:px-8 ${className}`}>{children}</div>;
 }
 
-/** Manchas de luz desfocadas que flutuam devagar (substituem os degradês secos). */
+/** Manchas de luz suaves que flutuam devagar (substituem os degradês secos). */
 export function Aurora({ className = "" }: { className?: string }) {
   return (
     <div aria-hidden className={`pointer-events-none absolute inset-0 -z-10 ${className}`}>
-      <div className="aurora-blob left-[10%] top-[12%] h-[340px] w-[340px] bg-sky-400/[0.13]" />
-      <div className="aurora-blob right-[8%] top-[25%] h-[420px] w-[420px] bg-violet-500/[0.10] [animation-delay:-6s]" />
-      <div className="aurora-blob left-[38%] top-[45%] h-[300px] w-[300px] bg-emerald-400/[0.07] [animation-delay:-12s]" />
+      <div className="aurora-blob left-[4%] top-[2%] h-[520px] w-[520px]" style={{ ["--blob" as string]: "rgb(56 189 248 / 0.10)" }} />
+      <div className="aurora-blob right-[2%] top-[18%] h-[620px] w-[620px] [animation-delay:-8s]" style={{ ["--blob" as string]: "rgb(139 92 246 / 0.08)" }} />
+      <div className="aurora-blob left-[34%] top-[40%] h-[460px] w-[460px] [animation-delay:-16s]" style={{ ["--blob" as string]: "rgb(52 211 153 / 0.05)" }} />
     </div>
   );
 }
@@ -75,14 +75,14 @@ function LangSwitcher({ locale }: { locale: Locale }) {
 
 export function Nav({ t, locale }: { t: Content; locale: Locale }) {
   const links = [
-    { href: "#sobre", label: t.nav.about },
+    { href: "#sobre-mim", label: t.nav.about },
     { href: "#servicos", label: t.nav.services },
     { href: "#projetos", label: t.nav.projects },
     { href: "#stack", label: t.nav.stack },
     { href: "#processo", label: t.nav.process },
   ];
   return (
-    <header className="sticky top-0 z-50 border-b border-line bg-ink/70 backdrop-blur-xl">
+    <header className="sticky top-0 z-50 border-b border-line bg-ink/85 backdrop-blur-md">
       <Container className="flex h-16 items-center justify-between">
         <a href="#" className="flex items-center gap-2 font-medium tracking-tight">
           <span className="grid h-7 w-7 place-items-center rounded-md border border-line bg-white/5 font-mono text-xs">
@@ -240,6 +240,115 @@ export function About({ t }: { t: Content }) {
         </div>
         <div className="mt-16">
           <StackingCards items={a.skills} />
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+export function Story({ t }: { t: Content }) {
+  const st = t.story;
+  return (
+    <section id="sobre-mim" className="relative isolate scroll-mt-16 overflow-hidden py-24 sm:py-32">
+      <Aurora className="opacity-50" />
+      <Container>
+        <div className="grid gap-14 lg:grid-cols-[1.15fr_1fr] lg:gap-20">
+          <div>
+            <SectionHeader eyebrow={st.eyebrow} title={st.title} />
+            <div className="mt-8 space-y-5">
+              {st.paragraphs.map((p, i) => (
+                <p key={i} data-reveal style={{ ["--delay" as string]: `${120 + i * 100}ms` }} className="text-base leading-relaxed text-muted sm:text-lg">
+                  {p}
+                </p>
+              ))}
+            </div>
+          </div>
+          <ol data-reveal className="timeline relative self-end pl-8">
+            <span aria-hidden className="absolute bottom-2 left-[7px] top-2 w-px bg-line" />
+            <span aria-hidden className="timeline-line absolute bottom-2 left-[7px] top-2 w-px origin-top bg-gradient-to-b from-white via-white/60 to-accent" />
+            {st.timeline.map((step, i) => (
+              <li key={step.title} className="timeline-step relative pb-10 last:pb-0" style={{ ["--i" as string]: i }}>
+                <span
+                  aria-hidden
+                  className={`absolute -left-8 top-1 grid h-[15px] w-[15px] place-items-center rounded-full border ${
+                    i === st.timeline.length - 1 ? "border-accent bg-accent/20" : "border-white/30 bg-ink"
+                  }`}
+                >
+                  <span className={`h-[5px] w-[5px] rounded-full ${i === st.timeline.length - 1 ? "pulse-dot bg-accent" : "bg-white/70"}`} />
+                </span>
+                <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent">{step.when}</p>
+                <h3 className="mt-2 text-xl font-medium tracking-tight">{step.title}</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-muted">{step.description}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <figure data-reveal className="card mt-16 overflow-hidden rounded-3xl p-8 sm:p-12">
+          <span aria-hidden className="pointer-events-none absolute -top-6 left-6 select-none font-serif text-[160px] leading-none text-white/[0.05]">
+            &ldquo;
+          </span>
+          <figcaption className="relative font-mono text-xs uppercase tracking-[0.2em] text-muted">{st.remember.label}</figcaption>
+          <blockquote className="text-gradient relative mt-5 max-w-4xl text-2xl font-semibold leading-snug tracking-tight sm:text-4xl">
+            {st.remember.text}
+          </blockquote>
+        </figure>
+      </Container>
+    </section>
+  );
+}
+
+function Medal({ n }: { n: string }) {
+  return (
+    <svg viewBox="0 0 120 156" className="h-full w-full" aria-hidden>
+      <path d="M38 6h18l10 40H48z" fill="#18181b" stroke="#fff" strokeOpacity="0.25" />
+      <path d="M82 6H64L54 46h18z" fill="#27272a" stroke="#fff" strokeOpacity="0.25" />
+      <circle cx="60" cy="92" r="44" fill="#0b0b0d" stroke="#fff" strokeOpacity="0.5" strokeWidth="1.5" />
+      <circle cx="60" cy="92" r="35" fill="none" stroke="#fff" strokeOpacity="0.18" strokeDasharray="2 4" className="medal-ring" />
+      <path d="M60 64l7.6 15.4 17 2.5-12.3 12 2.9 16.9L60 102.8l-15.2 8 2.9-16.9-12.3-12 17-2.5z" fill="#fff" fillOpacity="0.08" stroke="#fff" strokeOpacity="0.7" strokeWidth="1.2" strokeLinejoin="round" />
+      <text x="60" y="152" textAnchor="middle" className="fill-zinc-500 font-mono text-[10px] tracking-[0.2em]">
+        #{n}
+      </text>
+    </svg>
+  );
+}
+
+export function Awards({ t }: { t: Content }) {
+  const a = t.awards;
+  return (
+    <section id="premios" className="relative isolate scroll-mt-16 overflow-hidden border-t border-line py-24 sm:py-32">
+      <div className="bg-grid pointer-events-none absolute inset-0 opacity-60" aria-hidden />
+      <Container>
+        <SectionHeader eyebrow={a.eyebrow} title={a.title} subtitle={a.subtitle} />
+        <div data-reveal style={{ ["--delay" as string]: "150ms" }} className="award-border relative mt-14 rounded-3xl p-px">
+          <div className="relative overflow-hidden rounded-[calc(1.5rem-1px)] bg-[linear-gradient(180deg,#101114,#08080a)]">
+            <div aria-hidden className="award-sweep pointer-events-none absolute inset-0" />
+            <div className="relative grid items-center gap-10 p-8 sm:p-12 lg:grid-cols-[auto_1fr_auto]">
+              <div className="flex items-end gap-4">
+                {["01", "02"].map((n, i) => (
+                  <div key={n} className={`medal h-36 w-28 sm:h-44 sm:w-36 ${i === 1 ? "translate-y-3" : ""}`} style={{ ["--i" as string]: i }}>
+                    <Medal n={n} />
+                  </div>
+                ))}
+              </div>
+              <div>
+                <p className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.25em] text-accent">
+                  <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-accent" /> {a.badge} · {a.company}
+                </p>
+                <h3 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">{a.name}</h3>
+                <ul className="mt-6 flex flex-wrap gap-3">
+                  {a.values.map((v) => (
+                    <li key={v} className="flex items-center gap-2 rounded-full border border-line bg-white/[0.03] px-4 py-2 text-sm">
+                      <CheckIcon className="h-4 w-4 text-accent" />
+                      {v}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <p className="text-gradient font-mono text-[96px] font-semibold leading-none tracking-tighter sm:text-[140px]" aria-label={a.count}>
+                {a.count}
+              </p>
+            </div>
+          </div>
         </div>
       </Container>
     </section>
