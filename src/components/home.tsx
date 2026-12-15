@@ -1,9 +1,10 @@
 import { getContent, type Locale } from "@/content/site";
 import { Contact } from "./contact";
 import { MotionEffects } from "./ui/motion";
-import { About, Awards, Footer, Hero, Hiring, Nav, Process, Projects, Services, Stack, Statement, Stats, Story } from "./sections";
+import { About, Awards, Delivery, Footer, Hero, Hiring, Nav, Process, Projects, Services, Stack, Statement, Stats, Story } from "./sections";
 import { ScrollProgress } from "./ui/cinematic";
 import { Intro } from "./ui/intro";
+import { MobileBottomBar, ScrollDirection } from "./ui/mobile-chrome";
 
 export function Home({ locale }: { locale: Locale }) {
   const t = getContent(locale);
@@ -19,6 +20,7 @@ export function Home({ locale }: { locale: Locale }) {
         <Statement t={t} />
         <About t={t} />
         <Services t={t} />
+        <Delivery t={t} />
         <Projects t={t} />
         <Stack t={t} />
         <Process t={t} />
@@ -28,6 +30,8 @@ export function Home({ locale }: { locale: Locale }) {
       <Footer t={t} />
       <MotionEffects />
       <ScrollProgress />
+      <ScrollDirection />
+      <MobileBottomBar locale={locale} languageLabel={t.languageLabel} />
     </>
   );
 }

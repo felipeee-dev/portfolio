@@ -5,11 +5,11 @@
 export const locales = ["pt", "en", "es", "fr"] as const;
 export type Locale = (typeof locales)[number];
 
-export const localeMeta: Record<Locale, { label: string; htmlLang: string; og: string; path: string }> = {
-  pt: { label: "PT", htmlLang: "pt-BR", og: "pt_BR", path: "/" },
-  en: { label: "EN", htmlLang: "en", og: "en_US", path: "/en/" },
-  es: { label: "ES", htmlLang: "es", og: "es_ES", path: "/es/" },
-  fr: { label: "FR", htmlLang: "fr", og: "fr_FR", path: "/fr/" },
+export const localeMeta: Record<Locale, { label: string; name: string; htmlLang: string; og: string; path: string }> = {
+  pt: { label: "PT", name: "Português", htmlLang: "pt-BR", og: "pt_BR", path: "/" },
+  en: { label: "EN", name: "English", htmlLang: "en", og: "en_US", path: "/en/" },
+  es: { label: "ES", name: "Español", htmlLang: "es", og: "es_ES", path: "/es/" },
+  fr: { label: "FR", name: "Français", htmlLang: "fr", og: "fr_FR", path: "/fr/" },
 };
 
 export const profile = {
@@ -127,7 +127,7 @@ const pt: Dict = {
       "Produtos digitais completos, do banco de dados à interface, com a velocidade do No-Code e a flexibilidade do Low-Code.",
     items: [
       { title: "Sistemas web", description: "Painéis, ERPs enxutos, áreas de cliente e ferramentas internas com banco de dados, regras de negócio e controle de acesso." },
-      { title: "Apps completos em Bubble.io", description: "Do MVP ao produto em operação: front-end, back-end, pagamentos e integrações em um só lugar." },
+      { title: "Apps completos", description: "Do MVP ao produto em operação: front-end, back-end, pagamentos e integrações em um só lugar." },
       { title: "Automações com N8N", description: "Fluxos que conectam seus sistemas e eliminam tarefas manuais: CRM, planilhas, e-mail, WhatsApp e APIs." },
       { title: "Soluções com IA", description: "Agentes, assistentes e automações inteligentes integrados ao seu processo, com Claude Code e Codex no desenvolvimento." },
       { title: "Landing pages", description: "Páginas rápidas e focadas em conversão para lançar um produto, captar leads ou validar uma ideia." },
@@ -248,7 +248,7 @@ const en: Dict = {
     subtitle: "Complete digital products, from database to interface, with the speed of No-Code and the flexibility of Low-Code.",
     items: [
       { title: "Web systems", description: "Dashboards, lean ERPs, client portals and internal tools with databases, business rules and access control." },
-      { title: "Full apps in Bubble.io", description: "From MVP to a product in operation: front end, back end, payments and integrations in one place." },
+      { title: "Full apps", description: "From MVP to a product in operation: front end, back end, payments and integrations in one place." },
       { title: "N8N automations", description: "Workflows that connect your systems and remove manual work: CRM, spreadsheets, email, WhatsApp and APIs." },
       { title: "AI solutions", description: "Agents, assistants and smart automations built into your process, developed with Claude Code and Codex." },
       { title: "Landing pages", description: "Fast, conversion-focused pages to launch a product, capture leads or validate an idea." },
@@ -368,7 +368,7 @@ const es: Dict = {
     subtitle: "Productos digitales completos, de la base de datos a la interfaz, con la velocidad del No-Code y la flexibilidad del Low-Code.",
     items: [
       { title: "Sistemas web", description: "Paneles, ERPs ligeros, portales de clientes y herramientas internas con base de datos, reglas de negocio y control de acceso." },
-      { title: "Apps completas en Bubble.io", description: "Del MVP al producto en operación: front-end, back-end, pagos e integraciones en un solo lugar." },
+      { title: "Apps completas", description: "Del MVP al producto en operación: front-end, back-end, pagos e integraciones en un solo lugar." },
       { title: "Automatizaciones con N8N", description: "Flujos que conectan tus sistemas y eliminan tareas manuales: CRM, hojas de cálculo, correo, WhatsApp y APIs." },
       { title: "Soluciones con IA", description: "Agentes, asistentes y automatizaciones inteligentes integrados a tu proceso, desarrollados con Claude Code y Codex." },
       { title: "Landing pages", description: "Páginas rápidas y enfocadas en conversión para lanzar un producto, captar leads o validar una idea." },
@@ -488,7 +488,7 @@ const fr: Dict = {
     subtitle: "Des produits numériques complets, de la base de données à l'interface, avec la rapidité du No-Code et la souplesse du Low-Code.",
     items: [
       { title: "Systèmes web", description: "Tableaux de bord, ERP légers, espaces clients et outils internes avec base de données, règles métier et contrôle d'accès." },
-      { title: "Apps complètes sur Bubble.io", description: "Du MVP au produit en exploitation : front-end, back-end, paiements et intégrations au même endroit." },
+      { title: "Apps complètes", description: "Du MVP au produit en exploitation : front-end, back-end, paiements et intégrations au même endroit." },
       { title: "Automatisations N8N", description: "Des workflows qui relient vos systèmes et suppriment les tâches manuelles : CRM, tableurs, e-mail, WhatsApp et API." },
       { title: "Solutions d'IA", description: "Agents, assistants et automatisations intelligentes intégrés à vos processus, développés avec Claude Code et Codex." },
       { title: "Landing pages", description: "Des pages rapides et orientées conversion pour lancer un produit, capter des leads ou valider une idée." },
@@ -897,6 +897,113 @@ const terminal: Record<Locale, string[]> = {
   fr: ["connecter bubble.io --api rest", "n8n workflow activer --whatsapp", "supabase auth --2fa ✓", "deploy --production ✓"],
 };
 
+// Seção de prazo x qualidade (gráficos ilustrativos, sem números).
+type Delivery = {
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+  steps: string[];
+  time: { title: string; badge: string; high: string; low: string; text: string; details: string[] };
+  quality: { title: string; badge: string; high: string; low: string; text: string; details: string[] };
+  note: string;
+};
+const delivery: Record<Locale, Delivery> = {
+  pt: {
+    eyebrow: "Prazo e qualidade",
+    title: "Menos tempo para lançar. Mais qualidade no resultado.",
+    subtitle: "Com no-code, low-code e IA, um app que levava meses hoje pode ficar pronto em semanas, dependendo da complexidade, com acabamento de produto profissional.",
+    steps: ["Tradicional", "No-code", "Low-code", "Com IA"],
+    time: {
+      title: "Tempo de entrega",
+      badge: "Cai",
+      high: "Mais tempo",
+      low: "Menos tempo",
+      text: "Blocos prontos, automações e IA cortam semanas de trabalho repetitivo.",
+      details: ["Meses de desenvolvimento do zero", "Semanas para o primeiro MVP", "Flexibilidade sem perder ritmo", "Ciclos ainda mais curtos"],
+    },
+    quality: {
+      title: "Qualidade",
+      badge: "Sobe",
+      high: "Mais qualidade",
+      low: "Menos qualidade",
+      text: "O tempo economizado vai para dados, segurança, testes e experiência de uso.",
+      details: ["Depende do tamanho do time", "Interface e dados consistentes", "Integrações e regras sob medida", "Revisão e testes acelerados"],
+    },
+    note: "Gráficos ilustrativos. O prazo real depende da complexidade de cada projeto.",
+  },
+  en: {
+    eyebrow: "Time and quality",
+    title: "Less time to launch. More quality in the result.",
+    subtitle: "With no-code, low-code and AI, an app that used to take months can now be ready in weeks, depending on complexity, with a professional finish.",
+    steps: ["Traditional", "No-code", "Low-code", "With AI"],
+    time: {
+      title: "Delivery time",
+      badge: "Down",
+      high: "More time",
+      low: "Less time",
+      text: "Ready-made blocks, automation and AI cut weeks of repetitive work.",
+      details: ["Months of building from scratch", "Weeks to the first MVP", "Flexibility without losing pace", "Even shorter cycles"],
+    },
+    quality: {
+      title: "Quality",
+      badge: "Up",
+      high: "Higher quality",
+      low: "Lower quality",
+      text: "The time saved goes into data, security, testing and user experience.",
+      details: ["Depends on team size", "Consistent interface and data", "Tailored integrations and rules", "Faster reviews and testing"],
+    },
+    note: "Illustrative charts. Actual timelines depend on each project's complexity.",
+  },
+  es: {
+    eyebrow: "Plazo y calidad",
+    title: "Menos tiempo para lanzar. Más calidad en el resultado.",
+    subtitle: "Con no-code, low-code e IA, una app que tardaba meses hoy puede estar lista en semanas, según la complejidad, con acabado profesional.",
+    steps: ["Tradicional", "No-code", "Low-code", "Con IA"],
+    time: {
+      title: "Tiempo de entrega",
+      badge: "Baja",
+      high: "Más tiempo",
+      low: "Menos tiempo",
+      text: "Bloques listos, automatizaciones e IA ahorran semanas de trabajo repetitivo.",
+      details: ["Meses de desarrollo desde cero", "Semanas para el primer MVP", "Flexibilidad sin perder ritmo", "Ciclos aún más cortos"],
+    },
+    quality: {
+      title: "Calidad",
+      badge: "Sube",
+      high: "Más calidad",
+      low: "Menos calidad",
+      text: "El tiempo ahorrado se invierte en datos, seguridad, pruebas y experiencia de uso.",
+      details: ["Depende del tamaño del equipo", "Interfaz y datos consistentes", "Integraciones y reglas a medida", "Revisión y pruebas más rápidas"],
+    },
+    note: "Gráficos ilustrativos. El plazo real depende de la complejidad de cada proyecto.",
+  },
+  fr: {
+    eyebrow: "Délais et qualité",
+    title: "Moins de temps pour lancer. Plus de qualité au final.",
+    subtitle: "Avec le no-code, le low-code et l'IA, une app qui prenait des mois peut être prête en quelques semaines, selon sa complexité, avec une finition professionnelle.",
+    steps: ["Classique", "No-code", "Low-code", "Avec l'IA"],
+    time: {
+      title: "Délai de livraison",
+      badge: "Baisse",
+      high: "Plus de temps",
+      low: "Moins de temps",
+      text: "Briques prêtes, automatisations et IA font gagner des semaines de tâches répétitives.",
+      details: ["Des mois de développement", "Quelques semaines pour le MVP", "De la souplesse sans perdre le rythme", "Des cycles encore plus courts"],
+    },
+    quality: {
+      title: "Qualité",
+      badge: "Hausse",
+      high: "Plus de qualité",
+      low: "Moins de qualité",
+      text: "Le temps gagné va aux données, à la sécurité, aux tests et à l'expérience.",
+      details: ["Dépend de la taille de l'équipe", "Interface et données cohérentes", "Intégrations et règles sur mesure", "Revue et tests accélérés"],
+    },
+    note: "Graphiques illustratifs. Le délai réel dépend de la complexité de chaque projet.",
+  },
+};
+
+const languageLabel: Record<Locale, string> = { pt: "Idioma", en: "Language", es: "Idioma", fr: "Langue" };
+
 const navAbout: Record<Locale, string> = { pt: "Sobre", en: "About", es: "Sobre mí", fr: "À propos" };
 
 const dictionaries: Record<Locale, Dict> = { pt, en, es, fr };
@@ -911,6 +1018,8 @@ export function getContent(locale: Locale) {
     statement: statement[locale],
     hiring: hiring[locale],
     intro: intro[locale],
+    delivery: delivery[locale],
+    languageLabel: languageLabel[locale],
     terminal: terminal[locale],
     story: story[locale],
     awards: awards[locale],

@@ -5,6 +5,7 @@ import { CountUp } from "./ui/motion";
 import { StackHub, Starfield } from "./ui/stack-hub";
 import { ParallaxOut, ScrollLitText, StackingCards } from "./ui/cinematic";
 import { HeroTerminal, ScrambleText } from "./ui/hero-tech";
+import { TrendChart } from "./ui/trend-chart";
 
 export function Container({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return <div className={`mx-auto w-full max-w-6xl px-5 sm:px-8 ${className}`}>{children}</div>;
@@ -83,7 +84,8 @@ export function Nav({ t, locale }: { t: Content; locale: Locale }) {
     { href: "#processo", label: t.nav.process },
   ];
   return (
-    <header className="hero-land sticky top-0 z-50 border-b border-line bg-ink/85 backdrop-blur-md">
+    <>
+    <header className="site-header hero-land fixed inset-x-0 top-0 z-50 border-b border-line bg-ink/85 backdrop-blur-md">
       <Container className="flex h-16 items-center justify-between">
         <a href="#" className="flex items-center gap-2 font-medium tracking-tight">
           <span className="grid h-7 w-7 place-items-center rounded-md border border-line bg-white/5 font-mono text-xs">
@@ -109,6 +111,8 @@ export function Nav({ t, locale }: { t: Content; locale: Locale }) {
         </div>
       </Container>
     </header>
+    <div aria-hidden className="h-16" />
+    </>
   );
 }
 
@@ -412,6 +416,53 @@ export function Services({ t }: { t: Content }) {
   );
 }
 
+export function Delivery({ t }: { t: Content }) {
+  const d = t.delivery;
+  const charts = [
+    { key: "time", data: d.time, values: [94, 58, 40, 18], color: "#e4e4e7", arrow: "↓" },
+    { key: "quality", data: d.quality, values: [42, 64, 78, 94], color: "#7dd3fc", arrow: "↑" },
+  ];
+  return (
+    <section id="prazo" className="relative isolate scroll-mt-16 overflow-hidden border-t border-line py-24 sm:py-32">
+      <Aurora className="opacity-40" />
+      <Container>
+        <SectionHeader eyebrow={d.eyebrow} title={d.title} subtitle={d.subtitle} />
+        <div className="mt-14 grid gap-4 lg:grid-cols-2">
+          {charts.map((c, i) => (
+            <article key={c.key} data-reveal style={{ ["--delay" as string]: `${i * 120}ms` }} className="card trend-card rounded-3xl p-6 sm:p-8">
+              <div className="flex items-start justify-between gap-4">
+                <div>
+                  <h3 className="text-xl font-medium tracking-tight sm:text-2xl">{c.data.title}</h3>
+                  <p className="mt-2 max-w-sm text-sm leading-relaxed text-muted">{c.data.text}</p>
+                </div>
+                <span
+                  className="flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-xs"
+                  style={{ borderColor: `${c.color}55`, color: c.color, background: `${c.color}12` }}
+                >
+                  <span aria-hidden className="text-sm leading-none">{c.arrow}</span>
+                  {c.data.badge}
+                </span>
+              </div>
+              <div className="mt-8">
+                <TrendChart
+                  values={c.values}
+                  steps={d.steps}
+                  details={c.data.details}
+                  color={c.color}
+                  high={c.data.high}
+                  low={c.data.low}
+                  title={c.data.title}
+                />
+              </div>
+            </article>
+          ))}
+        </div>
+        <p data-reveal className="mt-6 font-mono text-[11px] uppercase tracking-[0.15em] text-zinc-500">* {d.note}</p>
+      </Container>
+    </section>
+  );
+}
+
 export function Projects({ t }: { t: Content }) {
   const projects = t.projects.items;
   return (
@@ -561,7 +612,7 @@ export function Hiring({ t }: { t: Content }) {
 
 export function Footer({ t }: { t: Content }) {
   return (
-    <footer className="border-t border-line py-10">
+    <footer className="border-t border-line pb-28 pt-10 md:py-10">
       <Container className="flex flex-col items-center justify-between gap-4 text-sm text-muted sm:flex-row">
         <p>
           © {new Date().getFullYear()} {profile.name}. {t.footer.rights}
