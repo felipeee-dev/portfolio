@@ -60,13 +60,13 @@ export function Contact({ t }: { t: Content }) {
                 rel="noopener noreferrer"
                 className="card flex items-center gap-4 rounded-xl px-4 py-3"
               >
-                <WhatsAppIcon className="h-5 w-5 text-zinc-200" />
+                <WhatsAppIcon className="h-5 w-5 text-brand" />
                 <span className="text-sm">{profile.whatsappLabel}</span>
               </a>
             </li>
             <li>
               <a href={`mailto:${profile.email}`} className="card flex items-center gap-4 rounded-xl px-4 py-3">
-                <MailIcon className="h-5 w-5 text-accent" />
+                <MailIcon className="h-5 w-5 text-brand" />
                 <span className="text-sm">{profile.email}</span>
               </a>
             </li>
@@ -77,7 +77,7 @@ export function Contact({ t }: { t: Content }) {
                 rel="noopener noreferrer"
                 className="card flex items-center gap-4 rounded-xl px-4 py-3"
               >
-                <LinkedInIcon className="h-5 w-5 text-zinc-200" />
+                <LinkedInIcon className="h-5 w-5 text-brand" />
                 <span className="text-sm">LinkedIn</span>
               </a>
             </li>
@@ -132,7 +132,7 @@ export function Contact({ t }: { t: Content }) {
           </label>
           <button
             type="submit"
-            className="flex w-full items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-medium text-black transition-opacity hover:opacity-85"
+            className="btn-brand flex w-full items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-medium"
           >
             <WhatsAppIcon className="h-4 w-4" />
             {contact.submit}

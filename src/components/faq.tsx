@@ -147,7 +147,7 @@ function FaqCta({ f, href }: { f: Content["faq"]; href: string }) {
         href={href}
         target="_blank"
         rel="noopener noreferrer"
-        className="mt-5 inline-flex items-center gap-2.5 rounded-full bg-white px-5 py-2.5 text-sm font-medium text-black transition-transform hover:scale-[1.03] active:scale-[0.98]"
+        className="btn-brand mt-5 inline-flex items-center gap-2.5 rounded-full px-5 py-2.5 text-sm font-medium"
       >
         <WhatsAppIcon className="h-4 w-4" />
         {f.ctaButton}

@@ -8,6 +8,8 @@
   --color-line: rgb(var(--fg-rgb) / 0.08);
   --color-muted: var(--color-zinc-400);
   --color-accent: #e4e4e7;
+  --color-brand: #22c55e;
+  --color-brand-ink: #03140a;
 }
 
 /* ------------------------------------------------------------------ */
@@ -21,9 +23,12 @@
   --s1: #121216;
   --s2: #1f1f25;
   --shadow-rgb: 0 0 0;
+  --brand-rgb: 34 197 94;
 }
 html[data-theme="light"] {
   color-scheme: light;
+  --color-brand: #16a34a;
+  --brand-rgb: 22 163 74;
   --fg: #0a0a0b;
   --fg-rgb: 10 10 11;
   --s0: #ffffff;
@@ -891,3 +896,25 @@ html[data-theme="light"] .db-core .db-line { stroke: url(#db-silver-line); }
 html[data-theme="light"] .db-core .db-cap { fill: url(#db-silver-cap); }
 html[data-theme="light"] .db-core .db-pulse { stroke: #ffffff; filter: drop-shadow(0 0 2px rgb(24 24 27 / 0.55)); }
 html[data-theme="light"] .db-core .db-led { fill: #27272a; }
+
+/* ------------------------------------------------------------------ */
+/* Verde de destaque (CTAs e ícones sociais)                          */
+/* ------------------------------------------------------------------ */
+.btn-brand { background: var(--color-brand); color: var(--color-brand-ink); box-shadow: 0 0 28px -8px rgb(var(--brand-rgb) / 0.75); transition: transform 200ms, box-shadow 200ms; }
+.btn-brand:hover { box-shadow: 0 0 36px -6px rgb(var(--brand-rgb) / 0.9); }
+.btn-brand:active { transform: scale(0.98); }
+.btn-shine.btn-brand::after { background: linear-gradient(110deg, transparent 35%, rgb(255 255 255 / 0.55) 50%, transparent 65%); }
+
+/* Chamada final: botão que brilha e pulsa */
+.cta-final-glow { position: absolute; inset: -40% -20%; border-radius: 9999px; background: radial-gradient(closest-side, rgb(var(--brand-rgb) / 0.35), transparent); animation: cta-breathe 3s ease-in-out infinite; pointer-events: none; }
+.cta-final-btn { position: relative; isolation: isolate; }
+.cta-final-btn .cta-ring { position: absolute; inset: 0; border-radius: inherit; border: 2px solid rgb(var(--brand-rgb) / 0.8); animation: cta-ring 2.2s cubic-bezier(0.2, 0.6, 0.3, 1) infinite; pointer-events: none; }
+.cta-final-btn .cta-ring:nth-child(2) { animation-delay: 1.1s; }
+.cta-final-btn:hover { transform: translateY(-2px) scale(1.03); }
+@keyframes cta-ring { 0% { transform: scale(1); opacity: 0.9; } 100% { transform: scale(1.35, 1.7); opacity: 0; } }
+@keyframes cta-breathe { 0%, 100% { opacity: 0.55; transform: scale(0.92); } 50% { opacity: 1; transform: scale(1.05); } }
+.offscreen .cta-final-glow, .offscreen .cta-ring, .offscreen .btn-shine::after { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .cta-final-glow, .cta-final-btn .cta-ring { animation: none; }
+  .cta-final-btn .cta-ring { opacity: 0; }
+}
