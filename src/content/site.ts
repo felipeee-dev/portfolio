@@ -42,6 +42,7 @@ export const tools = [
   { name: "Stripe", category: "payments" },
   { name: "Z-API", category: "whatsapp" },
   { name: "Meta Business (WhatsApp)", category: "whatsapp" },
+  { name: "PostHog", category: "analytics" },
   { name: "Postman", category: "apis" },
   { name: "GitHub", category: "versioning" },
   { name: "Vercel", category: "deploy" },
@@ -180,6 +181,7 @@ const pt: Dict = {
     toolCategories: {
       apps: "Apps", database: "Banco de dados", backend: "Back-end", automation: "Automação", sites: "Sites",
       ai: "IA", payments: "Pagamentos", whatsapp: "WhatsApp", apis: "APIs", versioning: "Versionamento", deploy: "Deploy",
+      analytics: "Análise de produto",
     },
   },
   process: {
@@ -297,6 +299,7 @@ const en: Dict = {
     toolCategories: {
       apps: "Apps", database: "Database", backend: "Back end", automation: "Automation", sites: "Sites",
       ai: "AI", payments: "Payments", whatsapp: "WhatsApp", apis: "APIs", versioning: "Version control", deploy: "Deploy",
+      analytics: "Product analytics",
     },
   },
   process: {
@@ -414,6 +417,7 @@ const es: Dict = {
     toolCategories: {
       apps: "Apps", database: "Base de datos", backend: "Back-end", automation: "Automatización", sites: "Sitios",
       ai: "IA", payments: "Pagos", whatsapp: "WhatsApp", apis: "APIs", versioning: "Versionado", deploy: "Deploy",
+      analytics: "Analítica de producto",
     },
   },
   process: {
@@ -531,6 +535,7 @@ const fr: Dict = {
     toolCategories: {
       apps: "Apps", database: "Base de données", backend: "Back-end", automation: "Automatisation", sites: "Sites",
       ai: "IA", payments: "Paiements", whatsapp: "WhatsApp", apis: "API", versioning: "Versionnage", deploy: "Déploiement",
+      analytics: "Analyse produit",
     },
   },
   process: {
