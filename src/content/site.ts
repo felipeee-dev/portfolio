@@ -628,12 +628,12 @@ const about: Record<Locale, { eyebrow: string; title: string; text: string; skil
 // Hub de stacks do hero: nós ligados à foto por circuitos animados.
 // `side` e `slot` definem a posição (3 de cada lado). `color` é a cor do nó.
 export const hubNodes = [
-  { id: "bubble", name: "Bubble.io", logo: "/logos/bubble.svg", color: "#4f46e5", side: "left", slot: 0 },
-  { id: "n8n", name: "N8N", logo: "/logos/n8n.svg", color: "#ea4b71", side: "left", slot: 1 },
-  { id: "supabase", name: "Supabase", logo: "/logos/supabase.svg", color: "#3ecf8e", side: "left", slot: 2 },
-  { id: "xano", name: "Xano", logo: "/logos/xano.svg", color: "#3b82f6", side: "right", slot: 0 },
-  { id: "claude", name: "Claude Code", logo: "/logos/claude-code.svg", color: "#d97757", side: "right", slot: 1 },
-  { id: "cursor", name: "Cursor", logo: "/logos/cursor.svg", color: "#e4e4e7", side: "right", slot: 2 },
+  { id: "bubble", name: "Bubble.io", logo: "/logos/bubble.svg", color: "#ffffff", side: "left", slot: 0 },
+  { id: "n8n", name: "N8N", logo: "/logos/n8n.svg", color: "#ffffff", side: "left", slot: 1 },
+  { id: "supabase", name: "Supabase", logo: "/logos/supabase.svg", color: "#ffffff", side: "left", slot: 2 },
+  { id: "xano", name: "Xano", logo: "/logos/xano.svg", color: "#ffffff", side: "right", slot: 0 },
+  { id: "claude", name: "Claude Code", logo: "/logos/claude-code.svg", color: "#ffffff", side: "right", slot: 1 },
+  { id: "cursor", name: "Cursor", logo: "/logos/cursor.svg", color: "#ffffff", side: "right", slot: 2 },
 ] as const;
 export type HubNodeId = (typeof hubNodes)[number]["id"];
 
@@ -1004,6 +1004,60 @@ const delivery: Record<Locale, Delivery> = {
 
 const languageLabel: Record<Locale, string> = { pt: "Idioma", en: "Language", es: "Idioma", fr: "Langue" };
 
+// Próximos passos (mapa 3D).
+type Roadmap = {
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+  steps: { tag: string; title: string; description: string; topics?: string[] }[];
+};
+const roadmap: Record<Locale, Roadmap> = {
+  pt: {
+    eyebrow: "Próximos passos",
+    title: "Para onde estou indo",
+    subtitle: "Meu objetivo é me tornar cada vez mais um programador autossuficiente, que domina o que é necessário para construir um produto forte e bem posicionado.",
+    steps: [
+      { tag: "Hoje", title: "Full Stack No-Code e Low-Code", description: "Sistemas, apps e automações em produção." },
+      { tag: "Passo 01", title: "Engenharia de Software", description: "Formação como engenheiro de software." },
+      { tag: "Passo 02", title: "Product Builder", description: "Especialização após a formação.", topics: ["Design Patterns", "Gestão de Produtos Digitais", "Product Discovery", "Product Strategy"] },
+      { tag: "Objetivo", title: "Programador autossuficiente", description: "Do código à estratégia: produtos fortes e bem posicionados." },
+    ],
+  },
+  en: {
+    eyebrow: "Next steps",
+    title: "Where I'm heading",
+    subtitle: "My goal is to become an ever more self-sufficient developer, mastering everything it takes to build a strong, well-positioned product.",
+    steps: [
+      { tag: "Today", title: "Full Stack No-Code & Low-Code", description: "Systems, apps and automations in production." },
+      { tag: "Step 01", title: "Software Engineering", description: "Degree in software engineering." },
+      { tag: "Step 02", title: "Product Builder", description: "Specialization after graduating.", topics: ["Design Patterns", "Digital Product Management", "Product Discovery", "Product Strategy"] },
+      { tag: "Goal", title: "Self-sufficient developer", description: "From code to strategy: strong, well-positioned products." },
+    ],
+  },
+  es: {
+    eyebrow: "Próximos pasos",
+    title: "Hacia dónde voy",
+    subtitle: "Mi objetivo es ser un programador cada vez más autosuficiente, que domina lo necesario para construir un producto fuerte y bien posicionado.",
+    steps: [
+      { tag: "Hoy", title: "Full Stack No-Code y Low-Code", description: "Sistemas, apps y automatizaciones en producción." },
+      { tag: "Paso 01", title: "Ingeniería de Software", description: "Formación como ingeniero de software." },
+      { tag: "Paso 02", title: "Product Builder", description: "Especialización después de la formación.", topics: ["Design Patterns", "Gestión de Productos Digitales", "Product Discovery", "Product Strategy"] },
+      { tag: "Objetivo", title: "Programador autosuficiente", description: "Del código a la estrategia: productos fuertes y bien posicionados." },
+    ],
+  },
+  fr: {
+    eyebrow: "Prochaines étapes",
+    title: "Là où je vais",
+    subtitle: "Mon objectif : devenir un développeur de plus en plus autonome, qui maîtrise tout ce qu'il faut pour construire un produit solide et bien positionné.",
+    steps: [
+      { tag: "Aujourd'hui", title: "Full Stack No-Code et Low-Code", description: "Systèmes, apps et automatisations en production." },
+      { tag: "Étape 01", title: "Génie logiciel", description: "Diplôme d'ingénieur logiciel." },
+      { tag: "Étape 02", title: "Product Builder", description: "Spécialisation après le diplôme.", topics: ["Design Patterns", "Gestion de produits numériques", "Product Discovery", "Product Strategy"] },
+      { tag: "Objectif", title: "Développeur autonome", description: "Du code à la stratégie : des produits solides et bien positionnés." },
+    ],
+  },
+};
+
 const navAbout: Record<Locale, string> = { pt: "Sobre", en: "About", es: "Sobre mí", fr: "À propos" };
 
 const dictionaries: Record<Locale, Dict> = { pt, en, es, fr };
@@ -1018,6 +1072,7 @@ export function getContent(locale: Locale) {
     statement: statement[locale],
     hiring: hiring[locale],
     intro: intro[locale],
+    roadmap: roadmap[locale],
     delivery: delivery[locale],
     languageLabel: languageLabel[locale],
     terminal: terminal[locale],

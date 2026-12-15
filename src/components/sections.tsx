@@ -6,6 +6,7 @@ import { StackHub, Starfield } from "./ui/stack-hub";
 import { ParallaxOut, ScrollLitText, StackingCards } from "./ui/cinematic";
 import { HeroTerminal, ScrambleText } from "./ui/hero-tech";
 import { TrendChart } from "./ui/trend-chart";
+import { Roadmap3D } from "./roadmap";
 
 export function Container({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return <div className={`mx-auto w-full max-w-6xl px-5 sm:px-8 ${className}`}>{children}</div>;
@@ -15,9 +16,9 @@ export function Container({ children, className = "" }: { children: React.ReactN
 export function Aurora({ className = "" }: { className?: string }) {
   return (
     <div aria-hidden className={`pointer-events-none absolute inset-0 -z-10 overflow-hidden ${className}`}>
-      <div className="aurora-blob left-[4%] top-[2%] h-[520px] w-[520px]" style={{ ["--blob" as string]: "rgb(56 189 248 / 0.10)" }} />
-      <div className="aurora-blob right-[2%] top-[18%] h-[620px] w-[620px] [animation-delay:-8s]" style={{ ["--blob" as string]: "rgb(139 92 246 / 0.08)" }} />
-      <div className="aurora-blob left-[34%] top-[40%] h-[460px] w-[460px] [animation-delay:-16s]" style={{ ["--blob" as string]: "rgb(52 211 153 / 0.05)" }} />
+      <div className="aurora-blob left-[4%] top-[2%] h-[520px] w-[520px]" style={{ ["--blob" as string]: "rgb(255 255 255 / 0.06)" }} />
+      <div className="aurora-blob right-[2%] top-[18%] h-[620px] w-[620px] [animation-delay:-8s]" style={{ ["--blob" as string]: "rgb(255 255 255 / 0.045)" }} />
+      <div className="aurora-blob left-[34%] top-[40%] h-[460px] w-[460px] [animation-delay:-16s]" style={{ ["--blob" as string]: "rgb(255 255 255 / 0.03)" }} />
     </div>
   );
 }
@@ -127,8 +128,8 @@ function FlowVisual({ flow }: { flow: Content["flow"] }) {
         <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
         <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
         <span className="ml-3 font-mono text-xs text-muted">{flow.file}</span>
-        <span className="ml-auto flex items-center gap-1.5 font-mono text-[11px] text-emerald-400">
-          <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-emerald-400" /> {flow.status}
+        <span className="ml-auto flex items-center gap-1.5 font-mono text-[11px] text-zinc-200">
+          <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-zinc-200" /> {flow.status}
         </span>
       </div>
       <div className="grid gap-4 p-5 sm:grid-cols-4 sm:gap-0">
@@ -140,7 +141,7 @@ function FlowVisual({ flow }: { flow: Content["flow"] }) {
             </div>
             {i < nodes.length - 1 && (
               <svg className="absolute -right-[7.5%] top-1/2 hidden h-2 w-[15%] -translate-y-1/2 sm:block" aria-hidden>
-                <line x1="0" y1="4" x2="100%" y2="4" stroke="#7dd3fc" strokeOpacity="0.6" className="flow-line" />
+                <line x1="0" y1="4" x2="100%" y2="4" stroke="#ffffff" strokeOpacity="0.6" className="flow-line" />
               </svg>
             )}
           </div>
@@ -149,7 +150,7 @@ function FlowVisual({ flow }: { flow: Content["flow"] }) {
       <div className="border-t border-line bg-black/40 px-5 py-4 font-mono text-xs leading-6">
         {logs.map((l) => (
           <p key={l} className="flex items-center gap-2 text-muted">
-            <CheckIcon className="h-3.5 w-3.5 text-emerald-400" />
+            <CheckIcon className="h-3.5 w-3.5 text-zinc-200" />
             <span>{l}</span>
           </p>
         ))}
@@ -172,7 +173,7 @@ function HeroHud() {
       <span className={`${label} right-8 top-[3px]`}>BR · UTC−3</span>
       <span className={`${label} bottom-[3px] left-8`}>No-code · Low-code · IA</span>
       <span className={`${label} bottom-[3px] right-8 flex items-center gap-2`}>
-        <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-emerald-400" /> Online
+        <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-zinc-200" /> Online
       </span>
     </div>
   );
@@ -194,7 +195,7 @@ export function Hero({ t }: { t: Content }) {
         <ParallaxOut>
         <div className="mx-auto max-w-5xl text-center" data-reveal>
           <span className="inline-flex items-center gap-2 rounded-full border border-line bg-white/[0.03] px-3 py-1 text-xs text-muted">
-            <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-emerald-400" />
+            <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-zinc-200" />
             {hero.badge}
           </span>
           <h1 className="text-gradient mt-6 pb-2 text-4xl font-semibold leading-[1.08] tracking-tight sm:text-6xl lg:text-[4.25rem]">
@@ -206,7 +207,7 @@ export function Hero({ t }: { t: Content }) {
           <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <a
               href="#contato"
-              className="btn-shine group inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-medium text-black shadow-[0_0_30px_-6px_rgba(125,211,252,0.6)] transition-opacity hover:opacity-90"
+              className="btn-shine group inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-medium text-black shadow-[0_0_30px_-6px_rgba(255,255,255,0.6)] transition-opacity hover:opacity-90"
             >
               {hero.primaryCta}
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
@@ -385,6 +386,19 @@ export function Awards({ t }: { t: Content }) {
   );
 }
 
+export function Roadmap({ t }: { t: Content }) {
+  const r = t.roadmap;
+  return (
+    <section id="proximos-passos" className="relative isolate scroll-mt-16 overflow-hidden border-t border-line py-24 sm:py-32">
+      <Aurora className="opacity-60" />
+      <Container>
+        <SectionHeader eyebrow={r.eyebrow} title={r.title} subtitle={r.subtitle} />
+        <Roadmap3D steps={r.steps} />
+      </Container>
+    </section>
+  );
+}
+
 export function Statement({ t }: { t: Content }) {
   return (
     <section className="relative isolate border-t border-line">
@@ -403,7 +417,7 @@ export function Services({ t }: { t: Content }) {
         <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {services.map((s, i) => (
             <article key={s.title} data-reveal style={{ ["--delay" as string]: `${(i % 3) * 90}ms` }} className="card group rounded-2xl p-6">
-              <div className="grid h-10 w-10 place-items-center rounded-lg border border-line bg-white/[0.04] text-accent transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:rotate-[-6deg] group-hover:shadow-[0_0_20px_-4px_rgba(125,211,252,0.7)]">
+              <div className="grid h-10 w-10 place-items-center rounded-lg border border-line bg-white/[0.04] text-accent transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:rotate-[-6deg] group-hover:shadow-[0_0_20px_-4px_rgba(255,255,255,0.7)]">
                 <ServiceIcon name={s.icon} className="h-5 w-5" />
               </div>
               <h3 className="mt-5 text-lg font-medium">{s.title}</h3>
@@ -419,8 +433,8 @@ export function Services({ t }: { t: Content }) {
 export function Delivery({ t }: { t: Content }) {
   const d = t.delivery;
   const charts = [
-    { key: "time", data: d.time, values: [94, 58, 40, 18], color: "#e4e4e7", arrow: "↓" },
-    { key: "quality", data: d.quality, values: [42, 64, 78, 94], color: "#7dd3fc", arrow: "↑" },
+    { key: "time", data: d.time, values: [94, 58, 40, 18], color: "#a1a1aa", arrow: "↓" },
+    { key: "quality", data: d.quality, values: [42, 64, 78, 94], color: "#ffffff", arrow: "↑" },
   ];
   return (
     <section id="prazo" className="relative isolate scroll-mt-16 overflow-hidden border-t border-line py-24 sm:py-32">

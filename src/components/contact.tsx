@@ -60,7 +60,7 @@ export function Contact({ t }: { t: Content }) {
                 rel="noopener noreferrer"
                 className="card flex items-center gap-4 rounded-xl px-4 py-3"
               >
-                <WhatsAppIcon className="h-5 w-5 text-emerald-400" />
+                <WhatsAppIcon className="h-5 w-5 text-zinc-200" />
                 <span className="text-sm">{profile.whatsappLabel}</span>
               </a>
             </li>
@@ -77,7 +77,7 @@ export function Contact({ t }: { t: Content }) {
                 rel="noopener noreferrer"
                 className="card flex items-center gap-4 rounded-xl px-4 py-3"
               >
-                <LinkedInIcon className="h-5 w-5 text-sky-400" />
+                <LinkedInIcon className="h-5 w-5 text-zinc-200" />
                 <span className="text-sm">LinkedIn</span>
               </a>
             </li>
