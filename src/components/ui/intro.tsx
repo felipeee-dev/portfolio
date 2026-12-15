@@ -73,8 +73,8 @@ export function Intro({ quote, author, skip }: { quote: string; author: string; 
           onComplete={onQuoteDone}
           blurAmount={6}
           borderColor="#ffffff"
-          animationDuration={0.22}
-          pauseBetweenAnimations={0.18}
+          animationDuration={0.18}
+          pauseBetweenAnimations={0.15}
           className="intro-focus px-6 text-[2rem] font-semibold leading-tight tracking-tight sm:text-5xl lg:text-6xl"
         />
         <p className="mt-10 font-mono text-xs uppercase tracking-[0.35em] text-muted sm:text-sm">— {author}</p>
