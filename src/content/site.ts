@@ -618,12 +618,12 @@ const about: Record<Locale, { eyebrow: string; title: string; text: string; skil
 // Hub de stacks do hero: nós ligados à foto por circuitos animados.
 // `side` e `slot` definem a posição (3 de cada lado). `color` é a cor do nó.
 export const hubNodes = [
-  { id: "bubble", name: "Bubble.io", mono: "B", color: "#8b8cff", side: "left", slot: 0 },
-  { id: "n8n", name: "N8N", mono: "n8n", color: "#ff6d8a", side: "left", slot: 1 },
-  { id: "supabase", name: "Supabase", mono: "S", color: "#3ecf8e", side: "left", slot: 2 },
-  { id: "xano", name: "Xano", mono: "X", color: "#60a5fa", side: "right", slot: 0 },
-  { id: "claude", name: "Claude Code", mono: "CC", color: "#e8906b", side: "right", slot: 1 },
-  { id: "cursor", name: "Cursor", mono: "Cu", color: "#e4e4e7", side: "right", slot: 2 },
+  { id: "bubble", name: "Bubble.io", logo: "/logos/bubble.svg", color: "#4f46e5", side: "left", slot: 0 },
+  { id: "n8n", name: "N8N", logo: "/logos/n8n.svg", color: "#ea4b71", side: "left", slot: 1 },
+  { id: "supabase", name: "Supabase", logo: "/logos/supabase.svg", color: "#3ecf8e", side: "left", slot: 2 },
+  { id: "xano", name: "Xano", logo: "/logos/xano.svg", color: "#3b82f6", side: "right", slot: 0 },
+  { id: "claude", name: "Claude Code", logo: "/logos/claude-code.svg", color: "#d97757", side: "right", slot: 1 },
+  { id: "cursor", name: "Cursor", logo: "/logos/cursor.svg", color: "#e4e4e7", side: "right", slot: 2 },
 ] as const;
 export type HubNodeId = (typeof hubNodes)[number]["id"];
 
@@ -678,6 +678,27 @@ const hub: Record<Locale, { label: string; hint: string; nodes: Record<HubNodeId
   },
 };
 
+
+// Frase de impacto que acende palavra por palavra durante a rolagem.
+const statement: Record<Locale, { eyebrow: string; text: string }> = {
+  pt: {
+    eyebrow: "Manifesto",
+    text: "Eu não entrego telas. Entrego sistemas que funcionam, automatizam o trabalho repetitivo e fazem o seu negócio rodar sozinho, todos os dias.",
+  },
+  en: {
+    eyebrow: "Manifesto",
+    text: "I don't deliver screens. I deliver systems that work, automate repetitive tasks and keep your business running on its own, every single day.",
+  },
+  es: {
+    eyebrow: "Manifiesto",
+    text: "No entrego pantallas. Entrego sistemas que funcionan, automatizan el trabajo repetitivo y hacen que tu negocio funcione solo, todos los días.",
+  },
+  fr: {
+    eyebrow: "Manifeste",
+    text: "Je ne livre pas des écrans. Je livre des systèmes qui fonctionnent, automatisent les tâches répétitives et font tourner votre activité tout seuls, chaque jour.",
+  },
+};
+
 const navAbout: Record<Locale, string> = { pt: "Sobre", en: "About", es: "Sobre mí", fr: "À propos" };
 
 const dictionaries: Record<Locale, Dict> = { pt, en, es, fr };
@@ -689,6 +710,7 @@ export function getContent(locale: Locale) {
     nav: { ...t.nav, about: navAbout[locale] },
     about: about[locale],
     hub: hub[locale],
+    statement: statement[locale],
     services: { ...t.services, items: t.services.items.map((s, i) => ({ ...s, icon: serviceIcons[i] })) },
     projects: { ...t.projects, items: t.projects.items.map((p, i) => ({ ...p, stack: projectStacks[i] })) },
   };

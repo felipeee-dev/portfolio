@@ -4,7 +4,7 @@
 // ferramentas principais. Adaptado da ideia de um hero com hub central e nós
 // flutuantes, sem nada de cripto e com a identidade visual do portfólio.
 
-import { useCallback, useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { hubNodes, type HubNodeId } from "@/content/site";
 import { usePrefersReducedMotion } from "./use-reduced-motion";
 
@@ -218,50 +218,123 @@ function Circuits({ active, reduced }: { active: HubNodeId | null; reduced: bool
   );
 }
 
-/* ----------------------------------- Hub ---------------------------------- */
-function Core({ photo, name, energized }: { photo: string | null; name: string; energized: boolean }) {
-  const [tilt, setTilt] = useState({ x: 0, y: 0 });
-  const onMove = useCallback((e: React.PointerEvent<HTMLDivElement>) => {
-    const r = e.currentTarget.getBoundingClientRect();
-    setTilt({
-      x: ((e.clientY - r.top) / r.height - 0.5) * -16,
-      y: ((e.clientX - r.left) / r.width - 0.5) * 18,
-    });
-  }, []);
+/* ------------------------- Núcleo: banco de dados 3D ---------------------- */
+function DatabaseCore({ color, energized, reduced }: { color: string; energized: boolean; reduced: boolean }) {
+  const id = useId().replace(/:/g, "");
+  // Cilindro em perspectiva: topo em y=34, base em y=126, raio 46 x 13.
+  const cx = 70;
+  const rx = 46;
+  const ry = 13;
+  const top = 34;
+  const bottom = 126;
+  const body = `M ${cx - rx} ${top} V ${bottom} A ${rx} ${ry} 0 0 0 ${cx + rx} ${bottom} V ${top} A ${rx} ${ry} 0 0 1 ${cx - rx} ${top} Z`;
+  const levels = [top + 31, top + 62];
 
   return (
-    <div
-      className="absolute left-1/2 top-1/2 z-20 aspect-square w-[14%] -translate-x-1/2 -translate-y-1/2"
-      style={{ perspective: "700px" }}
-    >
+    <div className="absolute left-1/2 top-1/2 z-20 aspect-[140/160] w-[15%] -translate-x-1/2 -translate-y-1/2">
       <div
         aria-hidden
-        className={`absolute -inset-[35%] rounded-full bg-sky-400/25 blur-3xl transition-all duration-500 ${
-          energized ? "scale-110 opacity-100" : "scale-100 opacity-60"
+        className={`absolute -inset-[45%] rounded-full blur-3xl transition-all duration-700 ${
+          energized ? "scale-110 opacity-90" : "scale-100 opacity-60"
         }`}
+        style={{ background: `radial-gradient(circle, ${color}55, transparent 65%)` }}
       />
-      <div
-        onPointerMove={onMove}
-        onPointerLeave={() => setTilt({ x: 0, y: 0 })}
-        style={{ transform: `rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`, transformStyle: "preserve-3d" }}
-        className="hub-ring relative h-full w-full rounded-[28%] p-[3px] shadow-[0_18px_60px_rgba(56,189,248,0.35)] transition-transform duration-200"
-      >
-        <div className="relative h-full w-full overflow-hidden rounded-[26%] bg-[radial-gradient(circle_at_50%_30%,#3f3f46,#0c0c0e_75%)]">
-          {photo ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={photo} alt={name} className="h-full w-full object-cover" draggable={false} />
-          ) : (
-            <span className="grid h-full w-full place-items-center font-mono text-2xl text-zinc-400">FS</span>
-          )}
-          <div aria-hidden className="absolute inset-x-[15%] top-[4%] h-px bg-white/50 blur-[0.5px]" />
-        </div>
-      </div>
+      <svg viewBox="0 0 140 160" className="relative h-full w-full overflow-visible" aria-hidden>
+        <defs>
+          <linearGradient id={`${id}-glass`} x1="0" x2="1">
+            <stop offset="0" stopColor="#0f172a" stopOpacity="0.9" />
+            <stop offset="0.5" stopColor="#1e293b" stopOpacity="0.55" />
+            <stop offset="1" stopColor="#0f172a" stopOpacity="0.9" />
+          </linearGradient>
+          <linearGradient id={`${id}-liquid`} x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0" stopColor={color} style={{ transition: "stop-color 600ms" }} />
+            <stop offset="1" stopColor="#6366f1" stopOpacity="0.9" />
+          </linearGradient>
+          <linearGradient id={`${id}-shine`} x1="0" x2="1">
+            <stop offset="0" stopColor="#fff" stopOpacity="0" />
+            <stop offset="0.25" stopColor="#fff" stopOpacity="0.35" />
+            <stop offset="0.4" stopColor="#fff" stopOpacity="0" />
+          </linearGradient>
+          <clipPath id={`${id}-clip`}>
+            <path d={body} />
+          </clipPath>
+          <filter id={`${id}-glow`} x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="3" result="b" />
+            <feMerge>
+              <feMergeNode in="b" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+
+        {/* corpo de vidro */}
+        <path d={body} fill={`url(#${id}-glass)`} />
+
+        {/* líquido que enche e esvazia */}
+        <g clipPath={`url(#${id}-clip)`}>
+          <g>
+            <rect x={cx - rx - 2} y="0" width={rx * 2 + 4} height="200" fill={`url(#${id}-liquid)`} opacity="0.85" />
+            <ellipse cx={cx} cy="0" rx={rx} ry={ry} fill={color} opacity="0.95" filter={`url(#${id}-glow)`} style={{ transition: "fill 600ms" }} />
+            {!reduced && (
+              <animateTransform
+                attributeName="transform"
+                type="translate"
+                values={`0 ${bottom}; 0 ${top + 8}; 0 ${top + 8}; 0 ${bottom}`}
+                keyTimes="0; 0.45; 0.6; 1"
+                dur="7s"
+                calcMode="spline"
+                keySplines="0.4 0 0.2 1; 0 0 1 1; 0.4 0 0.2 1"
+                repeatCount="indefinite"
+              />
+            )}
+            {reduced && <animateTransform attributeName="transform" type="translate" values={`0 ${top + 40}`} dur="1s" fill="freeze" />}
+          </g>
+          {/* bolhas */}
+          {!reduced &&
+            [28, 52, 84, 104].map((x, i) => (
+              <circle key={x} cx={x} r={1.6 + (i % 2)} fill="#fff" opacity="0.6">
+                <animate attributeName="cy" values={`${bottom + 6};${top}`} dur={`${2.4 + i * 0.6}s`} begin={`${i * 0.7}s`} repeatCount="indefinite" />
+                <animate attributeName="opacity" values="0;0.7;0" dur={`${2.4 + i * 0.6}s`} begin={`${i * 0.7}s`} repeatCount="indefinite" />
+              </circle>
+            ))}
+        </g>
+
+        {/* anéis dos discos */}
+        {levels.map((y) => (
+          <path
+            key={y}
+            d={`M ${cx - rx} ${y} A ${rx} ${ry} 0 0 0 ${cx + rx} ${y}`}
+            fill="none"
+            stroke="#7dd3fc"
+            strokeOpacity="0.45"
+            strokeWidth="1.2"
+          />
+        ))}
+        <path d={`M ${cx - rx} ${bottom} A ${rx} ${ry} 0 0 0 ${cx + rx} ${bottom}`} fill="none" stroke="#7dd3fc" strokeOpacity="0.7" strokeWidth="1.4" />
+        <path d={`M ${cx - rx} ${top} V ${bottom} M ${cx + rx} ${top} V ${bottom}`} stroke="#7dd3fc" strokeOpacity="0.5" strokeWidth="1.2" />
+
+        {/* tampa */}
+        <ellipse cx={cx} cy={top} rx={rx} ry={ry} fill="#0b1220" stroke="#bae6fd" strokeOpacity="0.9" strokeWidth="1.5" filter={`url(#${id}-glow)`} />
+        <ellipse cx={cx} cy={top} rx={rx - 12} ry={ry - 4} fill="none" stroke="#7dd3fc" strokeOpacity="0.35" strokeDasharray="3 4">
+          {!reduced && <animate attributeName="stroke-dashoffset" values="0;-28" dur="2.5s" repeatCount="indefinite" />}
+        </ellipse>
+
+        {/* reflexo */}
+        <path d={body} fill={`url(#${id}-shine)`} />
+
+        {/* luzes de atividade */}
+        {levels.concat([bottom - 14]).map((y, i) => (
+          <circle key={y} cx={cx + rx - 10} cy={y - 10} r="2" fill={i === 1 ? color : "#7dd3fc"} filter={`url(#${id}-glow)`}>
+            {!reduced && <animate attributeName="opacity" values="1;0.2;1" dur={`${1.2 + i * 0.5}s`} repeatCount="indefinite" />}
+          </circle>
+        ))}
+      </svg>
     </div>
   );
 }
 
 /* --------------------------------- Stage ---------------------------------- */
-export function StackHub({ text, photo, name }: { text: HubText; photo: string | null; name: string }) {
+export function StackHub({ text }: { text: HubText }) {
   const reduced = usePrefersReducedMotion();
   const [active, setActive] = useState<HubNodeId | null>(null);
   const [auto, setAuto] = useState<HubNodeId | null>(null);
@@ -291,36 +364,57 @@ export function StackHub({ text, photo, name }: { text: HubText; photo: string |
     <div className="relative mx-auto w-full max-w-5xl">
       <div className="relative w-full" style={{ aspectRatio: `${VB_W} / ${VB_H}` }}>
         <Circuits active={current} reduced={reduced} />
-        <Core photo={photo} name={name} energized={!!current} />
+        <DatabaseCore color={currentNode?.color ?? ACCENT} energized={!!current} reduced={reduced} />
 
         {nodes.map((n) => {
           const on = current === n.id;
+          const left = n.side === "left";
           return (
-            <button
+            <div
               key={n.id}
-              type="button"
-              aria-pressed={active === n.id}
-              aria-label={`${n.name}: ${text.nodes[n.id].description}`}
-              onPointerEnter={() => select(n.id)}
-              onPointerLeave={() => select(null)}
-              onFocus={() => select(n.id)}
-              onBlur={() => select(null)}
-              onClick={() => select(n.id)}
-              style={{ left: `${(n.x / VB_W) * 100}%`, top: `${(n.y / VB_H) * 100}%`, ["--node" as string]: n.color }}
-              className={`group absolute z-20 flex -translate-x-1/2 -translate-y-1/2 items-center gap-2 rounded-full border bg-zinc-950/80 py-1 pl-1 pr-1 backdrop-blur-md transition-all duration-200 sm:pr-3 ${
-                on
-                  ? "scale-105 border-[color:var(--node)] shadow-[0_0_24px_-4px_var(--node)]"
-                  : "border-white/10 hover:border-white/25"
-              } ${reduced ? "" : "float-node"}`}
+              className="absolute z-20 h-0 w-0"
+              style={{ left: `${(n.x / VB_W) * 100}%`, top: `${(n.y / VB_H) * 100}%` }}
             >
-              <span
-                className="grid h-6 w-6 place-items-center rounded-full font-mono text-[9px] font-semibold text-black sm:h-8 sm:w-8 sm:text-[10px]"
-                style={{ background: n.color }}
+              <button
+                type="button"
+                aria-pressed={active === n.id}
+                aria-label={`${n.name}: ${text.nodes[n.id].description}`}
+                onPointerEnter={() => select(n.id)}
+                onPointerLeave={() => select(null)}
+                onFocus={() => select(n.id)}
+                onBlur={() => select(null)}
+                onClick={() => select(n.id)}
+                style={{ ["--node" as string]: n.color, ["--float-delay" as string]: `${-n.slot * 1.3}s` }}
+                className="group absolute left-0 top-0 block"
               >
-                {n.mono}
-              </span>
-              <span className="hidden whitespace-nowrap text-xs font-medium text-white sm:inline">{n.name}</span>
-            </button>
+                <span
+                  className={`absolute left-0 top-0 block h-8 w-8 -translate-x-1/2 -translate-y-1/2 sm:h-12 sm:w-12`}
+                >
+                  <span className={`relative block h-full w-full ${reduced ? "" : "float-node"}`}>
+                    <span
+                      aria-hidden
+                      className={`absolute -inset-2 rounded-full blur-md transition-opacity duration-300 ${on ? "opacity-90" : "opacity-0"}`}
+                      style={{ background: n.color }}
+                    />
+                    <span
+                      className={`relative grid h-full w-full place-items-center rounded-full bg-white shadow-[0_6px_20px_rgba(0,0,0,0.45)] ring-2 transition-all duration-300 ${
+                        on ? "scale-110 ring-[color:var(--node)]" : "ring-white/10"
+                      }`}
+                    >
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={n.logo} alt="" className="h-[58%] w-[58%] object-contain" draggable={false} />
+                    </span>
+                  </span>
+                </span>
+                <span
+                  className={`absolute top-0 hidden -translate-y-1/2 whitespace-nowrap rounded-full border bg-zinc-950/80 px-2.5 py-1 text-xs font-medium backdrop-blur-md transition-colors duration-300 sm:block ${
+                    left ? "right-[34px]" : "left-[34px]"
+                  } ${on ? "border-[color:var(--node)] text-white" : "border-white/10 text-zinc-300"}`}
+                >
+                  {n.name}
+                </span>
+              </button>
+            </div>
           );
         })}
       </div>
