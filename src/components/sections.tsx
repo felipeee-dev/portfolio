@@ -1,0 +1,357 @@
+import { type Content, type Locale, localeMeta, locales, profile, tools } from "@/content/site";
+import { ArrowRight, CheckIcon, LinkedInIcon, ServiceIcon } from "./icons";
+
+export function Container({ children, className = "" }: { children: React.ReactNode; className?: string }) {
+  return <div className={`mx-auto w-full max-w-6xl px-5 sm:px-8 ${className}`}>{children}</div>;
+}
+
+function SectionHeader({ eyebrow, title, subtitle }: { eyebrow: string; title: string; subtitle?: string }) {
+  return (
+    <div className="max-w-2xl">
+      <p className="font-mono text-xs uppercase tracking-[0.2em] text-accent">{eyebrow}</p>
+      <h2 className="text-gradient mt-4 text-3xl font-semibold tracking-tight sm:text-5xl">{title}</h2>
+      {subtitle && <p className="mt-4 text-base leading-relaxed text-muted sm:text-lg">{subtitle}</p>}
+    </div>
+  );
+}
+
+function LangSwitcher({ locale }: { locale: Locale }) {
+  return (
+    <div className="flex items-center rounded-full border border-line p-0.5 font-mono text-[11px]">
+      {locales.map((l) => (
+        <a
+          key={l}
+          href={localeMeta[l].path}
+          hrefLang={localeMeta[l].htmlLang}
+          aria-current={l === locale ? "page" : undefined}
+          className={`rounded-full px-2 py-1 transition-colors ${
+            l === locale ? "bg-white/10 text-white" : "text-muted hover:text-white"
+          }`}
+        >
+          {localeMeta[l].label}
+        </a>
+      ))}
+    </div>
+  );
+}
+
+export function Nav({ t, locale }: { t: Content; locale: Locale }) {
+  const links = [
+    { href: "#sobre", label: t.nav.about },
+    { href: "#servicos", label: t.nav.services },
+    { href: "#projetos", label: t.nav.projects },
+    { href: "#stack", label: t.nav.stack },
+    { href: "#processo", label: t.nav.process },
+  ];
+  return (
+    <header className="sticky top-0 z-50 border-b border-line bg-ink/70 backdrop-blur-xl">
+      <Container className="flex h-16 items-center justify-between">
+        <a href="#" className="flex items-center gap-2 font-medium tracking-tight">
+          <span className="grid h-7 w-7 place-items-center rounded-md border border-line bg-white/5 font-mono text-xs">
+            FS
+          </span>
+          <span className="hidden sm:inline">Felipe Silva</span>
+        </a>
+        <nav className="hidden items-center gap-7 text-sm text-muted lg:flex">
+          {links.map((l) => (
+            <a key={l.href} href={l.href} className="transition-colors hover:text-white">
+              {l.label}
+            </a>
+          ))}
+        </nav>
+        <div className="flex items-center gap-3">
+          <LangSwitcher locale={locale} />
+          <a
+            href="#contato"
+            className="hidden rounded-full bg-white px-4 py-2 text-sm font-medium text-black transition-opacity hover:opacity-85 sm:inline-block"
+          >
+            {t.nav.cta}
+          </a>
+        </div>
+      </Container>
+    </header>
+  );
+}
+
+function FlowVisual({ flow }: { flow: Content["flow"] }) {
+  const subs = ["trigger", "workflow", "database", "notify"];
+  const nodes = flow.nodes.map((label, i) => ({ label, sub: subs[i] }));
+  const logs = flow.logs;
+  return (
+    <div className="card overflow-hidden rounded-2xl shadow-2xl shadow-black/50">
+      <div className="flex items-center gap-2 border-b border-line px-4 py-3">
+        <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
+        <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
+        <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
+        <span className="ml-3 font-mono text-xs text-muted">{flow.file}</span>
+        <span className="ml-auto flex items-center gap-1.5 font-mono text-[11px] text-emerald-400">
+          <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-emerald-400" /> {flow.status}
+        </span>
+      </div>
+      <div className="grid gap-4 p-5 sm:grid-cols-4 sm:gap-0">
+        {nodes.map((n, i) => (
+          <div key={n.label} className="relative flex items-center sm:justify-center">
+            <div className="relative z-10 w-full rounded-xl border border-line bg-panel px-3 py-3 sm:w-[85%]">
+              <p className="font-mono text-[10px] uppercase tracking-widest text-muted">{n.sub}</p>
+              <p className="mt-1 text-sm font-medium">{n.label}</p>
+            </div>
+            {i < nodes.length - 1 && (
+              <svg className="absolute -right-[7.5%] top-1/2 hidden h-2 w-[15%] -translate-y-1/2 sm:block" aria-hidden>
+                <line x1="0" y1="4" x2="100%" y2="4" stroke="#7dd3fc" strokeOpacity="0.6" className="flow-line" />
+              </svg>
+            )}
+          </div>
+        ))}
+      </div>
+      <div className="border-t border-line bg-black/40 px-5 py-4 font-mono text-xs leading-6">
+        {logs.map((l) => (
+          <p key={l} className="flex items-center gap-2 text-muted">
+            <CheckIcon className="h-3.5 w-3.5 text-emerald-400" />
+            <span>{l}</span>
+          </p>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function Photo() {
+  return (
+    <div className="relative mx-auto mb-8 h-28 w-28 sm:h-32 sm:w-32">
+      <div className="absolute -inset-1 rounded-full bg-gradient-to-b from-accent/40 to-transparent blur-md" />
+      {profile.photo ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={profile.photo}
+          alt={profile.name}
+          className="relative h-full w-full rounded-full border border-white/15 object-cover"
+        />
+      ) : (
+        <div className="relative grid h-full w-full place-items-center rounded-full border border-dashed border-white/20 bg-panel font-mono text-2xl text-muted">
+          FS
+        </div>
+      )}
+    </div>
+  );
+}
+
+export function Hero({ t }: { t: Content }) {
+  const hero = t.hero;
+  return (
+    <section className="relative overflow-hidden">
+      <div className="bg-grid pointer-events-none absolute inset-0" />
+      <div className="glow pointer-events-none absolute inset-x-0 top-0 h-[520px]" />
+      <Container className="relative pb-20 pt-20 sm:pt-28">
+        <div className="mx-auto max-w-5xl text-center">
+          <Photo />
+          <span className="inline-flex items-center gap-2 rounded-full border border-line bg-white/[0.03] px-3 py-1 text-xs text-muted">
+            <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-emerald-400" />
+            {hero.badge}
+          </span>
+          <h1 className="text-gradient mt-6 pb-2 text-4xl font-semibold leading-[1.08] tracking-tight sm:text-6xl lg:text-7xl">
+            {hero.title[0]}
+            <br />
+            {hero.title[1]}
+          </h1>
+          <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">{hero.subtitle}</p>
+          <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <a
+              href="#contato"
+              className="group inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-medium text-black transition-opacity hover:opacity-85"
+            >
+              {hero.primaryCta}
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+            </a>
+            <a
+              href="#projetos"
+              className="inline-flex items-center gap-2 rounded-full border border-line bg-white/[0.03] px-6 py-3 text-sm font-medium transition-colors hover:bg-white/[0.07]"
+            >
+              {hero.secondaryCta}
+            </a>
+          </div>
+        </div>
+        <div className="mx-auto mt-16 max-w-4xl">
+          <FlowVisual flow={t.flow} />
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+export function Stats({ t }: { t: Content }) {
+  const stats = t.stats;
+  return (
+    <section className="border-y border-line">
+      <Container>
+        <dl className="grid grid-cols-2 lg:grid-cols-4">
+          {stats.map((s, i) => (
+            <div
+              key={s.label}
+              className={`px-2 py-8 sm:px-6 ${i % 2 === 1 ? "border-l border-line" : ""} ${
+                i > 0 ? "lg:border-l lg:border-line" : ""
+              } ${i > 1 ? "border-t border-line lg:border-t-0" : ""}`}
+            >
+              <dt className="sr-only">{s.label}</dt>
+              <dd className="text-gradient text-3xl font-semibold tracking-tight sm:text-4xl">{s.value}</dd>
+              <dd className="mt-2 text-sm text-muted">{s.label}</dd>
+            </div>
+          ))}
+        </dl>
+      </Container>
+    </section>
+  );
+}
+
+export function About({ t }: { t: Content }) {
+  const a = t.about;
+  return (
+    <section id="sobre" className="scroll-mt-16 py-24 sm:py-32">
+      <Container className="grid gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
+        <div>
+          <SectionHeader eyebrow={a.eyebrow} title={a.title} />
+          <p className="mt-6 text-base leading-relaxed text-muted sm:text-lg">{a.text}</p>
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2">
+          {a.skills.map((s) => (
+            <div key={s.title} className="card rounded-2xl p-6">
+              <h3 className="font-medium">{s.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted">{s.description}</p>
+            </div>
+          ))}
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+export function Services({ t }: { t: Content }) {
+  const services = t.services.items;
+  return (
+    <section id="servicos" className="scroll-mt-16 border-t border-line py-24 sm:py-32">
+      <Container>
+        <SectionHeader eyebrow={t.services.eyebrow} title={t.services.title} subtitle={t.services.subtitle} />
+        <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {services.map((s) => (
+            <article key={s.title} className="card rounded-2xl p-6">
+              <div className="grid h-10 w-10 place-items-center rounded-lg border border-line bg-white/[0.04] text-accent">
+                <ServiceIcon name={s.icon} className="h-5 w-5" />
+              </div>
+              <h3 className="mt-5 text-lg font-medium">{s.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted">{s.description}</p>
+            </article>
+          ))}
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+export function Projects({ t }: { t: Content }) {
+  const projects = t.projects.items;
+  return (
+    <section id="projetos" className="scroll-mt-16 border-t border-line py-24 sm:py-32">
+      <Container>
+        <SectionHeader eyebrow={t.projects.eyebrow} title={t.projects.title} subtitle={t.projects.subtitle} />
+        <div className="mt-14 grid gap-4 lg:grid-cols-3">
+          {projects.map((p) => (
+            <article key={p.title} className="card flex flex-col rounded-2xl p-6">
+              <p className="font-mono text-[11px] uppercase tracking-widest text-muted">{p.tag}</p>
+              <h3 className="mt-4 text-xl font-medium tracking-tight">{p.title}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-muted">{p.description}</p>
+              <ul className="mt-6 space-y-2">
+                {p.highlights.map((h) => (
+                  <li key={h} className="flex items-center gap-2 text-sm">
+                    <CheckIcon className="h-4 w-4 shrink-0 text-accent" />
+                    {h}
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-auto flex flex-wrap gap-2 pt-6">
+                {p.stack.map((t) => (
+                  <span key={t} className="rounded-md border border-line px-2 py-1 font-mono text-[11px] text-muted">
+                    {t}
+                  </span>
+                ))}
+              </div>
+            </article>
+          ))}
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+export function Stack({ t }: { t: Content }) {
+  const capabilities = t.stack.capabilities;
+  return (
+    <section id="stack" className="scroll-mt-16 border-t border-line py-24 sm:py-32">
+      <Container>
+        <SectionHeader eyebrow={t.stack.eyebrow} title={t.stack.title} subtitle={t.stack.subtitle} />
+        <div className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+          {capabilities.map((c) => (
+            <div key={c.title} className="bg-ink p-6">
+              <h3 className="font-medium">{c.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted">{c.description}</p>
+            </div>
+          ))}
+        </div>
+        <p className="mt-14 font-mono text-xs uppercase tracking-[0.2em] text-muted">{t.stack.toolsLabel}</p>
+        <div className="mt-5 flex flex-wrap gap-3">
+          {tools.map((tool) => (
+            <div key={tool.name} className="card flex items-center gap-3 rounded-full py-2 pl-4 pr-3">
+              <span className="text-sm font-medium">{tool.name}</span>
+              <span className="rounded-full bg-white/[0.06] px-2 py-0.5 font-mono text-[10px] text-muted">
+                {t.stack.toolCategories[tool.category]}
+              </span>
+            </div>
+          ))}
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+export function Process({ t }: { t: Content }) {
+  return (
+    <section id="processo" className="scroll-mt-16 border-t border-line py-24 sm:py-32">
+      <Container>
+        <SectionHeader eyebrow={t.process.eyebrow} title={t.process.title} />
+        <ol className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {t.process.steps.map((p, i) => (
+            <li key={p.title} className="card rounded-2xl p-6">
+              <span className="font-mono text-sm text-accent">{String(i + 1).padStart(2, "0")}</span>
+              <h3 className="mt-6 text-lg font-medium">{p.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted">{p.description}</p>
+            </li>
+          ))}
+        </ol>
+      </Container>
+    </section>
+  );
+}
+
+export function Footer({ t }: { t: Content }) {
+  return (
+    <footer className="border-t border-line py-10">
+      <Container className="flex flex-col items-center justify-between gap-4 text-sm text-muted sm:flex-row">
+        <p>
+          © {new Date().getFullYear()} {profile.name}. {t.footer.rights}
+        </p>
+        <div className="flex items-center gap-5">
+          <a href={`mailto:${profile.email}`} className="transition-colors hover:text-white">
+            {profile.email}
+          </a>
+          <a
+            href={profile.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
+            className="transition-colors hover:text-white"
+          >
+            <LinkedInIcon className="h-4 w-4" />
+          </a>
+        </div>
+      </Container>
+    </footer>
+  );
+}
