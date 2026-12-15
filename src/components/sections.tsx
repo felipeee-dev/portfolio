@@ -13,7 +13,7 @@ export function Container({ children, className = "" }: { children: React.ReactN
 /** Manchas de luz suaves que flutuam devagar (substituem os degradês secos). */
 export function Aurora({ className = "" }: { className?: string }) {
   return (
-    <div aria-hidden className={`pointer-events-none absolute inset-0 -z-10 ${className}`}>
+    <div aria-hidden className={`pointer-events-none absolute inset-0 -z-10 overflow-hidden ${className}`}>
       <div className="aurora-blob left-[4%] top-[2%] h-[520px] w-[520px]" style={{ ["--blob" as string]: "rgb(56 189 248 / 0.10)" }} />
       <div className="aurora-blob right-[2%] top-[18%] h-[620px] w-[620px] [animation-delay:-8s]" style={{ ["--blob" as string]: "rgb(139 92 246 / 0.08)" }} />
       <div className="aurora-blob left-[34%] top-[40%] h-[460px] w-[460px] [animation-delay:-16s]" style={{ ["--blob" as string]: "rgb(52 211 153 / 0.05)" }} />
