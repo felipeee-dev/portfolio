@@ -540,11 +540,12 @@ export function Stack({ t }: { t: Content }) {
 
 export function Process({ t }: { t: Content }) {
   return (
-    <section id="processo" className="scroll-mt-28 border-t border-line pb-24 sm:pb-32">
+    <section id="processo" className="relative scroll-mt-28 overflow-hidden border-t border-line pb-24 sm:pb-32">
       <HorizontalTimeline
         header={<SectionHeader eyebrow={t.process.eyebrow} title={t.process.title} subtitle={t.process.subtitle} />}
         steps={t.process.steps}
         finale={t.process.finale}
+        labels={t.process.nav}
       />
     </section>
   );
