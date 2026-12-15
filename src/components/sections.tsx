@@ -1,6 +1,6 @@
 import { Fragment } from "react";
 import { type Content, type Locale, localeMeta, locales, profile, tools } from "@/content/site";
-import { ArrowRight, CheckIcon, LinkedInIcon, ServiceIcon } from "./icons";
+import { ArrowRight, CheckIcon, HiringIcon, type HiringIconName, LinkedInIcon, ServiceIcon } from "./icons";
 import { CountUp } from "./ui/motion";
 import { StackHub, Starfield } from "./ui/stack-hub";
 import { ParallaxOut, ScrollLitText, StackingCards } from "./ui/cinematic";
@@ -288,6 +288,12 @@ export function Projects({ t }: { t: Content }) {
             <article key={p.title} data-reveal style={{ ["--delay" as string]: `${i * 90}ms` }} className={`card flex flex-col rounded-2xl p-6 ${i === 0 ? "lg:col-span-2 lg:p-8" : ""}`}>
               <p className="font-mono text-[11px] uppercase tracking-widest text-muted">{p.tag}</p>
               <h3 className="mt-4 text-xl font-medium tracking-tight">{p.title}</h3>
+              {p.role && (
+                <p className="mt-2 inline-flex w-fit items-center gap-2 rounded-full border border-accent/30 bg-accent/[0.06] px-3 py-1 text-xs font-medium text-accent">
+                  <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />
+                  {p.role}
+                </p>
+              )}
               <p className="mt-3 text-sm leading-relaxed text-muted">{p.description}</p>
               <ul className={`mt-6 grid gap-2 ${i === 0 ? "sm:grid-cols-2 sm:gap-x-8" : ""}`}>
                 {p.highlights.map((h) => (
@@ -297,12 +303,24 @@ export function Projects({ t }: { t: Content }) {
                   </li>
                 ))}
               </ul>
-              <div className="mt-auto flex flex-wrap gap-2 pt-6">
+              <div className="mt-auto flex flex-wrap items-center gap-2 pt-6">
                 {p.stack.map((t) => (
                   <span key={t} className="rounded-md border border-line px-2 py-1 font-mono text-[11px] text-muted">
                     {t}
                   </span>
                 ))}
+                {p.link && (
+                  <a
+                    href={p.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group ml-auto inline-flex items-center gap-2 rounded-full border border-line px-4 py-2 text-sm font-medium transition-colors hover:border-accent/50 hover:text-accent"
+                  >
+                    {t.projects.visit}
+                    <span className="sr-only"> ({p.link.replace("https://", "")})</span>
+                    <ArrowRight className="h-4 w-4 -rotate-45 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </a>
+                )}
               </div>
             </article>
           ))}
@@ -364,6 +382,42 @@ export function Process({ t }: { t: Content }) {
         </ol>
         <div className="mx-auto mt-10 max-w-4xl" data-reveal>
           <FlowVisual flow={t.flow} />
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+const hiringIcons: HiringIconName[] = ["contract", "invoice", "calendar"];
+
+export function Hiring({ t }: { t: Content }) {
+  const h = t.hiring;
+  return (
+    <section id="contratacao" className="relative isolate scroll-mt-16 overflow-hidden border-t border-line py-24 sm:py-32">
+      <Aurora className="opacity-60" />
+      <Container>
+        <div className="grid items-center gap-12 lg:grid-cols-[1.1fr_1fr]">
+          <div>
+            <SectionHeader eyebrow={h.eyebrow} title={h.title} subtitle={h.subtitle} />
+            <div data-reveal style={{ ["--delay" as string]: "120ms" }} className="mt-10 flex items-center gap-5">
+              <span className="text-gradient font-mono text-7xl font-semibold leading-none tracking-tighter sm:text-8xl">PJ</span>
+              <span className="h-12 w-px bg-line" aria-hidden />
+              <span className="font-mono text-xs uppercase tracking-[0.2em] text-muted">{h.badge}</span>
+            </div>
+          </div>
+          <ul className="grid gap-4">
+            {h.items.map((item, i) => (
+              <li key={item.title} data-reveal style={{ ["--delay" as string]: `${i * 110}ms` }} className="card flex items-start gap-5 rounded-2xl p-6">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-accent/25 bg-accent/[0.07] text-accent">
+                  <HiringIcon name={hiringIcons[i]} className="h-5 w-5" />
+                </span>
+                <div>
+                  <h3 className="font-medium">{item.title}</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-muted">{item.description}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
       </Container>
     </section>

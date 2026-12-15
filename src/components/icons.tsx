@@ -100,3 +100,32 @@ export function CheckIcon({ className }: IconProps) {
     </svg>
   );
 }
+
+export type HiringIconName = "contract" | "invoice" | "calendar";
+
+export function HiringIcon({ name, className }: { name: HiringIconName; className?: string }) {
+  return (
+    <svg {...base} className={className} aria-hidden>
+      {name === "contract" && (
+        <>
+          <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+          <path d="M14 3v5h5M9 13h6M9 9h2" />
+          <path d="M9 17.5c1-1.2 1.8-1.2 2.4 0s1.4 1.2 2.6-.4" />
+        </>
+      )}
+      {name === "invoice" && (
+        <>
+          <path d="M6 3h12v18l-3-2-3 2-3-2-3 2z" />
+          <path d="M9 8h6M9 12h6M9 16h3" />
+        </>
+      )}
+      {name === "calendar" && (
+        <>
+          <rect x="3.5" y="5" width="17" height="15" rx="2" />
+          <path d="M3.5 10h17M8 3v4M16 3v4" />
+          <path d="M8.5 14.5l2 2 4-4" />
+        </>
+      )}
+    </svg>
+  );
+}

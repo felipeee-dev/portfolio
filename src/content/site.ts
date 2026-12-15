@@ -51,6 +51,7 @@ type ToolCategory = (typeof tools)[number]["category"];
 
 // Stack de cada projeto (nomes técnicos, iguais em todos os idiomas).
 // TODO(Felipe): complete com as ferramentas reais de cada projeto.
+const projectLinks: (string | null)[] = ["https://parcelamais.com.br", null, null];
 const projectStacks = [["Bubble.io", "Vibe Coding", "N8N", "API REST", "Vercel", "GitHub"], ["Bubble.io"], ["No-Code", "Low-Code"]];
 
 type Dict = {
@@ -64,7 +65,8 @@ type Dict = {
     eyebrow: string;
     title: string;
     subtitle: string;
-    items: { tag: string; title: string; description: string; highlights: string[] }[];
+    visit: string;
+    items: { tag: string; title: string; role?: string; description: string; highlights: string[] }[];
   };
   stack: {
     eyebrow: string;
@@ -136,10 +138,12 @@ const pt: Dict = {
     eyebrow: "Projetos",
     title: "Produtos que estão (ou estiveram) no ar",
     subtitle: "Projetos reais, com usuários reais e resultados que dá para contar.",
+    visit: "Visitar site",
     items: [
       {
         tag: "Atual · Parcela Mais",
         title: "Desenvolvimento na Parcela Mais",
+        role: "Desenvolvedor Júnior II (Semi-pleno)",
         description: "Construo back-end e front-end em Bubble.io e com vibe coding, do cadastro comercial às campanhas financeiras da empresa.",
         highlights: [
           "Cadastro comercial e onboardings",
@@ -151,9 +155,9 @@ const pt: Dict = {
         ],
       },
       {
-        tag: "Restaurante · App de pedidos",
-        title: "App de pedidos para restaurante",
-        description: "Aplicativo de pedidos desenvolvido para um restaurante, usado pelos clientes no dia a dia da operação.",
+        tag: "Restaurante Kuality Grill · App de pedidos",
+        title: "App de pedidos do Kuality Grill",
+        description: "Aplicativo de pedidos desenvolvido para o restaurante Kuality Grill, usado pelos clientes no dia a dia da operação.",
         highlights: ["Mais de 20 mil pedidos", "2 anos ativo em produção"],
       },
       {
@@ -255,10 +259,12 @@ const en: Dict = {
     eyebrow: "Projects",
     title: "Products that are (or were) live",
     subtitle: "Real projects, with real users and results worth telling.",
+    visit: "Visit website",
     items: [
       {
         tag: "Current · Parcela Mais",
         title: "Development at Parcela Mais",
+        role: "Junior Developer II (Semi-senior)",
         description: "I build back end and front end in Bubble.io and with vibe coding, from sales onboarding to the company's financial campaigns.",
         highlights: [
           "Sales registration and onboarding flows",
@@ -270,9 +276,9 @@ const en: Dict = {
         ],
       },
       {
-        tag: "Restaurant · Ordering app",
-        title: "Restaurant ordering app",
-        description: "An ordering app built for a restaurant, used by its customers in day-to-day operations.",
+        tag: "Kuality Grill restaurant · Ordering app",
+        title: "Kuality Grill ordering app",
+        description: "An ordering app built for the Kuality Grill restaurant, used by its customers in day-to-day operations.",
         highlights: ["More than 20,000 orders", "2 years live in production"],
       },
       {
@@ -373,10 +379,12 @@ const es: Dict = {
     eyebrow: "Proyectos",
     title: "Productos que están (o estuvieron) en línea",
     subtitle: "Proyectos reales, con usuarios reales y resultados que se pueden contar.",
+    visit: "Visitar sitio",
     items: [
       {
         tag: "Actual · Parcela Mais",
         title: "Desarrollo en Parcela Mais",
+        role: "Desarrollador Junior II (Semi senior)",
         description: "Construyo back-end y front-end en Bubble.io y con vibe coding, desde el registro comercial hasta las campañas financieras de la empresa.",
         highlights: [
           "Registro comercial y onboardings",
@@ -388,9 +396,9 @@ const es: Dict = {
         ],
       },
       {
-        tag: "Restaurante · App de pedidos",
-        title: "App de pedidos para restaurante",
-        description: "Aplicación de pedidos desarrollada para un restaurante, usada por sus clientes en el día a día.",
+        tag: "Restaurante Kuality Grill · App de pedidos",
+        title: "App de pedidos de Kuality Grill",
+        description: "Aplicación de pedidos desarrollada para el restaurante Kuality Grill, usada por sus clientes en el día a día.",
         highlights: ["Más de 20 mil pedidos", "2 años activa en producción"],
       },
       {
@@ -491,10 +499,12 @@ const fr: Dict = {
     eyebrow: "Projets",
     title: "Des produits en ligne (ou qui l'ont été)",
     subtitle: "Des projets réels, avec de vrais utilisateurs et des résultats concrets.",
+    visit: "Voir le site",
     items: [
       {
         tag: "Actuel · Parcela Mais",
         title: "Développement chez Parcela Mais",
+        role: "Développeur Junior II (semi-confirmé)",
         description: "Je développe le back-end et le front-end sur Bubble.io et en vibe coding, de l'inscription commerciale aux campagnes financières de l'entreprise.",
         highlights: [
           "Inscription commerciale et onboardings",
@@ -506,9 +516,9 @@ const fr: Dict = {
         ],
       },
       {
-        tag: "Restaurant · App de commande",
-        title: "App de commande pour restaurant",
-        description: "Une application de commande développée pour un restaurant, utilisée au quotidien par ses clients.",
+        tag: "Restaurant Kuality Grill · App de commande",
+        title: "App de commande du Kuality Grill",
+        description: "Une application de commande développée pour le restaurant Kuality Grill, utilisée au quotidien par ses clients.",
         highlights: ["Plus de 20 000 commandes", "2 ans en production"],
       },
       {
@@ -699,6 +709,54 @@ const statement: Record<Locale, { eyebrow: string; text: string }> = {
   },
 };
 
+// Modelo de contratação (PJ): contrato formal e nota fiscal.
+const hiring: Record<Locale, { eyebrow: string; title: string; subtitle: string; badge: string; items: { title: string; description: string }[] }> = {
+  pt: {
+    eyebrow: "Contratação",
+    title: "Trabalho como PJ, com tudo formalizado",
+    subtitle: "Atendo como pessoa jurídica: cada projeto tem contrato assinado e nota fiscal emitida, do jeito que a sua empresa precisa.",
+    badge: "Pessoa jurídica",
+    items: [
+      { title: "Contrato de prestação de serviços", description: "Escopo, prazos, valores e responsabilidades definidos por escrito antes de começar." },
+      { title: "Emissão de nota fiscal", description: "Nota fiscal emitida para cada pagamento, pronta para a contabilidade da sua empresa." },
+      { title: "Por projeto ou mensal", description: "Um projeto fechado ou um acompanhamento contínuo, sempre com o mesmo formato formal." },
+    ],
+  },
+  en: {
+    eyebrow: "Hiring",
+    title: "I work as a contractor, fully formalized",
+    subtitle: "I work as a registered business (PJ in Brazil): every project comes with a signed contract and an official invoice.",
+    badge: "Registered business",
+    items: [
+      { title: "Service contract", description: "Scope, deadlines, pricing and responsibilities agreed in writing before we start." },
+      { title: "Official invoices", description: "An official invoice for every payment, ready for your accounting team." },
+      { title: "Per project or monthly", description: "A fixed-scope project or ongoing work, always with the same formal setup." },
+    ],
+  },
+  es: {
+    eyebrow: "Contratación",
+    title: "Trabajo como empresa (PJ), todo formalizado",
+    subtitle: "Trabajo como persona jurídica: cada proyecto tiene contrato firmado y factura emitida.",
+    badge: "Persona jurídica",
+    items: [
+      { title: "Contrato de servicios", description: "Alcance, plazos, valores y responsabilidades definidos por escrito antes de empezar." },
+      { title: "Emisión de factura", description: "Factura emitida en cada pago, lista para la contabilidad de tu empresa." },
+      { title: "Por proyecto o mensual", description: "Un proyecto cerrado o un trabajo continuo, siempre con el mismo formato formal." },
+    ],
+  },
+  fr: {
+    eyebrow: "Collaboration",
+    title: "Je travaille en indépendant, tout est formalisé",
+    subtitle: "Je travaille en tant qu'entreprise (PJ au Brésil) : chaque projet a un contrat signé et une facture officielle.",
+    badge: "Entreprise",
+    items: [
+      { title: "Contrat de prestation", description: "Périmètre, délais, tarifs et responsabilités définis par écrit avant de commencer." },
+      { title: "Facture officielle", description: "Une facture émise pour chaque paiement, prête pour votre comptabilité." },
+      { title: "Au projet ou au mois", description: "Un projet au forfait ou un suivi continu, toujours avec le même cadre formel." },
+    ],
+  },
+};
+
 const navAbout: Record<Locale, string> = { pt: "Sobre", en: "About", es: "Sobre mí", fr: "À propos" };
 
 const dictionaries: Record<Locale, Dict> = { pt, en, es, fr };
@@ -711,8 +769,9 @@ export function getContent(locale: Locale) {
     about: about[locale],
     hub: hub[locale],
     statement: statement[locale],
+    hiring: hiring[locale],
     services: { ...t.services, items: t.services.items.map((s, i) => ({ ...s, icon: serviceIcons[i] })) },
-    projects: { ...t.projects, items: t.projects.items.map((p, i) => ({ ...p, stack: projectStacks[i] })) },
+    projects: { ...t.projects, items: t.projects.items.map((p, i) => ({ ...p, stack: projectStacks[i], link: projectLinks[i] })) },
   };
 }
 
