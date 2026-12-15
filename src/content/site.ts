@@ -1076,6 +1076,14 @@ const themeLabels: Record<Locale, { light: string; dark: string }> = {
   es: { light: "Activar tema claro", dark: "Activar tema oscuro" },
   fr: { light: "Activer le thème clair", dark: "Activer le thème sombre" },
 };
+// Stack (ferramentas) separada de "Como eu entrego".
+const stackSplit: Record<Locale, { tools: { eyebrow: string; title: string; subtitle: string }; deliveryEyebrow: string }> = {
+  pt: { tools: { eyebrow: "Stack", title: "Ferramentas do dia a dia", subtitle: "As plataformas que eu uso para construir, integrar e colocar produtos no ar." }, deliveryEyebrow: "Entrega" },
+  en: { tools: { eyebrow: "Stack", title: "Everyday tools", subtitle: "The platforms I use to build, integrate and ship products." }, deliveryEyebrow: "Delivery" },
+  es: { tools: { eyebrow: "Stack", title: "Herramientas del día a día", subtitle: "Las plataformas que uso para construir, integrar y lanzar productos." }, deliveryEyebrow: "Entrega" },
+  fr: { tools: { eyebrow: "Stack", title: "Outils du quotidien", subtitle: "Les plateformes que j'utilise pour construire, intégrer et mettre des produits en ligne." }, deliveryEyebrow: "Livraison" },
+};
+
 // Chamadas para o formulário (abaixo dele) e chamada final antes do rodapé.
 type CtaStrip = { text: string; button: string };
 const ctas: Record<Locale, { strips: [CtaStrip, CtaStrip, CtaStrip]; final: { eyebrow: string; title: string; text: string; button: string; alt: string } }> = {
@@ -1380,13 +1388,13 @@ const faq: Record<Locale, { eyebrow: string; title: string; subtitle: string; to
 };
 
 // Ordem das seções na página (a barra de abas segue esta ordem).
-export const sectionIds = ["inicio", "servicos", "projetos", "exemplos", "premios", "contato", "processo", "prazo", "stack", "contratacao", "sobre-mim", "sobre", "manifesto", "proximos-passos", "faq"] as const;
+export const sectionIds = ["inicio", "sobre-mim", "proximos-passos", "sobre", "servicos", "projetos", "contato", "processo", "stack", "prazo", "exemplos", "como-entrego", "contratacao", "manifesto", "faq", "premios"] as const;
 type SectionId = (typeof sectionIds)[number];
 const sectionLabels: Record<Locale, Record<SectionId, string>> = {
-  pt: { inicio: "Início", servicos: "Serviços", projetos: "Projetos", exemplos: "Exemplos", premios: "Prêmios", contato: "Orçamento", processo: "Processo", prazo: "Prazo", stack: "Stack", contratacao: "Contratação", "sobre-mim": "Sobre mim", sobre: "Habilidades", manifesto: "Manifesto", "proximos-passos": "Próximos passos", faq: "FAQ" },
-  en: { inicio: "Home", servicos: "Services", projetos: "Projects", exemplos: "Examples", premios: "Awards", contato: "Quote", processo: "Process", prazo: "Timing", stack: "Stack", contratacao: "Hiring", "sobre-mim": "About me", sobre: "Skills", manifesto: "Manifesto", "proximos-passos": "Next steps", faq: "FAQ" },
-  es: { inicio: "Inicio", servicos: "Servicios", projetos: "Proyectos", exemplos: "Ejemplos", premios: "Premios", contato: "Presupuesto", processo: "Proceso", prazo: "Plazo", stack: "Stack", contratacao: "Contratación", "sobre-mim": "Sobre mí", sobre: "Habilidades", manifesto: "Manifiesto", "proximos-passos": "Próximos pasos", faq: "FAQ" },
-  fr: { inicio: "Accueil", servicos: "Services", projetos: "Projets", exemplos: "Exemples", premios: "Prix", contato: "Devis", processo: "Méthode", prazo: "Délais", stack: "Stack", contratacao: "Collaboration", "sobre-mim": "Qui suis-je", sobre: "Compétences", manifesto: "Manifeste", "proximos-passos": "Prochaines étapes", faq: "FAQ" },
+  pt: { inicio: "Início", servicos: "Serviços", projetos: "Projetos", exemplos: "Exemplo", premios: "Reconhecimento", contato: "Orçamento", processo: "Processo", prazo: "Prazo e qualidade", stack: "Stack", "como-entrego": "Como eu entrego", contratacao: "Contratação", "sobre-mim": "Sobre mim", sobre: "Habilidades", manifesto: "Manifesto", "proximos-passos": "Para onde estou indo", faq: "FAQ" },
+  en: { inicio: "Home", servicos: "Services", projetos: "Projects", exemplos: "Example", premios: "Recognition", contato: "Quote", processo: "Process", prazo: "Time and quality", stack: "Stack", "como-entrego": "How I deliver", contratacao: "Hiring", "sobre-mim": "About me", sobre: "Skills", manifesto: "Manifesto", "proximos-passos": "Where I'm heading", faq: "FAQ" },
+  es: { inicio: "Inicio", servicos: "Servicios", projetos: "Proyectos", exemplos: "Ejemplo", premios: "Reconocimiento", contato: "Presupuesto", processo: "Proceso", prazo: "Plazo y calidad", stack: "Stack", "como-entrego": "Cómo entrego", contratacao: "Contratación", "sobre-mim": "Sobre mí", sobre: "Habilidades", manifesto: "Manifiesto", "proximos-passos": "Hacia dónde voy", faq: "FAQ" },
+  fr: { inicio: "Accueil", servicos: "Services", projetos: "Projets", exemplos: "Exemple", premios: "Reconnaissance", contato: "Devis", processo: "Méthode", prazo: "Délais et qualité", stack: "Stack", "como-entrego": "Ma façon de livrer", contratacao: "Collaboration", "sobre-mim": "Qui suis-je", sobre: "Compétences", manifesto: "Manifeste", "proximos-passos": "Où je vais", faq: "FAQ" },
 };
 const sectionTabs = (locale: Locale) => sectionIds.map((id) => sectionLabels[locale][id]);
 
@@ -1488,6 +1496,7 @@ export function getContent(locale: Locale) {
     languageLabel: languageLabel[locale],
     themeLabels: themeLabels[locale],
     ctas: ctas[locale],
+    stackSplit: stackSplit[locale],
     terminal: terminal[locale],
     story: story[locale],
     awards: awards[locale],
