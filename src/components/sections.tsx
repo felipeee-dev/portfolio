@@ -252,16 +252,16 @@ export function Projects({ t }: { t: Content }) {
     <section id="projetos" className="scroll-mt-16 border-t border-line py-24 sm:py-32">
       <Container>
         <SectionHeader eyebrow={t.projects.eyebrow} title={t.projects.title} subtitle={t.projects.subtitle} />
-        <div className="mt-14 grid gap-4 lg:grid-cols-3">
-          {projects.map((p) => (
-            <article key={p.title} className="card flex flex-col rounded-2xl p-6">
+        <div className="mt-14 grid gap-4 lg:grid-cols-2">
+          {projects.map((p, i) => (
+            <article key={p.title} className={`card flex flex-col rounded-2xl p-6 ${i === 0 ? "lg:col-span-2 lg:p-8" : ""}`}>
               <p className="font-mono text-[11px] uppercase tracking-widest text-muted">{p.tag}</p>
               <h3 className="mt-4 text-xl font-medium tracking-tight">{p.title}</h3>
               <p className="mt-3 text-sm leading-relaxed text-muted">{p.description}</p>
-              <ul className="mt-6 space-y-2">
+              <ul className={`mt-6 grid gap-2 ${i === 0 ? "sm:grid-cols-2 sm:gap-x-8" : ""}`}>
                 {p.highlights.map((h) => (
-                  <li key={h} className="flex items-center gap-2 text-sm">
-                    <CheckIcon className="h-4 w-4 shrink-0 text-accent" />
+                  <li key={h} className="flex items-start gap-2 text-sm">
+                    <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
                     {h}
                   </li>
                 ))}

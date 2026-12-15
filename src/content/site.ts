@@ -50,7 +50,7 @@ type ToolCategory = (typeof tools)[number]["category"];
 
 // Stack de cada projeto (nomes técnicos, iguais em todos os idiomas).
 // TODO(Felipe): complete com as ferramentas reais de cada projeto.
-const projectStacks = [["No-Code", "Low-Code", "IA"], ["Bubble.io"], ["No-Code", "Low-Code"]];
+const projectStacks = [["Bubble.io", "Vibe Coding", "N8N", "API REST", "Vercel", "GitHub"], ["Bubble.io"], ["No-Code", "Low-Code"]];
 
 type Dict = {
   meta: { title: string; description: string };
@@ -139,8 +139,15 @@ const pt: Dict = {
       {
         tag: "Atual · Parcela Mais",
         title: "Desenvolvimento na Parcela Mais",
-        description: "Atuo como desenvolvedor na Parcela Mais, construindo e evoluindo as soluções digitais da empresa.",
-        highlights: ["Projeto em andamento", "Atuação contínua no produto"],
+        description: "Construo back-end e front-end em Bubble.io e com vibe coding, do cadastro comercial às campanhas financeiras da empresa.",
+        highlights: [
+          "Cadastro comercial e onboardings",
+          "Campanhas de bonificação com transferências e comunicação financeira",
+          "Estrutura de dados, tabelas, integrações, CRUD e API REST",
+          "Segurança de dados, autenticação e 2FA",
+          "Dashboards, gráficos e análise de dados",
+          "Automações com IA e N8N",
+        ],
       },
       {
         tag: "Restaurante · App de pedidos",
@@ -195,7 +202,7 @@ const pt: Dict = {
       budget: "Orçamento estimado", message: "Sobre o projeto", messagePh: "O que você precisa construir? Tem prazo?",
     },
     serviceOptions: ["Sistema web", "App em Bubble.io", "Automação com N8N", "Solução com IA", "Landing page", "Portfólio", "Outro"],
-    budgetOptions: ["Ainda não sei", "Até R$ 2 mil", "R$ 2 mil a R$ 5 mil", "R$ 5 mil a R$ 15 mil", "Acima de R$ 15 mil"],
+    budgetOptions: ["Ainda não sei", "R$ 1.000 a R$ 3.000", "R$ 3.000 a R$ 5.000", "Mensal (projeto contínuo)"],
     submit: "Enviar pelo WhatsApp",
     privacy: "Nenhum dado é armazenado. A conversa acontece direto no WhatsApp.",
     wa: { greeting: "Olá, Felipe! Vim pelo seu portfólio.", name: "Nome", company: "Empresa", service: "Serviço", budget: "Orçamento", about: "Sobre o projeto" },
@@ -250,8 +257,15 @@ const en: Dict = {
       {
         tag: "Current · Parcela Mais",
         title: "Development at Parcela Mais",
-        description: "I work as a developer at Parcela Mais, building and evolving the company's digital solutions.",
-        highlights: ["Ongoing project", "Continuous work on the product"],
+        description: "I build back end and front end in Bubble.io and with vibe coding, from sales onboarding to the company's financial campaigns.",
+        highlights: [
+          "Sales registration and onboarding flows",
+          "Bonus campaigns with transfers and financial communication",
+          "Data structure, tables, integrations, CRUD and REST APIs",
+          "Data security, authentication and 2FA",
+          "Dashboards, charts and data analysis",
+          "AI automations and N8N",
+        ],
       },
       {
         tag: "Restaurant · Ordering app",
@@ -305,7 +319,7 @@ const en: Dict = {
       budget: "Estimated budget", message: "About the project", messagePh: "What do you need built? Any deadline?",
     },
     serviceOptions: ["Web system", "Bubble.io app", "N8N automation", "AI solution", "Landing page", "Portfolio", "Other"],
-    budgetOptions: ["Not sure yet", "Up to US$ 500", "US$ 500 to 1,000", "US$ 1,000 to 3,000", "Over US$ 3,000"],
+    budgetOptions: ["Not sure yet", "Up to US$ 750", "US$ 750 to 1,500", "Monthly (ongoing project)"],
     submit: "Send via WhatsApp",
     privacy: "No data is stored. The conversation happens directly on WhatsApp.",
     wa: { greeting: "Hi Felipe! I found you through your portfolio.", name: "Name", company: "Company", service: "Service", budget: "Budget", about: "About the project" },
@@ -360,8 +374,15 @@ const es: Dict = {
       {
         tag: "Actual · Parcela Mais",
         title: "Desarrollo en Parcela Mais",
-        description: "Trabajo como desarrollador en Parcela Mais, construyendo y evolucionando las soluciones digitales de la empresa.",
-        highlights: ["Proyecto en curso", "Trabajo continuo en el producto"],
+        description: "Construyo back-end y front-end en Bubble.io y con vibe coding, desde el registro comercial hasta las campañas financieras de la empresa.",
+        highlights: [
+          "Registro comercial y onboardings",
+          "Campañas de bonificación con transferencias y comunicación financiera",
+          "Estructura de datos, tablas, integraciones, CRUD y API REST",
+          "Seguridad de datos, autenticación y 2FA",
+          "Dashboards, gráficos y análisis de datos",
+          "Automatizaciones con IA y N8N",
+        ],
       },
       {
         tag: "Restaurante · App de pedidos",
@@ -415,7 +436,7 @@ const es: Dict = {
       budget: "Presupuesto estimado", message: "Sobre el proyecto", messagePh: "¿Qué necesitas construir? ¿Tienes plazo?",
     },
     serviceOptions: ["Sistema web", "App en Bubble.io", "Automatización con N8N", "Solución con IA", "Landing page", "Portafolio", "Otro"],
-    budgetOptions: ["Aún no lo sé", "Hasta US$ 500", "US$ 500 a 1.000", "US$ 1.000 a 3.000", "Más de US$ 3.000"],
+    budgetOptions: ["Aún no lo sé", "Hasta US$ 750", "US$ 750 a 1.500", "Mensual (proyecto continuo)"],
     submit: "Enviar por WhatsApp",
     privacy: "No se guarda ningún dato. La conversación ocurre directamente en WhatsApp.",
     wa: { greeting: "¡Hola, Felipe! Te encontré por tu portafolio.", name: "Nombre", company: "Empresa", service: "Servicio", budget: "Presupuesto", about: "Sobre el proyecto" },
@@ -470,8 +491,15 @@ const fr: Dict = {
       {
         tag: "Actuel · Parcela Mais",
         title: "Développement chez Parcela Mais",
-        description: "Je travaille comme développeur chez Parcela Mais, où je construis et fais évoluer les solutions numériques de l'entreprise.",
-        highlights: ["Projet en cours", "Travail continu sur le produit"],
+        description: "Je développe le back-end et le front-end sur Bubble.io et en vibe coding, de l'inscription commerciale aux campagnes financières de l'entreprise.",
+        highlights: [
+          "Inscription commerciale et onboardings",
+          "Campagnes de bonus avec virements et communication financière",
+          "Structure de données, tables, intégrations, CRUD et API REST",
+          "Sécurité des données, authentification et 2FA",
+          "Tableaux de bord, graphiques et analyse de données",
+          "Automatisations IA et N8N",
+        ],
       },
       {
         tag: "Restaurant · App de commande",
@@ -525,7 +553,7 @@ const fr: Dict = {
       budget: "Budget estimé", message: "À propos du projet", messagePh: "Que souhaitez-vous construire ? Une échéance ?",
     },
     serviceOptions: ["Système web", "App Bubble.io", "Automatisation N8N", "Solution d'IA", "Landing page", "Portfolio", "Autre"],
-    budgetOptions: ["Je ne sais pas encore", "Jusqu'à 500 €", "500 € à 1 000 €", "1 000 € à 3 000 €", "Plus de 3 000 €"],
+    budgetOptions: ["Je ne sais pas encore", "Jusqu'à 750 €", "750 € à 1 500 €", "Mensuel (projet continu)"],
     submit: "Envoyer via WhatsApp",
     privacy: "Aucune donnée n'est stockée. La conversation se fait directement sur WhatsApp.",
     wa: { greeting: "Bonjour Felipe ! Je vous ai trouvé via votre portfolio.", name: "Nom", company: "Entreprise", service: "Service", budget: "Budget", about: "À propos du projet" },
