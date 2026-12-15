@@ -4,7 +4,7 @@
 // 1. volta ao topo e limpa a URL (#âncora e ?parâmetros);
 // 2. a frase passa pelo efeito Focus, palavra por palavra, uma vez;
 // 3. o logo FS surge desenhado;
-// 4. a cortina sobe e revela o hero.
+// 4. a página "despenca" até o hero, com desfoque de movimento.
 // Com "reduzir movimento" ou sem JavaScript, a intro não aparece.
 
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -24,13 +24,18 @@ export function Intro({ quote, author, skip }: { quote: string; author: string; 
     timers.current.forEach(clearTimeout);
     timers.current = [];
     setPhase("exit");
-    window.setTimeout(() => setPhase("done"), 950);
+    const root = document.documentElement;
+    root.classList.add("intro-falling");
+    window.dispatchEvent(new Event("intro:exit"));
+    window.setTimeout(() => setPhase("done"), 900);
+    window.setTimeout(() => root.classList.remove("intro-falling"), 1400);
   }, []);
 
   // Passo 1: topo da página, URL limpa e rolagem travada durante a intro.
   useEffect(() => {
     const root = document.documentElement;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      window.dispatchEvent(new Event("intro:exit"));
       setPhase("done");
       return;
     }
@@ -52,14 +57,15 @@ export function Intro({ quote, author, skip }: { quote: string; author: string; 
   }, [phase]);
 
   const onQuoteDone = useCallback(() => {
-    later(() => setPhase("logo"), 350);
-    later(finish, 350 + 1500);
+    setPhase("logo");
+    later(finish, 1400);
   }, [finish]);
 
   if (phase === "done") return null;
 
   return (
     <div className="intro" data-phase={phase} role="presentation">
+      <div aria-hidden className="bg-grid pointer-events-none absolute inset-0 opacity-70" />
       <div className="intro-quote" aria-label={`${quote} - ${author}`}>
         <Focus
           sentence={quote}
@@ -67,8 +73,8 @@ export function Intro({ quote, author, skip }: { quote: string; author: string; 
           onComplete={onQuoteDone}
           blurAmount={6}
           borderColor="#ffffff"
-          animationDuration={0.3}
-          pauseBetweenAnimations={0.22}
+          animationDuration={0.22}
+          pauseBetweenAnimations={0.18}
           className="intro-focus px-6 text-[2rem] font-semibold leading-tight tracking-tight sm:text-5xl lg:text-6xl"
         />
         <p className="mt-10 font-mono text-xs uppercase tracking-[0.35em] text-muted sm:text-sm">— {author}</p>
