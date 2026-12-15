@@ -48,7 +48,7 @@ export function ScrollProgress() {
     <div
       ref={ref}
       aria-hidden
-      className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-[2px] origin-left bg-gradient-to-r from-sky-300 via-sky-400 to-violet-400"
+      className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-[2px] origin-left bg-gradient-to-r from-zinc-600 via-zinc-300 to-white"
       style={{ transform: "scaleX(0)" }}
     />
   );
@@ -244,7 +244,7 @@ export function FluidHover({ children, className = "" }: { children: ReactNode; 
     };
   }, [reduced]);
 
-  const colors = ["rgba(125,211,252,0.35)", "rgba(167,139,250,0.30)", "rgba(52,211,153,0.22)"];
+  const colors = ["rgba(255,255,255,0.35)", "rgba(255,255,255,0.30)", "rgba(255,255,255,0.22)"];
   const sizes = [220, 320, 420];
 
   return (

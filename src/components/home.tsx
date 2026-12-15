@@ -1,7 +1,7 @@
 import { getContent, type Locale } from "@/content/site";
 import { Contact } from "./contact";
 import { MotionEffects } from "./ui/motion";
-import { About, Awards, Delivery, Footer, Hero, Hiring, Nav, Process, Projects, Services, Stack, Statement, Stats, Story } from "./sections";
+import { About, Awards, Delivery, Footer, Roadmap, Hero, Hiring, Nav, Process, Projects, Services, Stack, Statement, Stats, Story } from "./sections";
 import { ScrollProgress } from "./ui/cinematic";
 import { Intro } from "./ui/intro";
 import { MobileBottomBar, ScrollDirection } from "./ui/mobile-chrome";
@@ -24,6 +24,7 @@ export function Home({ locale }: { locale: Locale }) {
         <Projects t={t} />
         <Stack t={t} />
         <Process t={t} />
+        <Roadmap t={t} />
         <Hiring t={t} />
         <Contact t={t} />
       </main>

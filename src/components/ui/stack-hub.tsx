@@ -40,7 +40,7 @@ const PORTS_Y = [225, 260, 295];
 const mirrorPath = (d: string) =>
   d.replace(/(-?\d+(?:\.\d+)?) (-?\d+(?:\.\d+)?)/g, (_, x, y) => `${VB_W - Number(x)} ${y}`);
 
-const ACCENT = "#7dd3fc";
+const ACCENT = "#ffffff";
 
 const nodes = hubNodes.map((n, i) => {
   const left = n.side === "left";
@@ -165,7 +165,7 @@ function Circuits({ active, reduced }: { active: HubNodeId | null; reduced: bool
             <path
               d={n.path}
               fill="none"
-              stroke={on ? n.color : "rgba(125, 211, 252, 0.22)"}
+              stroke={on ? n.color : "rgba(255,255,255, 0.22)"}
               strokeWidth={on ? 2 : 1.4}
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -225,9 +225,9 @@ function DatabaseCore({ energized, reduced }: { energized: boolean; reduced: boo
       <div
         aria-hidden
         className={`absolute -inset-[60%] rounded-full transition-opacity duration-700 ${energized ? "opacity-100" : "opacity-60"}`}
-        style={{ background: "radial-gradient(closest-side, rgb(255 255 255 / 0.09), transparent)" }}
+        style={{ background: "radial-gradient(closest-side, rgb(255 255 255 / 0.14), transparent)" }}
       />
-      <svg viewBox="0 0 140 160" className="relative h-full w-full overflow-visible" aria-hidden>
+      <svg viewBox="0 0 140 160" className="db-core relative h-full w-full overflow-visible" aria-hidden>
         <defs>
           <linearGradient id={`${id}-glass`} x1="0" x2="1">
             <stop offset="0" stopColor="#0a0a0c" />
@@ -275,6 +275,19 @@ function DatabaseCore({ energized, reduced }: { energized: boolean; reduced: boo
           </g>
         </g>
 
+        {/* contorno energizado: halo fixo + pulsos de luz percorrendo as bordas */}
+        <path d={body} fill="none" stroke="#fff" strokeOpacity={energized ? 0.95 : 0.75} strokeWidth="1.6" className="db-outline" style={{ transition: "stroke-opacity 500ms" }} />
+        {!reduced && (
+          <>
+            <path d={body} fill="none" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" strokeDasharray="22 300" pathLength={322}>
+              <animate attributeName="stroke-dashoffset" values="322;0" dur="2.6s" repeatCount="indefinite" />
+            </path>
+            <path d={body} fill="none" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" strokeDasharray="14 308" pathLength={322}>
+              <animate attributeName="stroke-dashoffset" values="161;-161" dur="2.6s" repeatCount="indefinite" />
+            </path>
+          </>
+        )}
+
         {/* anéis dos discos e laterais */}
         {levels.map((y) => (
           <path key={y} d={`M ${cx - rx} ${y} A ${rx} ${ry} 0 0 0 ${cx + rx} ${y}`} fill="none" stroke="#fff" strokeOpacity="0.22" strokeWidth="1" />
@@ -283,7 +296,12 @@ function DatabaseCore({ energized, reduced }: { energized: boolean; reduced: boo
         <path d={`M ${cx - rx} ${top} V ${bottom} M ${cx + rx} ${top} V ${bottom}`} stroke="#fff" strokeOpacity="0.35" strokeWidth="1" />
 
         {/* tampa */}
-        <ellipse cx={cx} cy={top} rx={rx} ry={ry} fill="#0c0d10" stroke="#fff" strokeOpacity="0.8" strokeWidth="1.2" />
+        <ellipse cx={cx} cy={top} rx={rx} ry={ry} fill="#0c0d10" stroke="#fff" strokeOpacity="1" strokeWidth="1.6" />
+        {!reduced && (
+          <ellipse cx={cx} cy={top} rx={rx} ry={ry} fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeDasharray="16 140" pathLength={156}>
+            <animate attributeName="stroke-dashoffset" values="0;-156" dur="1.8s" repeatCount="indefinite" />
+          </ellipse>
+        )}
         <ellipse cx={cx} cy={top} rx={rx - 12} ry={ry - 4} fill="none" stroke="#fff" strokeOpacity="0.25" strokeDasharray="3 4">
           {!reduced && <animate attributeName="stroke-dashoffset" values="0;-28" dur="3s" repeatCount="indefinite" />}
         </ellipse>
@@ -377,7 +395,7 @@ export function StackHub({ text }: { text: HubText }) {
                     <span
                       aria-hidden
                       className={`absolute inset-0 rounded-full transition-opacity duration-300 ${on ? "opacity-100" : "opacity-0"}`}
-                      style={{ boxShadow: `0 0 22px 4px ${n.color}` }}
+                      style={{ boxShadow: "0 0 22px 3px rgb(255 255 255 / 0.45)" }}
                     />
                     <span
                       className={`relative grid h-full w-full place-items-center rounded-full bg-white shadow-[0_6px_20px_rgba(0,0,0,0.45)] ring-2 transition-all duration-300 ${
