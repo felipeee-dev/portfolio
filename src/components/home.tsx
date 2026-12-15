@@ -5,6 +5,7 @@ import { About, Awards, Delivery, Footer, Roadmap, Hero, Hiring, Nav, Process, P
 import { ScrollProgress } from "./ui/cinematic";
 import { Intro } from "./ui/intro";
 import { MobileBottomBar, ScrollDirection } from "./ui/mobile-chrome";
+import { SectionTabs } from "./ui/section-tabs";
 
 export function Home({ locale }: { locale: Locale }) {
   const t = getContent(locale);
@@ -12,6 +13,7 @@ export function Home({ locale }: { locale: Locale }) {
     <>
       <Intro quote={t.intro.quote} author={t.intro.author} skip={t.intro.skip} />
       <Nav t={t} locale={locale} />
+      <SectionTabs labels={t.sectionTabs} />
       <main>
         <Hero t={t} />
         <Stats t={t} />

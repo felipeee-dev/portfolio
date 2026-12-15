@@ -112,7 +112,7 @@ export function Nav({ t, locale }: { t: Content; locale: Locale }) {
         </div>
       </Container>
     </header>
-    <div aria-hidden className="h-16" />
+    <div aria-hidden className="h-[108px]" />
     </>
   );
 }
@@ -182,7 +182,7 @@ function HeroHud() {
 export function Hero({ t }: { t: Content }) {
   const hero = t.hero;
   return (
-    <section className="hero-land relative isolate overflow-hidden">
+    <section id="inicio" className="hero-land relative isolate scroll-mt-28 overflow-hidden">
       <Starfield />
       <div className="bg-grid pointer-events-none absolute inset-0" />
       <Aurora className="opacity-70" />
@@ -261,7 +261,7 @@ export function Stats({ t }: { t: Content }) {
 export function About({ t }: { t: Content }) {
   const a = t.about;
   return (
-    <section id="sobre" className="relative scroll-mt-16 py-24 sm:py-32">
+    <section id="sobre" className="relative scroll-mt-28 py-24 sm:py-32">
       <Container>
         <div className="grid gap-8 lg:grid-cols-[1.2fr_1fr] lg:items-end lg:gap-16">
           <SectionHeader eyebrow={a.eyebrow} title={a.title} />
@@ -280,7 +280,7 @@ export function About({ t }: { t: Content }) {
 export function Story({ t }: { t: Content }) {
   const st = t.story;
   return (
-    <section id="sobre-mim" className="relative isolate scroll-mt-16 overflow-hidden py-24 sm:py-32">
+    <section id="sobre-mim" className="relative isolate scroll-mt-28 overflow-hidden py-24 sm:py-32">
       <Aurora className="opacity-50" />
       <Container>
         <div className="grid gap-14 lg:grid-cols-[1.15fr_1fr] lg:gap-20">
@@ -346,7 +346,7 @@ function Medal({ n }: { n: string }) {
 export function Awards({ t }: { t: Content }) {
   const a = t.awards;
   return (
-    <section id="premios" className="relative isolate scroll-mt-16 overflow-hidden border-t border-line py-24 sm:py-32">
+    <section id="premios" className="relative isolate scroll-mt-28 overflow-hidden border-t border-line py-24 sm:py-32">
       <div className="bg-grid pointer-events-none absolute inset-0 opacity-60" aria-hidden />
       <Container>
         <SectionHeader eyebrow={a.eyebrow} title={a.title} subtitle={a.subtitle} />
@@ -389,7 +389,7 @@ export function Awards({ t }: { t: Content }) {
 export function Roadmap({ t }: { t: Content }) {
   const r = t.roadmap;
   return (
-    <section id="proximos-passos" className="relative isolate scroll-mt-16 overflow-hidden border-t border-line py-24 sm:py-32">
+    <section id="proximos-passos" className="relative isolate scroll-mt-28 overflow-hidden border-t border-line py-24 sm:py-32">
       <Aurora className="opacity-60" />
       <Container>
         <SectionHeader eyebrow={r.eyebrow} title={r.title} subtitle={r.subtitle} />
@@ -401,7 +401,7 @@ export function Roadmap({ t }: { t: Content }) {
 
 export function Statement({ t }: { t: Content }) {
   return (
-    <section className="relative isolate border-t border-line">
+    <section id="manifesto" className="relative isolate scroll-mt-28 border-t border-line">
       <Aurora className="opacity-70" />
       <ScrollLitText eyebrow={t.statement.eyebrow} text={t.statement.text} />
     </section>
@@ -411,7 +411,7 @@ export function Statement({ t }: { t: Content }) {
 export function Services({ t }: { t: Content }) {
   const services = t.services.items;
   return (
-    <section id="servicos" className="scroll-mt-16 border-t border-line py-24 sm:py-32">
+    <section id="servicos" className="scroll-mt-28 border-t border-line py-24 sm:py-32">
       <Container>
         <SectionHeader eyebrow={t.services.eyebrow} title={t.services.title} subtitle={t.services.subtitle} />
         <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -437,7 +437,7 @@ export function Delivery({ t }: { t: Content }) {
     { key: "quality", data: d.quality, values: [42, 64, 78, 94], color: "#ffffff", arrow: "↑" },
   ];
   return (
-    <section id="prazo" className="relative isolate scroll-mt-16 overflow-hidden border-t border-line py-24 sm:py-32">
+    <section id="prazo" className="relative isolate scroll-mt-28 overflow-hidden border-t border-line py-24 sm:py-32">
       <Aurora className="opacity-40" />
       <Container>
         <SectionHeader eyebrow={d.eyebrow} title={d.title} subtitle={d.subtitle} />
@@ -480,7 +480,7 @@ export function Delivery({ t }: { t: Content }) {
 export function Projects({ t }: { t: Content }) {
   const projects = t.projects.items;
   return (
-    <section id="projetos" className="scroll-mt-16 border-t border-line py-24 sm:py-32">
+    <section id="projetos" className="scroll-mt-28 border-t border-line py-24 sm:py-32">
       <Container>
         <SectionHeader eyebrow={t.projects.eyebrow} title={t.projects.title} subtitle={t.projects.subtitle} />
         <div className="mt-14 grid gap-4 lg:grid-cols-2">
@@ -533,7 +533,7 @@ export function Projects({ t }: { t: Content }) {
 export function Stack({ t }: { t: Content }) {
   const capabilities = t.stack.capabilities;
   return (
-    <section id="stack" className="scroll-mt-16 border-t border-line py-24 sm:py-32">
+    <section id="stack" className="scroll-mt-28 border-t border-line py-24 sm:py-32">
       <Container>
         <SectionHeader eyebrow={t.stack.eyebrow} title={t.stack.title} subtitle={t.stack.subtitle} />
         <div className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
@@ -568,7 +568,7 @@ export function Stack({ t }: { t: Content }) {
 
 export function Process({ t }: { t: Content }) {
   return (
-    <section id="processo" className="scroll-mt-16 border-t border-line py-24 sm:py-32">
+    <section id="processo" className="scroll-mt-28 border-t border-line py-24 sm:py-32">
       <Container>
         <SectionHeader eyebrow={t.process.eyebrow} title={t.process.title} />
         <ol className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -593,7 +593,7 @@ const hiringIcons: HiringIconName[] = ["contract", "invoice", "calendar"];
 export function Hiring({ t }: { t: Content }) {
   const h = t.hiring;
   return (
-    <section id="contratacao" className="relative isolate scroll-mt-16 overflow-hidden border-t border-line py-24 sm:py-32">
+    <section id="contratacao" className="relative isolate scroll-mt-28 overflow-hidden border-t border-line py-24 sm:py-32">
       <Aurora className="opacity-60" />
       <Container>
         <div className="grid items-center gap-12 lg:grid-cols-[1.1fr_1fr]">

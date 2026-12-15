@@ -498,3 +498,77 @@ html[data-scroll="down"] .bottom-bar { transform: none; opacity: 1; pointer-even
   .roadmap-ping { animation: none; }
   .roadmap-runner { display: none; }
 }
+
+/* ------------------------------------------------------------------ */
+/* Abas de seção (carrossel fixo abaixo do header)                    */
+/* ------------------------------------------------------------------ */
+.section-tabs {
+  background: linear-gradient(180deg, #08080a, #0c0c0f 50%, #08080a);
+  border-bottom: 1px solid rgb(255 255 255 / 0.08);
+  box-shadow:
+    inset 0 10px 14px -10px rgb(0 0 0 / 0.95),
+    inset 0 -10px 14px -10px rgb(0 0 0 / 0.95),
+    inset 0 1px 0 rgb(255 255 255 / 0.05),
+    0 10px 30px -12px rgb(0 0 0 / 0.8);
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+@media (max-width: 767px) {
+  html[data-scroll="down"] .section-tabs { transform: translate3d(0, -4rem, 0); }
+}
+.section-tabs-viewport {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent);
+}
+/* sombras internas em cima e embaixo, por cima das abas */
+.section-tabs-viewport::before,
+.section-tabs-viewport::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  height: 12px;
+  pointer-events: none;
+  z-index: 1;
+}
+.section-tabs-viewport::before { top: 0; background: linear-gradient(180deg, #050506, transparent); }
+.section-tabs-viewport::after { bottom: 0; background: linear-gradient(0deg, #050506, transparent); }
+.section-tabs-track {
+  width: max-content;
+  transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+  will-change: transform;
+}
+.section-tab {
+  height: 100%;
+  color: rgb(113 113 122);
+  opacity: 0.55;
+  transform: scale(0.94);
+  transition: color 0.35s ease, opacity 0.35s ease, transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.section-tab[data-distance="1"] { opacity: 0.7; transform: scale(0.97); }
+.section-tab[data-distance="3"] { opacity: 0.35; }
+.section-tab:hover { color: rgb(212 212 216); opacity: 0.9; }
+.section-tab-index { color: rgb(82 82 91); transition: color 0.35s ease; }
+.section-tab.is-active {
+  margin-inline: 0.6rem;
+  color: #fff;
+  opacity: 1;
+  transform: scale(1.16);
+  text-shadow: 0 0 14px rgb(255 255 255 / 0.45);
+}
+.section-tab.is-active .section-tab-index { color: rgb(161 161 170); }
+/* retícula central: cantos finos marcando a aba em foco */
+.section-tabs-reticle {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 46px;
+  height: 2px;
+  transform: translate(-50%, 13px);
+  background: linear-gradient(90deg, transparent, #fff, transparent);
+  box-shadow: 0 0 10px rgb(255 255 255 / 0.6);
+  border-radius: 2px;
+  z-index: 2;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .section-tabs, .section-tabs-track, .section-tab { transition: none; }
+}
