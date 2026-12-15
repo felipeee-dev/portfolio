@@ -4,7 +4,7 @@ import { CtaStrip, FinalCta } from "./cta";
 import { Faq } from "./faq";
 import { Examples } from "./examples";
 import { MotionEffects } from "./ui/motion";
-import { About, Awards, Delivery, Footer, Roadmap, Hero, Hiring, Nav, Process, Projects, Services, Stack, Statement, Stats, Story } from "./sections";
+import { About, Awards, Capabilities, Delivery, Footer, Roadmap, Hero, Hiring, Nav, Process, Projects, Services, Stack, Statement, Stats, Story } from "./sections";
 import { ScrollProgress } from "./ui/cinematic";
 import { Intro } from "./ui/intro";
 import { MobileBottomBar, ScrollDirection } from "./ui/mobile-chrome";
@@ -20,23 +20,24 @@ export function Home({ locale }: { locale: Locale }) {
       <main>
         <Hero t={t} />
         <Stats t={t} />
+        <Story t={t} />
+        <Roadmap t={t} />
+        <About t={t} />
         <Services t={t} />
         <Projects t={t} />
-        <Examples t={t} />
-        <Awards t={t} />
         <Contact t={t} />
         <Process t={t} />
+        <Stack t={t} />
         <Delivery t={t} />
         <CtaStrip t={t} index={0} />
-        <Stack t={t} />
+        <Examples t={t} />
+        <Capabilities t={t} />
         <Hiring t={t} />
         <CtaStrip t={t} index={1} />
-        <Story t={t} />
-        <About t={t} />
         <Statement t={t} />
-        <Roadmap t={t} />
         <CtaStrip t={t} index={2} />
         <Faq t={t} />
+        <Awards t={t} />
         <FinalCta t={t} />
       </main>
       <Footer t={t} />

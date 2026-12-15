@@ -84,8 +84,8 @@ export function Nav({ t, locale }: { t: Content; locale: Locale }) {
     { href: "#sobre-mim", label: t.nav.about },
     { href: "#servicos", label: t.nav.services },
     { href: "#projetos", label: t.nav.projects },
-    { href: "#stack", label: t.nav.stack },
     { href: "#processo", label: t.nav.process },
+    { href: "#stack", label: t.nav.stack },
   ];
   return (
     <>
@@ -242,7 +242,7 @@ export function About({ t }: { t: Content }) {
 export function Story({ t }: { t: Content }) {
   const st = t.story;
   return (
-    <section id="sobre-mim" className="relative isolate scroll-mt-28 overflow-hidden py-24 sm:py-32">
+    <section id="sobre-mim" className="relative isolate scroll-mt-28 overflow-hidden border-t border-line py-24 sm:py-32">
       <Aurora className="opacity-50" />
       <Container>
         <div className="grid gap-14 lg:grid-cols-[1.15fr_1fr] lg:gap-20">
@@ -492,12 +492,12 @@ export function Projects({ t }: { t: Content }) {
   );
 }
 
-export function Stack({ t }: { t: Content }) {
+export function Capabilities({ t }: { t: Content }) {
   const capabilities = t.stack.capabilities;
   return (
-    <section id="stack" className="scroll-mt-28 border-t border-line py-24 sm:py-32">
+    <section id="como-entrego" className="scroll-mt-28 border-t border-line py-24 sm:py-32">
       <Container>
-        <SectionHeader eyebrow={t.stack.eyebrow} title={t.stack.title} subtitle={t.stack.subtitle} />
+        <SectionHeader eyebrow={t.stackSplit.deliveryEyebrow} title={t.stack.title} subtitle={t.stack.subtitle} />
         <div className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
           {capabilities.map((c, i) => (
             <div key={c.title} data-reveal style={{ ["--delay" as string]: `${(i % 3) * 80}ms` }} className="bg-ink p-6 transition-colors hover:bg-white/[0.02]">
@@ -506,8 +506,18 @@ export function Stack({ t }: { t: Content }) {
             </div>
           ))}
         </div>
-        <p className="mt-14 font-mono text-xs uppercase tracking-[0.2em] text-muted">{t.stack.toolsLabel}</p>
-        <div className="marquee mt-5 overflow-hidden">
+      </Container>
+    </section>
+  );
+}
+
+export function Stack({ t }: { t: Content }) {
+  const h = t.stackSplit.tools;
+  return (
+    <section id="stack" className="scroll-mt-28 border-t border-line py-24 sm:py-32">
+      <Container>
+        <SectionHeader eyebrow={h.eyebrow} title={h.title} subtitle={h.subtitle} />
+        <div className="marquee mt-12 overflow-hidden">
           <div className="marquee-track flex w-max gap-3">
             {[0, 1].map((copy) => (
               <ul key={copy} aria-hidden={copy === 1} className={`flex gap-3 ${copy === 1 ? "marquee-dup" : ""}`}>
