@@ -29,17 +29,36 @@ export function MotionEffects() {
     );
     document.querySelectorAll("[data-reveal]").forEach((el) => io.observe(el));
 
-    const onMove = (e: PointerEvent) => {
-      const card = (e.target as HTMLElement | null)?.closest<HTMLElement>(".card");
-      if (!card) return;
+    // Pausa as animações contínuas (CSS) das seções que estão fora da tela.
+    const vis = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) e.target.classList.toggle("offscreen", !e.isIntersecting);
+      },
+      { rootMargin: "200px 0px" },
+    );
+    document.querySelectorAll("main > section, footer").forEach((el) => vis.observe(el));
+
+    let pending: PointerEvent | null = null;
+    let raf = 0;
+    const apply = () => {
+      raf = 0;
+      const e = pending;
+      const card = (e?.target as HTMLElement | null)?.closest<HTMLElement>(".card");
+      if (!e || !card) return;
       const r = card.getBoundingClientRect();
       card.style.setProperty("--mx", `${e.clientX - r.left}px`);
       card.style.setProperty("--my", `${e.clientY - r.top}px`);
+    };
+    const onMove = (e: PointerEvent) => {
+      pending = e;
+      if (!raf) raf = requestAnimationFrame(apply);
     };
     document.addEventListener("pointermove", onMove);
 
     return () => {
       io.disconnect();
+      vis.disconnect();
+      cancelAnimationFrame(raf);
       document.removeEventListener("pointermove", onMove);
       root.classList.remove("motion-ready");
     };

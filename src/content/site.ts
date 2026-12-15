@@ -579,7 +579,7 @@ const fr: Dict = {
 // Seção "Sobre mim" e habilidades interpessoais
 const about: Record<Locale, { eyebrow: string; title: string; text: string; skills: { title: string; description: string }[] }> = {
   pt: {
-    eyebrow: "Sobre mim",
+    eyebrow: "Habilidades",
     title: "Técnica para construir, comunicação para entregar",
     text: "Há quatro anos transformo ideias em produtos digitais. Além de arquitetar e construir, gosto de estar perto das pessoas do projeto: explico decisões com clareza, apresento resultados e trabalho bem em equipe.",
     skills: [
@@ -590,7 +590,7 @@ const about: Record<Locale, { eyebrow: string; title: string; text: string; skil
     ],
   },
   en: {
-    eyebrow: "About me",
+    eyebrow: "Skills",
     title: "Technical skills to build, communication to deliver",
     text: "For four years I've been turning ideas into digital products. Beyond architecting and building, I like staying close to the people on the project: I explain decisions clearly, present results and work well in a team.",
     skills: [
@@ -601,7 +601,7 @@ const about: Record<Locale, { eyebrow: string; title: string; text: string; skil
     ],
   },
   es: {
-    eyebrow: "Sobre mí",
+    eyebrow: "Habilidades",
     title: "Técnica para construir, comunicación para entregar",
     text: "Desde hace cuatro años transformo ideas en productos digitales. Además de diseñar la arquitectura y construir, me gusta estar cerca de las personas del proyecto: explico las decisiones con claridad, presento resultados y trabajo bien en equipo.",
     skills: [
@@ -612,7 +612,7 @@ const about: Record<Locale, { eyebrow: string; title: string; text: string; skil
     ],
   },
   fr: {
-    eyebrow: "À propos",
+    eyebrow: "Compétences",
     title: "La technique pour construire, la communication pour livrer",
     text: "Depuis quatre ans, je transforme des idées en produits numériques. Au-delà de l'architecture et du développement, j'aime rester proche des personnes du projet : j'explique mes choix clairement, je présente les résultats et j'aime travailler en équipe.",
     skills: [
@@ -757,6 +757,138 @@ const hiring: Record<Locale, { eyebrow: string; title: string; subtitle: string;
   },
 };
 
+// Intro: frase exibida na animação de entrada.
+const intro: Record<Locale, { quote: string; author: string; skip: string }> = {
+  pt: { quote: "Eu quero colocar uma marca no universo", author: "Steve Jobs", skip: "Pular" },
+  en: { quote: "I want to put a ding in the universe", author: "Steve Jobs", skip: "Skip" },
+  es: { quote: "Quiero dejar una marca en el universo", author: "Steve Jobs", skip: "Saltar" },
+  fr: { quote: "Je veux laisser une marque dans l'univers", author: "Steve Jobs", skip: "Passer" },
+};
+
+// Sobre mim: história, propósito e como quero ser lembrado.
+type Story = {
+  eyebrow: string;
+  title: string;
+  paragraphs: string[];
+  timeline: { when: string; title: string; description: string }[];
+  remember: { label: string; text: string };
+};
+const story: Record<Locale, Story> = {
+  pt: {
+    eyebrow: "Sobre mim",
+    title: "Prazer, Felipe. 20 anos e fascinado por tecnologia",
+    paragraphs: [
+      "Aprendo programação desde os 13 anos. Comecei com o Bubble.io, onde desenvolvi lógica, criei diversas landing pages para exercitar a criatividade e, hoje, desenvolvo sistemas complexos.",
+      "Meu objetivo é impactar positivamente pessoas e empresas com o meu esforço e com o que sei fazer: entregar soluções que resolvem dores, aceleram processos e ajustam a maneira de pensar e agir, colocando mais dinheiro no bolso.",
+    ],
+    timeline: [
+      { when: "13 anos", title: "Primeiro contato", description: "Comecei no Bubble.io e desenvolvi a lógica de programação." },
+      { when: "Depois", title: "Landing pages", description: "Diversas páginas criadas para desenvolver a criatividade." },
+      { when: "Hoje · 20 anos", title: "Sistemas complexos", description: "Back-end, front-end, dados, automações e IA em produção." },
+    ],
+    remember: {
+      label: "Como quero ser lembrado",
+      text: "Como alguém criativo, sempre disposto a ajudar e que recebe uma crítica construtiva com o mesmo amor e humildade de um elogio.",
+    },
+  },
+  en: {
+    eyebrow: "About me",
+    title: "Hi, I'm Felipe. 20 years old and fascinated by technology",
+    paragraphs: [
+      "I've been learning to code since I was 13. I started with Bubble.io, where I built my logic, created many landing pages to grow my creativity, and today I build complex systems.",
+      "My goal is to make a positive impact on people and companies through my effort and what I know how to do: solutions that solve pain points, speed up processes and change the way people think and act, putting more money in their pocket.",
+    ],
+    timeline: [
+      { when: "Age 13", title: "First steps", description: "Started with Bubble.io and built my programming logic." },
+      { when: "Next", title: "Landing pages", description: "Many pages built to sharpen my creativity." },
+      { when: "Today · 20", title: "Complex systems", description: "Back end, front end, data, automation and AI in production." },
+    ],
+    remember: {
+      label: "How I want to be remembered",
+      text: "As someone creative, always willing to help, who takes constructive criticism with the same love and humility as a compliment.",
+    },
+  },
+  es: {
+    eyebrow: "Sobre mí",
+    title: "Hola, soy Felipe. 20 años y fascinado por la tecnología",
+    paragraphs: [
+      "Aprendo programación desde los 13 años. Empecé con Bubble.io, donde desarrollé lógica, creé muchas landing pages para ejercitar la creatividad y hoy desarrollo sistemas complejos.",
+      "Mi objetivo es impactar positivamente a personas y empresas con mi esfuerzo y lo que sé hacer: soluciones que resuelven problemas, aceleran procesos y cambian la forma de pensar y actuar, poniendo más dinero en el bolsillo.",
+    ],
+    timeline: [
+      { when: "13 años", title: "Primer contacto", description: "Empecé con Bubble.io y desarrollé la lógica de programación." },
+      { when: "Después", title: "Landing pages", description: "Muchas páginas creadas para desarrollar la creatividad." },
+      { when: "Hoy · 20 años", title: "Sistemas complejos", description: "Back-end, front-end, datos, automatizaciones e IA en producción." },
+    ],
+    remember: {
+      label: "Cómo quiero ser recordado",
+      text: "Como alguien creativo, siempre dispuesto a ayudar y que recibe una crítica constructiva con el mismo amor y humildad que un elogio.",
+    },
+  },
+  fr: {
+    eyebrow: "Qui suis-je",
+    title: "Enchanté, Felipe. 20 ans et passionné de technologie",
+    paragraphs: [
+      "J'apprends la programmation depuis mes 13 ans. J'ai commencé avec Bubble.io, où j'ai développé ma logique, créé de nombreuses landing pages pour exercer ma créativité, et aujourd'hui je développe des systèmes complexes.",
+      "Mon objectif est d'avoir un impact positif sur les personnes et les entreprises grâce à mon effort et à mon savoir-faire : des solutions qui résolvent des problèmes, accélèrent les processus et changent la façon de penser et d'agir, pour gagner plus d'argent.",
+    ],
+    timeline: [
+      { when: "13 ans", title: "Premiers pas", description: "J'ai commencé avec Bubble.io et développé ma logique de programmation." },
+      { when: "Ensuite", title: "Landing pages", description: "De nombreuses pages créées pour développer ma créativité." },
+      { when: "Aujourd'hui · 20 ans", title: "Systèmes complexes", description: "Back-end, front-end, données, automatisations et IA en production." },
+    ],
+    remember: {
+      label: "Comment je veux qu'on se souvienne de moi",
+      text: "Comme quelqu'un de créatif, toujours prêt à aider, qui reçoit une critique constructive avec le même amour et la même humilité qu'un compliment.",
+    },
+  },
+};
+
+// Premiações na Parcela Mais.
+type Awards = { eyebrow: string; title: string; subtitle: string; name: string; company: string; count: string; values: string[]; badge: string };
+const awards: Record<Locale, Awards> = {
+  pt: {
+    eyebrow: "Reconhecimento",
+    title: "Duas vezes premiado como Ponta Firme",
+    subtitle: "Na Parcela Mais, o prêmio Ponta Firme reconhece quem cumpre o que promete e entrega no prazo. Recebi esse reconhecimento duas vezes.",
+    name: "Prêmio Ponta Firme",
+    company: "Parcela Mais",
+    count: "2×",
+    values: ["Cumpre o que promete", "Entrega no prazo"],
+    badge: "Premiação",
+  },
+  en: {
+    eyebrow: "Recognition",
+    title: "Twice awarded “Ponta Firme”",
+    subtitle: "At Parcela Mais, the “Ponta Firme” award (Brazilian for “someone you can count on”) recognizes people who keep their promises and deliver on time. I received it twice.",
+    name: "“Ponta Firme” award",
+    company: "Parcela Mais",
+    count: "2×",
+    values: ["Keeps promises", "Delivers on time"],
+    badge: "Award",
+  },
+  es: {
+    eyebrow: "Reconocimiento",
+    title: "Dos veces premiado como “Ponta Firme”",
+    subtitle: "En Parcela Mais, el premio “Ponta Firme” (alguien con quien se puede contar) reconoce a quien cumple lo que promete y entrega a tiempo. Lo recibí dos veces.",
+    name: "Premio “Ponta Firme”",
+    company: "Parcela Mais",
+    count: "2×",
+    values: ["Cumple lo que promete", "Entrega a tiempo"],
+    badge: "Premio",
+  },
+  fr: {
+    eyebrow: "Reconnaissance",
+    title: "Deux fois récompensé « Ponta Firme »",
+    subtitle: "Chez Parcela Mais, le prix « Ponta Firme » (quelqu'un sur qui on peut compter) récompense ceux qui tiennent leurs promesses et livrent dans les délais. Je l'ai reçu deux fois.",
+    name: "Prix « Ponta Firme »",
+    company: "Parcela Mais",
+    count: "2×",
+    values: ["Tient ses promesses", "Livre dans les délais"],
+    badge: "Prix",
+  },
+};
+
 const navAbout: Record<Locale, string> = { pt: "Sobre", en: "About", es: "Sobre mí", fr: "À propos" };
 
 const dictionaries: Record<Locale, Dict> = { pt, en, es, fr };
@@ -770,6 +902,9 @@ export function getContent(locale: Locale) {
     hub: hub[locale],
     statement: statement[locale],
     hiring: hiring[locale],
+    intro: intro[locale],
+    story: story[locale],
+    awards: awards[locale],
     services: { ...t.services, items: t.services.items.map((s, i) => ({ ...s, icon: serviceIcons[i] })) },
     projects: { ...t.projects, items: t.projects.items.map((p, i) => ({ ...p, stack: projectStacks[i], link: projectLinks[i] })) },
   };

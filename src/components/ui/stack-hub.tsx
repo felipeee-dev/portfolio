@@ -57,7 +57,7 @@ const nodes = hubNodes.map((n, i) => {
 });
 
 /* ------------------------------ Estrelas (canvas) ------------------------- */
-export function Starfield({ count = 140 }: { count?: number }) {
+export function Starfield({ count = 90 }: { count?: number }) {
   const ref = useRef<HTMLCanvasElement | null>(null);
   const reduced = usePrefersReducedMotion();
 
@@ -95,6 +95,7 @@ export function Starfield({ count = 140 }: { count?: number }) {
 
     const draw = () => {
       ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = "rgb(226, 240, 255)";
       mouse.x += (mouse.tx - mouse.x) * 0.05;
       mouse.y += (mouse.ty - mouse.y) * 0.05;
       for (let i = 0; i < stars.length; i++) {
@@ -102,10 +103,8 @@ export function Starfield({ count = 140 }: { count?: number }) {
         const alpha = reduced ? st.a : st.a * (0.65 + 0.35 * Math.sin(t * st.s + i));
         const ox = (mouse.x * 18) / st.layer;
         const oy = (mouse.y * 18) / st.layer;
-        ctx.beginPath();
-        ctx.arc(st.x * w + ox, st.y * h + oy, st.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(226, 240, 255, ${alpha})`;
-        ctx.fill();
+        ctx.globalAlpha = alpha;
+        ctx.fillRect(st.x * w + ox, st.y * h + oy, st.r * 1.6, st.r * 1.6);
       }
     };
 
@@ -147,18 +146,8 @@ export function Starfield({ count = 140 }: { count?: number }) {
 
 /* --------------------------------- Circuitos ------------------------------ */
 function Circuits({ active, reduced }: { active: HubNodeId | null; reduced: boolean }) {
-  const glow = useId().replace(/:/g, "");
   return (
     <svg viewBox={`0 0 ${VB_W} ${VB_H}`} aria-hidden className="pointer-events-none absolute inset-0 h-full w-full">
-      <defs>
-        <filter id={glow} x="-20%" y="-20%" width="140%" height="140%">
-          <feGaussianBlur stdDeviation="3.5" result="b" />
-          <feMerge>
-            <feMergeNode in="b" />
-            <feMergeNode in="SourceGraphic" />
-          </feMerge>
-        </filter>
-      </defs>
 
       {[...LEFT_VIAS, ...LEFT_VIAS.map(([x, y]) => [VB_W - x, y])].map(([x, y], i) => (
         <g key={i}>
@@ -192,11 +181,10 @@ function Circuits({ active, reduced }: { active: HubNodeId | null; reduced: bool
                   strokeWidth={on ? 3 : 2}
                   strokeDasharray="40 300"
                   strokeLinecap="round"
-                  filter={`url(#${glow})`}
                 >
                   <animate attributeName="stroke-dashoffset" values="340;0" dur={`${dur}s`} begin={`${n.begin}s`} repeatCount="indefinite" />
                 </path>
-                <circle r={on ? 4 : 2.8} fill="#fff" filter={`url(#${glow})`}>
+                <circle r={on ? 4 : 2.8} fill="#fff">
                   <animateMotion path={n.path} dur={`${dur}s`} begin={`${n.begin}s`} repeatCount="indefinite" />
                 </circle>
               </>
@@ -208,7 +196,6 @@ function Circuits({ active, reduced }: { active: HubNodeId | null; reduced: bool
               height="6"
               rx="1"
               fill={on ? n.color : ACCENT}
-              filter={`url(#${glow})`}
               style={{ transition: "fill 200ms" }}
             />
           </g>
@@ -219,7 +206,9 @@ function Circuits({ active, reduced }: { active: HubNodeId | null; reduced: bool
 }
 
 /* ------------------------- Núcleo: banco de dados 3D ---------------------- */
-function DatabaseCore({ color, energized, reduced }: { color: string; energized: boolean; reduced: boolean }) {
+// Monocromático, no espírito do Resend: vidro escuro, traço branco fino e um
+// "líquido" de dados que enche e esvazia. Sem filtros SVG (mais leve).
+function DatabaseCore({ energized, reduced }: { energized: boolean; reduced: boolean }) {
   const id = useId().replace(/:/g, "");
   // Cilindro em perspectiva: topo em y=34, base em y=126, raio 46 x 13.
   const cx = 70;
@@ -229,52 +218,47 @@ function DatabaseCore({ color, energized, reduced }: { color: string; energized:
   const bottom = 126;
   const body = `M ${cx - rx} ${top} V ${bottom} A ${rx} ${ry} 0 0 0 ${cx + rx} ${bottom} V ${top} A ${rx} ${ry} 0 0 1 ${cx - rx} ${top} Z`;
   const levels = [top + 31, top + 62];
+  const rows = [10, 20, 30, 40, 50, 60, 70, 80];
 
   return (
     <div className="absolute left-1/2 top-1/2 z-20 aspect-[140/160] w-[15%] -translate-x-1/2 -translate-y-1/2">
       <div
         aria-hidden
-        className={`absolute -inset-[45%] rounded-full blur-3xl transition-all duration-700 ${
-          energized ? "scale-110 opacity-90" : "scale-100 opacity-60"
-        }`}
-        style={{ background: `radial-gradient(circle, ${color}55, transparent 65%)` }}
+        className={`absolute -inset-[60%] rounded-full transition-opacity duration-700 ${energized ? "opacity-100" : "opacity-60"}`}
+        style={{ background: "radial-gradient(closest-side, rgb(255 255 255 / 0.09), transparent)" }}
       />
       <svg viewBox="0 0 140 160" className="relative h-full w-full overflow-visible" aria-hidden>
         <defs>
           <linearGradient id={`${id}-glass`} x1="0" x2="1">
-            <stop offset="0" stopColor="#0f172a" stopOpacity="0.9" />
-            <stop offset="0.5" stopColor="#1e293b" stopOpacity="0.55" />
-            <stop offset="1" stopColor="#0f172a" stopOpacity="0.9" />
+            <stop offset="0" stopColor="#0a0a0c" />
+            <stop offset="0.5" stopColor="#17181c" />
+            <stop offset="1" stopColor="#0a0a0c" />
           </linearGradient>
           <linearGradient id={`${id}-liquid`} x1="0" x2="0" y1="0" y2="1">
-            <stop offset="0" stopColor={color} style={{ transition: "stop-color 600ms" }} />
-            <stop offset="1" stopColor="#6366f1" stopOpacity="0.9" />
+            <stop offset="0" stopColor="#ffffff" stopOpacity="0.28" />
+            <stop offset="1" stopColor="#ffffff" stopOpacity="0.04" />
           </linearGradient>
           <linearGradient id={`${id}-shine`} x1="0" x2="1">
             <stop offset="0" stopColor="#fff" stopOpacity="0" />
-            <stop offset="0.25" stopColor="#fff" stopOpacity="0.35" />
-            <stop offset="0.4" stopColor="#fff" stopOpacity="0" />
+            <stop offset="0.22" stopColor="#fff" stopOpacity="0.14" />
+            <stop offset="0.34" stopColor="#fff" stopOpacity="0" />
           </linearGradient>
           <clipPath id={`${id}-clip`}>
             <path d={body} />
           </clipPath>
-          <filter id={`${id}-glow`} x="-50%" y="-50%" width="200%" height="200%">
-            <feGaussianBlur stdDeviation="3" result="b" />
-            <feMerge>
-              <feMergeNode in="b" />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
-          </filter>
         </defs>
 
         {/* corpo de vidro */}
         <path d={body} fill={`url(#${id}-glass)`} />
 
-        {/* líquido que enche e esvazia */}
+        {/* dados que enchem e esvaziam */}
         <g clipPath={`url(#${id}-clip)`}>
           <g>
-            <rect x={cx - rx - 2} y="0" width={rx * 2 + 4} height="200" fill={`url(#${id}-liquid)`} opacity="0.85" />
-            <ellipse cx={cx} cy="0" rx={rx} ry={ry} fill={color} opacity="0.95" filter={`url(#${id}-glow)`} style={{ transition: "fill 600ms" }} />
+            <rect x={cx - rx - 2} y="0" width={rx * 2 + 4} height="200" fill={`url(#${id}-liquid)`} />
+            {rows.map((y) => (
+              <line key={y} x1={cx - rx} x2={cx + rx} y1={y} y2={y} stroke="#fff" strokeOpacity="0.12" strokeDasharray="2 3" />
+            ))}
+            <ellipse cx={cx} cy="0" rx={rx} ry={ry} fill="#fff" fillOpacity="0.1" stroke="#fff" strokeOpacity="0.85" strokeWidth="1.2" />
             {!reduced && (
               <animateTransform
                 attributeName="transform"
@@ -289,34 +273,19 @@ function DatabaseCore({ color, energized, reduced }: { color: string; energized:
             )}
             {reduced && <animateTransform attributeName="transform" type="translate" values={`0 ${top + 40}`} dur="1s" fill="freeze" />}
           </g>
-          {/* bolhas */}
-          {!reduced &&
-            [28, 52, 84, 104].map((x, i) => (
-              <circle key={x} cx={x} r={1.6 + (i % 2)} fill="#fff" opacity="0.6">
-                <animate attributeName="cy" values={`${bottom + 6};${top}`} dur={`${2.4 + i * 0.6}s`} begin={`${i * 0.7}s`} repeatCount="indefinite" />
-                <animate attributeName="opacity" values="0;0.7;0" dur={`${2.4 + i * 0.6}s`} begin={`${i * 0.7}s`} repeatCount="indefinite" />
-              </circle>
-            ))}
         </g>
 
-        {/* anéis dos discos */}
+        {/* anéis dos discos e laterais */}
         {levels.map((y) => (
-          <path
-            key={y}
-            d={`M ${cx - rx} ${y} A ${rx} ${ry} 0 0 0 ${cx + rx} ${y}`}
-            fill="none"
-            stroke="#7dd3fc"
-            strokeOpacity="0.45"
-            strokeWidth="1.2"
-          />
+          <path key={y} d={`M ${cx - rx} ${y} A ${rx} ${ry} 0 0 0 ${cx + rx} ${y}`} fill="none" stroke="#fff" strokeOpacity="0.22" strokeWidth="1" />
         ))}
-        <path d={`M ${cx - rx} ${bottom} A ${rx} ${ry} 0 0 0 ${cx + rx} ${bottom}`} fill="none" stroke="#7dd3fc" strokeOpacity="0.7" strokeWidth="1.4" />
-        <path d={`M ${cx - rx} ${top} V ${bottom} M ${cx + rx} ${top} V ${bottom}`} stroke="#7dd3fc" strokeOpacity="0.5" strokeWidth="1.2" />
+        <path d={`M ${cx - rx} ${bottom} A ${rx} ${ry} 0 0 0 ${cx + rx} ${bottom}`} fill="none" stroke="#fff" strokeOpacity="0.45" strokeWidth="1.2" />
+        <path d={`M ${cx - rx} ${top} V ${bottom} M ${cx + rx} ${top} V ${bottom}`} stroke="#fff" strokeOpacity="0.35" strokeWidth="1" />
 
         {/* tampa */}
-        <ellipse cx={cx} cy={top} rx={rx} ry={ry} fill="#0b1220" stroke="#bae6fd" strokeOpacity="0.9" strokeWidth="1.5" filter={`url(#${id}-glow)`} />
-        <ellipse cx={cx} cy={top} rx={rx - 12} ry={ry - 4} fill="none" stroke="#7dd3fc" strokeOpacity="0.35" strokeDasharray="3 4">
-          {!reduced && <animate attributeName="stroke-dashoffset" values="0;-28" dur="2.5s" repeatCount="indefinite" />}
+        <ellipse cx={cx} cy={top} rx={rx} ry={ry} fill="#0c0d10" stroke="#fff" strokeOpacity="0.8" strokeWidth="1.2" />
+        <ellipse cx={cx} cy={top} rx={rx - 12} ry={ry - 4} fill="none" stroke="#fff" strokeOpacity="0.25" strokeDasharray="3 4">
+          {!reduced && <animate attributeName="stroke-dashoffset" values="0;-28" dur="3s" repeatCount="indefinite" />}
         </ellipse>
 
         {/* reflexo */}
@@ -324,8 +293,8 @@ function DatabaseCore({ color, energized, reduced }: { color: string; energized:
 
         {/* luzes de atividade */}
         {levels.concat([bottom - 14]).map((y, i) => (
-          <circle key={y} cx={cx + rx - 10} cy={y - 10} r="2" fill={i === 1 ? color : "#7dd3fc"} filter={`url(#${id}-glow)`}>
-            {!reduced && <animate attributeName="opacity" values="1;0.2;1" dur={`${1.2 + i * 0.5}s`} repeatCount="indefinite" />}
+          <circle key={y} cx={cx + rx - 10} cy={y - 10} r="1.6" fill="#fff">
+            {!reduced && <animate attributeName="opacity" values="0.9;0.15;0.9" dur={`${1.4 + i * 0.5}s`} repeatCount="indefinite" />}
           </circle>
         ))}
       </svg>
@@ -345,12 +314,26 @@ export function StackHub({ text }: { text: HubText }) {
     if (reduced) return;
     let i = 0;
     const id = window.setInterval(() => {
-      if (userTouched.current) return;
+      if (userTouched.current || !onScreen.current) return;
       setAuto(nodes[i % nodes.length].id);
       i++;
     }, 2600);
     return () => window.clearInterval(id);
   }, [reduced]);
+
+  // Pausa as animações SVG e o ciclo automático quando o hub sai da tela.
+  const stageRef = useRef<HTMLDivElement | null>(null);
+  const onScreen = useRef(true);
+  useEffect(() => {
+    const el = stageRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => {
+      onScreen.current = e.isIntersecting;
+      el.querySelectorAll("svg").forEach((svg) => (e.isIntersecting ? svg.unpauseAnimations() : svg.pauseAnimations()));
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   const current = active ?? auto;
   const currentNode = nodes.find((n) => n.id === current);
@@ -362,9 +345,9 @@ export function StackHub({ text }: { text: HubText }) {
 
   return (
     <div className="relative mx-auto w-full max-w-5xl">
-      <div className="relative w-full" style={{ aspectRatio: `${VB_W} / ${VB_H}` }}>
+      <div ref={stageRef} className="relative w-full" style={{ aspectRatio: `${VB_W} / ${VB_H}` }}>
         <Circuits active={current} reduced={reduced} />
-        <DatabaseCore color={currentNode?.color ?? ACCENT} energized={!!current} reduced={reduced} />
+        <DatabaseCore energized={!!current} reduced={reduced} />
 
         {nodes.map((n) => {
           const on = current === n.id;
@@ -393,8 +376,8 @@ export function StackHub({ text }: { text: HubText }) {
                   <span className={`relative block h-full w-full ${reduced ? "" : "float-node"}`}>
                     <span
                       aria-hidden
-                      className={`absolute -inset-2 rounded-full blur-md transition-opacity duration-300 ${on ? "opacity-90" : "opacity-0"}`}
-                      style={{ background: n.color }}
+                      className={`absolute inset-0 rounded-full transition-opacity duration-300 ${on ? "opacity-100" : "opacity-0"}`}
+                      style={{ boxShadow: `0 0 22px 4px ${n.color}` }}
                     />
                     <span
                       className={`relative grid h-full w-full place-items-center rounded-full bg-white shadow-[0_6px_20px_rgba(0,0,0,0.45)] ring-2 transition-all duration-300 ${
@@ -407,7 +390,7 @@ export function StackHub({ text }: { text: HubText }) {
                   </span>
                 </span>
                 <span
-                  className={`absolute top-0 hidden -translate-y-1/2 whitespace-nowrap rounded-full border bg-zinc-950/80 px-2.5 py-1 text-xs font-medium backdrop-blur-md transition-colors duration-300 sm:block ${
+                  className={`absolute top-0 hidden -translate-y-1/2 whitespace-nowrap rounded-full border bg-zinc-950/95 px-2.5 py-1 text-xs font-medium transition-colors duration-300 sm:block ${
                     left ? "right-[34px]" : "left-[34px]"
                   } ${on ? "border-[color:var(--node)] text-white" : "border-white/10 text-zinc-300"}`}
                 >
