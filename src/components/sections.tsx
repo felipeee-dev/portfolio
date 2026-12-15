@@ -395,7 +395,7 @@ export function Roadmap({ t }: { t: Content }) {
       <Aurora className="opacity-60" />
       <Container>
         <SectionHeader eyebrow={r.eyebrow} title={r.title} subtitle={r.subtitle} />
-        <Roadmap3D steps={r.steps} />
+        <Roadmap3D steps={r.steps} here={r.here} />
       </Container>
     </section>
   );

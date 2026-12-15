@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useMemo, useState } from "react";
+import { useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { type Content, profile } from "@/content/site";
 import { Container } from "./sections";
 import { WhatsAppIcon } from "./icons";
@@ -12,6 +12,25 @@ export function Faq({ t }: { t: Content }) {
   const f = t.faq;
   const baseId = useId();
   const [open, setOpen] = useState<string | null>(null);
+  const [tab, setTab] = useState(0);
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const [indicator, setIndicator] = useState<React.CSSProperties>({ opacity: 0 });
+
+  // Pílula branca que desliza até a aba ativa.
+  useLayoutEffect(() => {
+    const place = () => {
+      const el = tabRefs.current[tab];
+      if (el) setIndicator({ width: el.offsetWidth, transform: `translate3d(${el.offsetLeft}px, 0, 0)`, opacity: 1 });
+      // no celular, a faixa de abas rola até a aba escolhida
+      const scroller = el?.closest(".faq-tabs-scroll");
+      if (el && scroller && scroller.scrollWidth > scroller.clientWidth) {
+        scroller.scrollTo({ left: el.offsetLeft - (scroller.clientWidth - el.offsetWidth) / 2, behavior: "smooth" });
+      }
+    };
+    place();
+    window.addEventListener("resize", place);
+    return () => window.removeEventListener("resize", place);
+  }, [tab]);
 
   // Assuntos e perguntas em ordem alfabética, no idioma da página.
   const groups = useMemo(
@@ -45,58 +64,71 @@ export function Faq({ t }: { t: Content }) {
             </div>
           </div>
 
-          <div className="grid gap-10">
-            {groups.map((g, gi) => (
-              <div key={g.name} data-reveal style={{ ["--delay" as string]: `${gi * 80}ms` }}>
-                <h3 className="mb-3 flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.22em] text-zinc-500">
-                  <span className="text-zinc-600">{String(gi + 1).padStart(2, "0")}</span>
-                  {g.name}
-                  <span className="h-px flex-1 bg-line" aria-hidden />
-                </h3>
-                <ul className="faq-list overflow-hidden rounded-2xl border border-line bg-white/[0.015]">
-                  {g.items.map((item, i) => {
-                    const key = `${gi}-${i}`;
-                    const isOpen = open === key;
-                    const panelId = `${baseId}-p-${key}`;
-                    const btnId = `${baseId}-b-${key}`;
-                    return (
-                      <li key={item.q} className={cn("faq-item", isOpen && "is-open")}>
-                        <h4>
-                          <button
-                            id={btnId}
-                            type="button"
-                            aria-expanded={isOpen}
-                            aria-controls={panelId}
-                            onClick={() => setOpen(isOpen ? null : key)}
-                            className="faq-trigger flex w-full cursor-pointer items-center gap-4 px-5 py-4 text-left sm:px-6"
-                          >
-                            <span className="flex-1 text-[15px] font-medium leading-snug">
-                              {item.q}
-                              {item.top && (
-                                <span className="faq-top ml-2.5 inline-flex translate-y-[-1px] items-center gap-1 rounded-full border border-white/15 bg-white/[0.06] px-2 py-0.5 align-middle font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-200">
-                                  {f.top}
-                                  <span className="faq-fire" aria-hidden>
-                                    🔥
-                                  </span>
-                                </span>
-                              )}
-                            </span>
-                            <span className="faq-icon relative h-4 w-4 shrink-0" aria-hidden />
-                          </button>
-                        </h4>
-                        <div id={panelId} role="region" aria-labelledby={btnId} className="faq-panel">
-                          <div className="faq-panel-inner">
-                            <p className="px-5 pb-5 text-sm leading-relaxed text-muted sm:px-6">{item.a}</p>
-                          </div>
-                        </div>
-                      </li>
-                    );
-                  })}
-                </ul>
+          <div className="min-w-0">
+            {/* abas por assunto */}
+            <div data-reveal className="faq-tabs-scroll -mx-5 overflow-x-auto px-5 sm:mx-0 sm:px-0">
+              <div role="tablist" aria-label={f.title} className="faq-tabs relative inline-flex gap-1 rounded-full border border-line bg-white/[0.02] p-1">
+                <span aria-hidden className="faq-tab-indicator" style={indicator} />
+                {groups.map((g, gi) => (
+                  <button
+                    key={g.name}
+                    ref={(el) => {
+                      tabRefs.current[gi] = el;
+                    }}
+                    role="tab"
+                    id={`${baseId}-tab-${gi}`}
+                    aria-selected={tab === gi}
+                    aria-controls={`${baseId}-panel`}
+                    onClick={() => {
+                      setTab(gi);
+                      setOpen(null);
+                    }}
+                    className={cn(
+                      "relative z-10 cursor-pointer whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium transition-colors duration-300",
+                      tab === gi ? "text-black" : "text-zinc-400 hover:text-white",
+                    )}
+                  >
+                    {g.name}
+                    <span className={cn("ml-2 font-mono text-[10px]", tab === gi ? "text-zinc-600" : "text-zinc-600")}>{g.items.length}</span>
+                  </button>
+                ))}
               </div>
-            ))}
+            </div>
 
-            <div data-reveal className="faq-cta card rounded-2xl p-6 lg:hidden">
+            <div id={`${baseId}-panel`} role="tabpanel" aria-labelledby={`${baseId}-tab-${tab}`} className="mt-6">
+              <ul key={tab} className="faq-list faq-panel-enter overflow-hidden rounded-2xl border border-line bg-white/[0.015]">
+                {groups[tab].items.map((item, i) => {
+                  const key = `${tab}-${i}`;
+                  const isOpen = open === key;
+                  const panelId = `${baseId}-p-${key}`;
+                  const btnId = `${baseId}-b-${key}`;
+                  return (
+                    <li key={item.q} className={cn("faq-item", isOpen && "is-open")} style={{ ["--i" as string]: i }}>
+                      <h3>
+                        <button
+                          id={btnId}
+                          type="button"
+                          aria-expanded={isOpen}
+                          aria-controls={panelId}
+                          onClick={() => setOpen(isOpen ? null : key)}
+                          className="faq-trigger flex w-full cursor-pointer items-center gap-4 px-5 py-4 text-left sm:px-6"
+                        >
+                          <span className={cn("flex-1 text-[15px] font-medium leading-snug", item.top && "metal-text")}>{item.q}</span>
+                          <span className="faq-icon relative h-4 w-4 shrink-0" aria-hidden />
+                        </button>
+                      </h3>
+                      <div id={panelId} role="region" aria-labelledby={btnId} className="faq-panel">
+                        <div className="faq-panel-inner">
+                          <p className="px-5 pb-5 text-sm leading-relaxed text-muted sm:px-6">{item.a}</p>
+                        </div>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+
+            <div data-reveal className="faq-cta card mt-10 rounded-2xl p-6 lg:hidden">
               <FaqCta f={f} href={wa} />
             </div>
           </div>

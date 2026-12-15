@@ -12,7 +12,7 @@ export function Home({ locale }: { locale: Locale }) {
   const t = getContent(locale);
   return (
     <>
-      <Intro quote={t.intro.quote} author={t.intro.author} skip={t.intro.skip} />
+      <Intro quotes={t.intro.quotes} skip={t.intro.skip} />
       <Nav t={t} locale={locale} />
       <SectionTabs labels={t.sectionTabs} />
       <main>
