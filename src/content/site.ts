@@ -158,7 +158,7 @@ const pt: Dict = {
         tag: "Restaurante Kuality Grill · App de pedidos",
         title: "App de pedidos do Kuality Grill",
         description: "Aplicativo de pedidos desenvolvido para o restaurante Kuality Grill, usado pelos clientes no dia a dia da operação.",
-        highlights: ["Mais de 20 mil pedidos", "2 anos ativo em produção"],
+        highlights: ["Mais de 20 mil pedidos", "500 usuários já usaram o app", "2 anos ativo em produção", "Sempre estável, sem quedas na operação"],
       },
       {
         tag: "RH · Controle de jornada",
@@ -279,7 +279,7 @@ const en: Dict = {
         tag: "Kuality Grill restaurant · Ordering app",
         title: "Kuality Grill ordering app",
         description: "An ordering app built for the Kuality Grill restaurant, used by its customers in day-to-day operations.",
-        highlights: ["More than 20,000 orders", "2 years live in production"],
+        highlights: ["More than 20,000 orders", "500 users have used the app", "2 years live in production", "Always stable in day-to-day operations"],
       },
       {
         tag: "HR · Time tracking",
@@ -399,7 +399,7 @@ const es: Dict = {
         tag: "Restaurante Kuality Grill · App de pedidos",
         title: "App de pedidos de Kuality Grill",
         description: "Aplicación de pedidos desarrollada para el restaurante Kuality Grill, usada por sus clientes en el día a día.",
-        highlights: ["Más de 20 mil pedidos", "2 años activa en producción"],
+        highlights: ["Más de 20 mil pedidos", "500 usuarios ya usaron la app", "2 años activa en producción", "Siempre estable en la operación"],
       },
       {
         tag: "RR. HH. · Control horario",
@@ -519,7 +519,7 @@ const fr: Dict = {
         tag: "Restaurant Kuality Grill · App de commande",
         title: "App de commande du Kuality Grill",
         description: "Une application de commande développée pour le restaurant Kuality Grill, utilisée au quotidien par ses clients.",
-        highlights: ["Plus de 20 000 commandes", "2 ans en production"],
+        highlights: ["Plus de 20 000 commandes", "500 utilisateurs ont utilisé l'app", "2 ans en production", "Toujours stable au quotidien"],
       },
       {
         tag: "RH · Gestion du temps",
@@ -1059,12 +1059,193 @@ const roadmap: Record<Locale, Roadmap> = {
 };
 
 // Abas de seção (carrossel abaixo do header), na ordem da página.
-export const sectionIds = ["inicio", "sobre-mim", "premios", "manifesto", "sobre", "servicos", "prazo", "projetos", "stack", "processo", "proximos-passos", "contratacao", "contato"] as const;
+
+type FaqItem = { q: string; a: string; top?: boolean };
+const faq: Record<Locale, { eyebrow: string; title: string; subtitle: string; top: string; ctaTitle: string; ctaText: string; ctaButton: string; groups: { name: string; items: FaqItem[] }[] }> = {
+  pt: {
+    eyebrow: "FAQ",
+    title: "Perguntas frequentes",
+    subtitle: "O que os clientes costumam perguntar antes de começar um projeto.",
+    top: "Top",
+    ctaTitle: "Não achou o que procurava?",
+    ctaText: "Tem mais alguma dúvida? Me chama no WhatsApp e eu te respondo.",
+    ctaButton: "Falar no WhatsApp",
+    groups: [
+      {
+        name: "Atendimento e contato",
+        items: [
+          { q: "Atende clientes de qualquer lugar?", a: "Sim. Trabalho de forma remota e atendo clientes em todo o Brasil e também de outros países. Os alinhamentos acontecem por videochamada e o acompanhamento do dia a dia pelo WhatsApp." },
+          { q: "Como solicito um orçamento?", a: "Pelo formulário desta página ou direto pelo WhatsApp. Conte um pouco sobre o projeto e eu retorno com os próximos passos.", top: true },
+          { q: "Qual é o melhor canal de contato?", a: "O WhatsApp. É por onde eu respondo mais rápido." },
+        ],
+      },
+      {
+        name: "Contratação",
+        items: [
+          { q: "Trabalha apenas como PJ, com contrato fechado?", a: "Não. Além de contratos PJ com nota fiscal, também aceito projetos como freelancer. O formato é definido com você, de acordo com o projeto.", top: true },
+          { q: "Preciso ter uma ideia definida para começar?", a: "Não. Se a ideia ainda está no começo, eu ajudo a organizar o problema, definir prioridades e desenhar a primeira versão do produto." },
+          { q: "Posso contratar apenas uma etapa do desenvolvimento?", a: "Sim. Você pode contratar só uma etapa, como o protótipo, o banco de dados ou uma integração. No fim, entrego o código ou o acesso à conta do projeto para você seguir por conta própria." },
+        ],
+      },
+      {
+        name: "Prazos e suporte",
+        items: [
+          { q: "Quanto tempo leva para desenvolver um projeto?", a: "Depende da complexidade, da quantidade de demandas, da agilidade na comunicação e das rodadas de aprovação. Como referência, projetos pequenos ficam prontos em até 3 meses. Projetos maiores são divididos em etapas, com um cronograma combinado antes de começar.", top: true },
+          { q: "Faz manutenção e melhorias em sistemas entregues?", a: "Sim. Faço correções, atualizações e novas funcionalidades para o sistema acompanhar o crescimento do negócio." },
+          { q: "Oferece suporte após a entrega?", a: "Sim. Nos 3 primeiros meses após a entrega, o suporte está incluso. Depois desse período, ele continua sob demanda.", top: true },
+        ],
+      },
+      {
+        name: "Tecnologia",
+        items: [
+          { q: "Desenvolve sites institucionais e landing pages?", a: "Sim. Sites institucionais e landing pages rápidos, responsivos e pensados para converter visitantes em clientes." },
+          { q: "Suas aplicações funcionam em todos os dispositivos?", a: "Sim. Tudo é feito de forma responsiva para celular, tablet e computador. Sob encomenda, também adapto para telas menos comuns, como TVs." },
+          { q: "Integra APIs e serviços externos?", a: "Sim. Integro APIs REST, meios de pagamento, WhatsApp, automações com N8N e outros serviços que o projeto precisar." },
+          { q: "Os projetos têm infraestrutura para escala e performance?", a: "Sim. A estrutura de dados, a hospedagem e as integrações são planejadas desde o início para o sistema crescer sem perder desempenho." },
+        ],
+      },
+    ],
+  },
+  en: {
+    eyebrow: "FAQ",
+    title: "Frequently asked questions",
+    subtitle: "What clients usually ask before starting a project.",
+    top: "Top",
+    ctaTitle: "Didn't find what you were looking for?",
+    ctaText: "Still have questions? Message me on WhatsApp and I'll get back to you.",
+    ctaButton: "Chat on WhatsApp",
+    groups: [
+      {
+        name: "Contact and availability",
+        items: [
+          { q: "Do you work with clients anywhere?", a: "Yes. I work remotely with clients all over Brazil and in other countries. We align over video calls and keep in touch day to day on WhatsApp." },
+          { q: "How do I request a quote?", a: "Through the form on this page or directly on WhatsApp. Tell me a bit about the project and I'll get back to you with the next steps.", top: true },
+          { q: "What's the best way to reach you?", a: "WhatsApp. It's where I reply the fastest." },
+        ],
+      },
+      {
+        name: "Hiring",
+        items: [
+          { q: "Do you only work as a contractor with a fixed contract?", a: "No. Besides contracts with invoices, I also take freelance projects. We define the format together, based on the project.", top: true },
+          { q: "Do I need a fully defined idea to start?", a: "No. If the idea is still early, I help you frame the problem, set priorities and design the first version of the product." },
+          { q: "Can I hire you for just one stage of development?", a: "Yes. You can hire just one stage, like the prototype, the database or an integration. At the end, I hand over the code or access to the project account so you can carry on yourself." },
+        ],
+      },
+      {
+        name: "Technology",
+        items: [
+          { q: "Do you build company websites and landing pages?", a: "Yes. Fast, responsive company websites and landing pages designed to turn visitors into clients." },
+          { q: "Do your apps work on every device?", a: "Yes. Everything is responsive for phones, tablets and computers. On request, I also adapt to less common screens, such as TVs." },
+          { q: "Do you integrate APIs and external services?", a: "Yes. I integrate REST APIs, payments, WhatsApp, N8N automations and whatever other services the project needs." },
+          { q: "Are projects built to scale and perform?", a: "Yes. The data structure, hosting and integrations are planned from the start so the system can grow without losing performance." },
+        ],
+      },
+      {
+        name: "Timing and support",
+        items: [
+          { q: "How long does it take to build a project?", a: "It depends on complexity, the amount of work, how smooth communication is and the approval rounds. As a reference, small projects are ready within 3 months. Larger projects are split into stages, with a schedule agreed before we start.", top: true },
+          { q: "Do you maintain and improve delivered systems?", a: "Yes. I handle fixes, updates and new features so the system keeps up as the business grows." },
+          { q: "Do you offer support after delivery?", a: "Yes. Support is included for the first 3 months after delivery. After that, it continues on demand.", top: true },
+        ],
+      },
+    ],
+  },
+  es: {
+    eyebrow: "FAQ",
+    title: "Preguntas frecuentes",
+    subtitle: "Lo que los clientes suelen preguntar antes de empezar un proyecto.",
+    top: "Top",
+    ctaTitle: "¿No encontraste lo que buscabas?",
+    ctaText: "¿Tienes más dudas? Escríbeme por WhatsApp y te respondo.",
+    ctaButton: "Hablar por WhatsApp",
+    groups: [
+      {
+        name: "Atención y contacto",
+        items: [
+          { q: "¿Atiendes clientes de cualquier lugar?", a: "Sí. Trabajo de forma remota con clientes de todo Brasil y de otros países. Las alineaciones son por videollamada y el seguimiento diario por WhatsApp." },
+          { q: "¿Cómo pido un presupuesto?", a: "Por el formulario de esta página o directo por WhatsApp. Cuéntame un poco del proyecto y te respondo con los próximos pasos.", top: true },
+          { q: "¿Cuál es el mejor canal de contacto?", a: "WhatsApp. Es donde respondo más rápido." },
+        ],
+      },
+      {
+        name: "Contratación",
+        items: [
+          { q: "¿Solo trabajas como contratista, con contrato cerrado?", a: "No. Además de contratos con factura, también acepto proyectos como freelancer. El formato lo definimos juntos, según el proyecto.", top: true },
+          { q: "¿Necesito tener una idea definida para empezar?", a: "No. Si la idea todavía está al inicio, te ayudo a ordenar el problema, definir prioridades y diseñar la primera versión del producto." },
+          { q: "¿Puedo contratar solo una etapa del desarrollo?", a: "Sí. Puedes contratar solo una etapa, como el prototipo, la base de datos o una integración. Al final, te entrego el código o el acceso a la cuenta del proyecto para que sigas por tu cuenta." },
+        ],
+      },
+      {
+        name: "Plazos y soporte",
+        items: [
+          { q: "¿Cuánto tarda en desarrollarse un proyecto?", a: "Depende de la complejidad, la cantidad de trabajo, la fluidez de la comunicación y las rondas de aprobación. Como referencia, los proyectos pequeños están listos en hasta 3 meses. Los más grandes se dividen en etapas, con un cronograma acordado antes de empezar.", top: true },
+          { q: "¿Haces mantenimiento y mejoras en sistemas entregados?", a: "Sí. Hago correcciones, actualizaciones y nuevas funcionalidades para que el sistema acompañe el crecimiento del negocio." },
+          { q: "¿Ofreces soporte después de la entrega?", a: "Sí. Durante los 3 primeros meses tras la entrega, el soporte está incluido. Después, continúa bajo demanda.", top: true },
+        ],
+      },
+      {
+        name: "Tecnología",
+        items: [
+          { q: "¿Desarrollas sitios institucionales y landing pages?", a: "Sí. Sitios institucionales y landing pages rápidos, responsivos y pensados para convertir visitantes en clientes." },
+          { q: "¿Tus aplicaciones funcionan en todos los dispositivos?", a: "Sí. Todo es responsivo para móvil, tablet y computadora. Bajo pedido, también adapto a pantallas menos comunes, como TVs." },
+          { q: "¿Integras APIs y servicios externos?", a: "Sí. Integro APIs REST, medios de pago, WhatsApp, automatizaciones con N8N y otros servicios que el proyecto necesite." },
+          { q: "¿Los proyectos tienen infraestructura para escalar con buen rendimiento?", a: "Sí. La estructura de datos, el hosting y las integraciones se planifican desde el inicio para que el sistema crezca sin perder rendimiento." },
+        ],
+      },
+    ],
+  },
+  fr: {
+    eyebrow: "FAQ",
+    title: "Questions fréquentes",
+    subtitle: "Ce que les clients demandent souvent avant de lancer un projet.",
+    top: "Top",
+    ctaTitle: "Vous n'avez pas trouvé votre réponse ?",
+    ctaText: "D'autres questions ? Écrivez-moi sur WhatsApp et je vous réponds.",
+    ctaButton: "Écrire sur WhatsApp",
+    groups: [
+      {
+        name: "Collaboration",
+        items: [
+          { q: "Travaillez-vous uniquement en indépendant avec un contrat fixe ?", a: "Non. En plus des contrats avec facture, j'accepte aussi des missions en freelance. Le format se définit ensemble, selon le projet.", top: true },
+          { q: "Faut-il une idée bien définie pour commencer ?", a: "Non. Si l'idée est encore au début, je vous aide à cadrer le problème, définir les priorités et concevoir la première version du produit." },
+          { q: "Puis-je vous confier une seule étape du développement ?", a: "Oui. Vous pouvez me confier une seule étape, comme le prototype, la base de données ou une intégration. À la fin, je vous remets le code ou l'accès au compte du projet pour continuer de votre côté." },
+        ],
+      },
+      {
+        name: "Contact et disponibilité",
+        items: [
+          { q: "Travaillez-vous avec des clients partout ?", a: "Oui. Je travaille à distance avec des clients dans tout le Brésil et dans d'autres pays. Les points se font en visioconférence et le suivi au quotidien sur WhatsApp." },
+          { q: "Comment demander un devis ?", a: "Via le formulaire de cette page ou directement sur WhatsApp. Parlez-moi un peu du projet et je reviens vers vous avec les prochaines étapes.", top: true },
+          { q: "Quel est le meilleur moyen de vous contacter ?", a: "WhatsApp. C'est là que je réponds le plus vite." },
+        ],
+      },
+      {
+        name: "Délais et support",
+        items: [
+          { q: "Combien de temps faut-il pour développer un projet ?", a: "Cela dépend de la complexité, du volume de travail, de la fluidité de la communication et des cycles de validation. À titre indicatif, les petits projets sont prêts en 3 mois maximum. Les plus grands sont découpés en étapes, avec un planning défini avant de commencer.", top: true },
+          { q: "Assurez-vous la maintenance et l'évolution des systèmes livrés ?", a: "Oui. Je m'occupe des corrections, des mises à jour et des nouvelles fonctionnalités pour que le système suive la croissance de l'activité." },
+          { q: "Proposez-vous un support après la livraison ?", a: "Oui. Le support est inclus pendant les 3 premiers mois après la livraison. Ensuite, il continue à la demande.", top: true },
+        ],
+      },
+      {
+        name: "Technologie",
+        items: [
+          { q: "Créez-vous des sites vitrines et des landing pages ?", a: "Oui. Des sites vitrines et des landing pages rapides, responsives et pensés pour transformer les visiteurs en clients." },
+          { q: "Vos applications fonctionnent-elles sur tous les appareils ?", a: "Oui. Tout est responsive pour mobile, tablette et ordinateur. Sur demande, j'adapte aussi à des écrans moins courants, comme les TV." },
+          { q: "Intégrez-vous des API et des services externes ?", a: "Oui. J'intègre des API REST, des paiements, WhatsApp, des automatisations N8N et tous les services dont le projet a besoin." },
+          { q: "Les projets sont-ils conçus pour évoluer et rester performants ?", a: "Oui. La structure des données, l'hébergement et les intégrations sont pensés dès le départ pour que le système grandisse sans perdre en performance." },
+        ],
+      },
+    ],
+  },
+};
+
+export const sectionIds = ["inicio", "sobre-mim", "premios", "manifesto", "sobre", "servicos", "prazo", "projetos", "stack", "processo", "proximos-passos", "contratacao", "faq", "contato"] as const;
 const sectionTabs: Record<Locale, string[]> = {
-  pt: ["Início", "Sobre mim", "Prêmios", "Manifesto", "Habilidades", "Serviços", "Prazo", "Projetos", "Stack", "Processo", "Próximos passos", "Contratação", "Contato"],
-  en: ["Home", "About me", "Awards", "Manifesto", "Skills", "Services", "Timing", "Projects", "Stack", "Process", "Next steps", "Hiring", "Contact"],
-  es: ["Inicio", "Sobre mí", "Premios", "Manifiesto", "Habilidades", "Servicios", "Plazo", "Proyectos", "Stack", "Proceso", "Próximos pasos", "Contratación", "Contacto"],
-  fr: ["Accueil", "Qui suis-je", "Prix", "Manifeste", "Compétences", "Services", "Délais", "Projets", "Stack", "Méthode", "Prochaines étapes", "Collaboration", "Contact"],
+  pt: ["Início", "Sobre mim", "Prêmios", "Manifesto", "Habilidades", "Serviços", "Prazo", "Projetos", "Stack", "Processo", "Próximos passos", "Contratação", "FAQ", "Contato"],
+  en: ["Home", "About me", "Awards", "Manifesto", "Skills", "Services", "Timing", "Projects", "Stack", "Process", "Next steps", "Hiring", "FAQ", "Contact"],
+  es: ["Inicio", "Sobre mí", "Premios", "Manifiesto", "Habilidades", "Servicios", "Plazo", "Proyectos", "Stack", "Proceso", "Próximos pasos", "Contratación", "FAQ", "Contacto"],
+  fr: ["Accueil", "Qui suis-je", "Prix", "Manifeste", "Compétences", "Services", "Délais", "Projets", "Stack", "Méthode", "Prochaines étapes", "Collaboration", "FAQ", "Contact"],
 };
 
 const navAbout: Record<Locale, string> = { pt: "Sobre", en: "About", es: "Sobre mí", fr: "À propos" };
@@ -1082,6 +1263,7 @@ export function getContent(locale: Locale) {
     hiring: hiring[locale],
     intro: intro[locale],
     sectionTabs: sectionTabs[locale],
+    faq: faq[locale],
     roadmap: roadmap[locale],
     delivery: delivery[locale],
     languageLabel: languageLabel[locale],
