@@ -614,6 +614,70 @@ const about: Record<Locale, { eyebrow: string; title: string; text: string; skil
   },
 };
 
+
+// Hub de stacks do hero: nós ligados à foto por circuitos animados.
+// `side` e `slot` definem a posição (3 de cada lado). `color` é a cor do nó.
+export const hubNodes = [
+  { id: "bubble", name: "Bubble.io", mono: "B", color: "#8b8cff", side: "left", slot: 0 },
+  { id: "n8n", name: "N8N", mono: "n8n", color: "#ff6d8a", side: "left", slot: 1 },
+  { id: "supabase", name: "Supabase", mono: "S", color: "#3ecf8e", side: "left", slot: 2 },
+  { id: "xano", name: "Xano", mono: "X", color: "#60a5fa", side: "right", slot: 0 },
+  { id: "claude", name: "Claude Code", mono: "CC", color: "#e8906b", side: "right", slot: 1 },
+  { id: "cursor", name: "Cursor", mono: "Cu", color: "#e4e4e7", side: "right", slot: 2 },
+] as const;
+export type HubNodeId = (typeof hubNodes)[number]["id"];
+
+const hub: Record<Locale, { label: string; hint: string; nodes: Record<HubNodeId, { role: string; description: string }> }> = {
+  pt: {
+    label: "Stack principal",
+    hint: "Passe o mouse ou toque em uma ferramenta",
+    nodes: {
+      bubble: { role: "Apps", description: "Front-end, back-end e banco de dados de apps completos, do MVP à produção." },
+      n8n: { role: "Automação", description: "Fluxos que conectam sistemas, APIs, WhatsApp e IA sem trabalho manual." },
+      supabase: { role: "Banco de dados", description: "Postgres, autenticação e regras de segurança para dados críticos." },
+      xano: { role: "Back-end", description: "APIs REST escaláveis e lógica de negócio fora do front-end." },
+      claude: { role: "IA", description: "Agente de código que acelera a construção e a revisão de cada entrega." },
+      cursor: { role: "IA", description: "Editor com IA para vibe coding e ajustes finos no código." },
+    },
+  },
+  en: {
+    label: "Core stack",
+    hint: "Hover or tap a tool",
+    nodes: {
+      bubble: { role: "Apps", description: "Front end, back end and database for full apps, from MVP to production." },
+      n8n: { role: "Automation", description: "Workflows connecting systems, APIs, WhatsApp and AI with no manual work." },
+      supabase: { role: "Database", description: "Postgres, authentication and security rules for critical data." },
+      xano: { role: "Back end", description: "Scalable REST APIs and business logic outside the front end." },
+      claude: { role: "AI", description: "Coding agent that speeds up building and reviewing every delivery." },
+      cursor: { role: "AI", description: "AI editor for vibe coding and fine-tuning the code." },
+    },
+  },
+  es: {
+    label: "Stack principal",
+    hint: "Pasa el mouse o toca una herramienta",
+    nodes: {
+      bubble: { role: "Apps", description: "Front-end, back-end y base de datos de apps completas, del MVP a producción." },
+      n8n: { role: "Automatización", description: "Flujos que conectan sistemas, APIs, WhatsApp e IA sin trabajo manual." },
+      supabase: { role: "Base de datos", description: "Postgres, autenticación y reglas de seguridad para datos críticos." },
+      xano: { role: "Back-end", description: "APIs REST escalables y lógica de negocio fuera del front-end." },
+      claude: { role: "IA", description: "Agente de código que acelera la construcción y revisión de cada entrega." },
+      cursor: { role: "IA", description: "Editor con IA para vibe coding y ajustes finos en el código." },
+    },
+  },
+  fr: {
+    label: "Stack principale",
+    hint: "Survolez ou touchez un outil",
+    nodes: {
+      bubble: { role: "Apps", description: "Front-end, back-end et base de données d'apps complètes, du MVP à la production." },
+      n8n: { role: "Automatisation", description: "Des workflows qui relient systèmes, API, WhatsApp et IA, sans tâche manuelle." },
+      supabase: { role: "Base de données", description: "Postgres, authentification et règles de sécurité pour les données critiques." },
+      xano: { role: "Back-end", description: "API REST évolutives et logique métier hors du front-end." },
+      claude: { role: "IA", description: "Agent de code qui accélère la construction et la revue de chaque livraison." },
+      cursor: { role: "IA", description: "Éditeur IA pour le vibe coding et les ajustements fins du code." },
+    },
+  },
+};
+
 const navAbout: Record<Locale, string> = { pt: "Sobre", en: "About", es: "Sobre mí", fr: "À propos" };
 
 const dictionaries: Record<Locale, Dict> = { pt, en, es, fr };
@@ -624,6 +688,7 @@ export function getContent(locale: Locale) {
     ...t,
     nav: { ...t.nav, about: navAbout[locale] },
     about: about[locale],
+    hub: hub[locale],
     services: { ...t.services, items: t.services.items.map((s, i) => ({ ...s, icon: serviceIcons[i] })) },
     projects: { ...t.projects, items: t.projects.items.map((p, i) => ({ ...p, stack: projectStacks[i] })) },
   };

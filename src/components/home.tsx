@@ -1,5 +1,6 @@
 import { getContent, type Locale } from "@/content/site";
 import { Contact } from "./contact";
+import { MotionEffects } from "./ui/motion";
 import { About, Footer, Hero, Nav, Process, Projects, Services, Stack, Stats } from "./sections";
 
 export function Home({ locale }: { locale: Locale }) {
@@ -18,6 +19,7 @@ export function Home({ locale }: { locale: Locale }) {
         <Contact t={t} />
       </main>
       <Footer t={t} />
+      <MotionEffects />
     </>
   );
 }

@@ -1,5 +1,7 @@
 import { type Content, type Locale, localeMeta, locales, profile, tools } from "@/content/site";
 import { ArrowRight, CheckIcon, LinkedInIcon, ServiceIcon } from "./icons";
+import { CountUp } from "./ui/motion";
+import { StackHub, Starfield } from "./ui/stack-hub";
 
 export function Container({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return <div className={`mx-auto w-full max-w-6xl px-5 sm:px-8 ${className}`}>{children}</div>;
@@ -7,8 +9,11 @@ export function Container({ children, className = "" }: { children: React.ReactN
 
 function SectionHeader({ eyebrow, title, subtitle }: { eyebrow: string; title: string; subtitle?: string }) {
   return (
-    <div className="max-w-2xl">
-      <p className="font-mono text-xs uppercase tracking-[0.2em] text-accent">{eyebrow}</p>
+    <div className="max-w-2xl" data-reveal>
+      <p className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-accent">
+        <span className="beam-line h-px w-8 bg-accent/30" aria-hidden />
+        {eyebrow}
+      </p>
       <h2 className="text-gradient mt-4 text-3xl font-semibold tracking-tight sm:text-5xl">{title}</h2>
       {subtitle && <p className="mt-4 text-base leading-relaxed text-muted sm:text-lg">{subtitle}</p>}
     </div>
@@ -115,49 +120,30 @@ function FlowVisual({ flow }: { flow: Content["flow"] }) {
   );
 }
 
-function Photo() {
-  return (
-    <div className="relative mx-auto mb-8 h-32 w-32 sm:h-40 sm:w-40">
-      <div className="absolute -inset-1 rounded-full bg-gradient-to-b from-accent/40 to-transparent blur-md" />
-      {profile.photo ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={profile.photo}
-          alt={profile.name}
-          className="relative h-full w-full rounded-full border border-white/15 bg-[radial-gradient(circle_at_50%_35%,#3f3f46,#18181b_70%)] object-cover"
-        />
-      ) : (
-        <div className="relative grid h-full w-full place-items-center rounded-full border border-dashed border-white/20 bg-panel font-mono text-2xl text-muted">
-          FS
-        </div>
-      )}
-    </div>
-  );
-}
-
 export function Hero({ t }: { t: Content }) {
   const hero = t.hero;
   return (
     <section className="relative overflow-hidden">
+      <Starfield />
       <div className="bg-grid pointer-events-none absolute inset-0" />
       <div className="glow pointer-events-none absolute inset-x-0 top-0 h-[520px]" />
-      <Container className="relative pb-20 pt-20 sm:pt-28">
-        <div className="mx-auto max-w-5xl text-center">
-          <Photo />
+      <div className="scanline pointer-events-none absolute inset-x-0 top-0 h-40" aria-hidden />
+      <Container className="relative pb-12 pt-14 sm:pt-16">
+        <div className="mx-auto max-w-5xl text-center" data-reveal>
           <span className="inline-flex items-center gap-2 rounded-full border border-line bg-white/[0.03] px-3 py-1 text-xs text-muted">
             <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-emerald-400" />
             {hero.badge}
           </span>
-          <h1 className="text-gradient mt-6 pb-2 text-4xl font-semibold leading-[1.08] tracking-tight sm:text-6xl lg:text-7xl">
+          <h1 className="text-gradient mt-6 pb-2 text-4xl font-semibold leading-[1.08] tracking-tight sm:text-6xl lg:text-[4.25rem]">
             {hero.title[0]}
             <br />
-            {hero.title[1]}
+            <span className="text-shimmer">{hero.title[1]}</span>
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">{hero.subtitle}</p>
           <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <a
               href="#contato"
-              className="group inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-medium text-black transition-opacity hover:opacity-85"
+              className="btn-shine group inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-medium text-black shadow-[0_0_30px_-6px_rgba(125,211,252,0.6)] transition-opacity hover:opacity-90"
             >
               {hero.primaryCta}
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
@@ -170,8 +156,8 @@ export function Hero({ t }: { t: Content }) {
             </a>
           </div>
         </div>
-        <div className="mx-auto mt-16 max-w-4xl">
-          <FlowVisual flow={t.flow} />
+        <div className="-mx-[10%] mt-10 sm:mx-0 sm:mt-4" data-reveal style={{ ["--delay" as string]: "150ms" }}>
+          <StackHub text={t.hub} photo={profile.photo} name={profile.name} />
         </div>
       </Container>
     </section>
@@ -187,12 +173,16 @@ export function Stats({ t }: { t: Content }) {
           {stats.map((s, i) => (
             <div
               key={s.label}
+              data-reveal
+              style={{ ["--delay" as string]: `${i * 90}ms` }}
               className={`px-2 py-8 sm:px-6 ${i % 2 === 1 ? "border-l border-line" : ""} ${
                 i > 0 ? "lg:border-l lg:border-line" : ""
               } ${i > 1 ? "border-t border-line lg:border-t-0" : ""}`}
             >
               <dt className="sr-only">{s.label}</dt>
-              <dd className="text-gradient text-3xl font-semibold tracking-tight sm:text-4xl">{s.value}</dd>
+              <dd className="text-gradient text-3xl font-semibold tabular-nums tracking-tight sm:text-4xl">
+                <CountUp value={s.value} />
+              </dd>
               <dd className="mt-2 text-sm text-muted">{s.label}</dd>
             </div>
           ))}
@@ -212,8 +202,8 @@ export function About({ t }: { t: Content }) {
           <p className="mt-6 text-base leading-relaxed text-muted sm:text-lg">{a.text}</p>
         </div>
         <div className="grid gap-4 sm:grid-cols-2">
-          {a.skills.map((s) => (
-            <div key={s.title} className="card rounded-2xl p-6">
+          {a.skills.map((s, i) => (
+            <div key={s.title} data-reveal style={{ ["--delay" as string]: `${i * 80}ms` }} className="card rounded-2xl p-6">
               <h3 className="font-medium">{s.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted">{s.description}</p>
             </div>
@@ -231,9 +221,9 @@ export function Services({ t }: { t: Content }) {
       <Container>
         <SectionHeader eyebrow={t.services.eyebrow} title={t.services.title} subtitle={t.services.subtitle} />
         <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {services.map((s) => (
-            <article key={s.title} className="card rounded-2xl p-6">
-              <div className="grid h-10 w-10 place-items-center rounded-lg border border-line bg-white/[0.04] text-accent">
+          {services.map((s, i) => (
+            <article key={s.title} data-reveal style={{ ["--delay" as string]: `${(i % 3) * 90}ms` }} className="card group rounded-2xl p-6">
+              <div className="grid h-10 w-10 place-items-center rounded-lg border border-line bg-white/[0.04] text-accent transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:rotate-[-6deg] group-hover:shadow-[0_0_20px_-4px_rgba(125,211,252,0.7)]">
                 <ServiceIcon name={s.icon} className="h-5 w-5" />
               </div>
               <h3 className="mt-5 text-lg font-medium">{s.title}</h3>
@@ -254,7 +244,7 @@ export function Projects({ t }: { t: Content }) {
         <SectionHeader eyebrow={t.projects.eyebrow} title={t.projects.title} subtitle={t.projects.subtitle} />
         <div className="mt-14 grid gap-4 lg:grid-cols-2">
           {projects.map((p, i) => (
-            <article key={p.title} className={`card flex flex-col rounded-2xl p-6 ${i === 0 ? "lg:col-span-2 lg:p-8" : ""}`}>
+            <article key={p.title} data-reveal style={{ ["--delay" as string]: `${i * 90}ms` }} className={`card flex flex-col rounded-2xl p-6 ${i === 0 ? "lg:col-span-2 lg:p-8" : ""}`}>
               <p className="font-mono text-[11px] uppercase tracking-widest text-muted">{p.tag}</p>
               <h3 className="mt-4 text-xl font-medium tracking-tight">{p.title}</h3>
               <p className="mt-3 text-sm leading-relaxed text-muted">{p.description}</p>
@@ -288,23 +278,29 @@ export function Stack({ t }: { t: Content }) {
       <Container>
         <SectionHeader eyebrow={t.stack.eyebrow} title={t.stack.title} subtitle={t.stack.subtitle} />
         <div className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
-          {capabilities.map((c) => (
-            <div key={c.title} className="bg-ink p-6">
+          {capabilities.map((c, i) => (
+            <div key={c.title} data-reveal style={{ ["--delay" as string]: `${(i % 3) * 80}ms` }} className="bg-ink p-6 transition-colors hover:bg-white/[0.02]">
               <h3 className="font-medium">{c.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted">{c.description}</p>
             </div>
           ))}
         </div>
         <p className="mt-14 font-mono text-xs uppercase tracking-[0.2em] text-muted">{t.stack.toolsLabel}</p>
-        <div className="mt-5 flex flex-wrap gap-3">
-          {tools.map((tool) => (
-            <div key={tool.name} className="card flex items-center gap-3 rounded-full py-2 pl-4 pr-3">
-              <span className="text-sm font-medium">{tool.name}</span>
-              <span className="rounded-full bg-white/[0.06] px-2 py-0.5 font-mono text-[10px] text-muted">
-                {t.stack.toolCategories[tool.category]}
-              </span>
-            </div>
-          ))}
+        <div className="marquee mt-5 overflow-hidden">
+          <div className="marquee-track flex w-max gap-3">
+            {[0, 1].map((copy) => (
+              <ul key={copy} aria-hidden={copy === 1} className={`flex gap-3 ${copy === 1 ? "marquee-dup" : ""}`}>
+                {tools.map((tool) => (
+                  <li key={tool.name} className="card flex shrink-0 items-center gap-3 rounded-full py-2 pl-4 pr-3">
+                    <span className="text-sm font-medium">{tool.name}</span>
+                    <span className="rounded-full bg-white/[0.06] px-2 py-0.5 font-mono text-[10px] text-muted">
+                      {t.stack.toolCategories[tool.category]}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            ))}
+          </div>
         </div>
       </Container>
     </section>
@@ -318,13 +314,16 @@ export function Process({ t }: { t: Content }) {
         <SectionHeader eyebrow={t.process.eyebrow} title={t.process.title} />
         <ol className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {t.process.steps.map((p, i) => (
-            <li key={p.title} className="card rounded-2xl p-6">
+            <li key={p.title} data-reveal style={{ ["--delay" as string]: `${i * 90}ms` }} className="card rounded-2xl p-6">
               <span className="font-mono text-sm text-accent">{String(i + 1).padStart(2, "0")}</span>
               <h3 className="mt-6 text-lg font-medium">{p.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted">{p.description}</p>
             </li>
           ))}
         </ol>
+        <div className="mx-auto mt-10 max-w-4xl" data-reveal>
+          <FlowVisual flow={t.flow} />
+        </div>
       </Container>
     </section>
   );
