@@ -46,7 +46,7 @@ export function Contact({ t }: { t: Content }) {
     <section id="contato" className="relative scroll-mt-16 overflow-hidden border-t border-line py-24 sm:py-32">
       <div className="glow pointer-events-none absolute inset-x-0 top-0 h-[420px]" />
       <Container className="relative grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
-        <div>
+        <div data-reveal>
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-accent">{contact.eyebrow}</p>
           <h2 className="text-gradient mt-4 text-3xl font-semibold tracking-tight sm:text-5xl">{contact.title}</h2>
           <p className="mt-4 text-base leading-relaxed text-muted sm:text-lg">{contact.subtitle}</p>
@@ -83,7 +83,7 @@ export function Contact({ t }: { t: Content }) {
           </ul>
         </div>
 
-        <form onSubmit={handleSubmit} className="card space-y-4 rounded-2xl p-6 sm:p-8">
+        <form data-reveal onSubmit={handleSubmit} style={{ ["--delay" as string]: "120ms" }} className="card space-y-4 rounded-2xl p-6 sm:p-8">
           <div className="grid gap-4 sm:grid-cols-2">
             <label className="block space-y-2">
               <span className="text-sm text-muted">{f.name} *</span>
