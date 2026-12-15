@@ -1,0 +1,627 @@
+// Todo o texto do site fica aqui, em quatro idiomas. Edite este arquivo para
+// atualizar o conteúdo sem mexer nos componentes. O português (pt) é o
+// idioma principal; os outros seguem a mesma estrutura.
+
+export const locales = ["pt", "en", "es", "fr"] as const;
+export type Locale = (typeof locales)[number];
+
+export const localeMeta: Record<Locale, { label: string; htmlLang: string; og: string; path: string }> = {
+  pt: { label: "PT", htmlLang: "pt-BR", og: "pt_BR", path: "/" },
+  en: { label: "EN", htmlLang: "en", og: "en_US", path: "/en/" },
+  es: { label: "ES", htmlLang: "es", og: "es_ES", path: "/es/" },
+  fr: { label: "FR", htmlLang: "fr", og: "fr_FR", path: "/fr/" },
+};
+
+export const profile = {
+  name: "Felipe Silva",
+  email: "felipeeedev@gmail.com",
+  // Só dígitos, com DDI + DDD, para o link wa.me
+  whatsapp: "5514998707468",
+  whatsappLabel: "+55 (14) 99870-7468",
+  linkedin: "https://www.linkedin.com/in/felipe-silva-522a86220",
+  // Foto do hero: coloque o arquivo em public/ (ex.: public/felipe.jpg) e
+  // troque null por "/felipe.jpg". Enquanto for null, aparece um espaço reservado.
+  photo: "/felipe.webp" as string | null,
+};
+
+export type ServiceIconName = "system" | "landing" | "portfolio" | "automation" | "app" | "ai";
+const serviceIcons: ServiceIconName[] = ["system", "app", "automation", "ai", "landing", "portfolio"];
+
+// Ferramentas (nomes próprios, iguais em todos os idiomas). A categoria é
+// traduzida pela chave em `toolCategories`.
+export const tools = [
+  { name: "Bubble.io", category: "apps" },
+  { name: "Supabase", category: "database" },
+  { name: "Xano", category: "backend" },
+  { name: "N8N", category: "automation" },
+  { name: "Framer", category: "sites" },
+  { name: "Claude Code", category: "ai" },
+  { name: "Codex", category: "ai" },
+  { name: "Cursor", category: "ai" },
+  { name: "Lovable", category: "ai" },
+  { name: "Stripe", category: "payments" },
+  { name: "Z-API", category: "whatsapp" },
+  { name: "Meta Business (WhatsApp)", category: "whatsapp" },
+  { name: "Postman", category: "apis" },
+  { name: "GitHub", category: "versioning" },
+  { name: "Vercel", category: "deploy" },
+] as const;
+type ToolCategory = (typeof tools)[number]["category"];
+
+// Stack de cada projeto (nomes técnicos, iguais em todos os idiomas).
+// TODO(Felipe): complete com as ferramentas reais de cada projeto.
+const projectStacks = [["Bubble.io", "Vibe Coding", "N8N", "API REST", "Vercel", "GitHub"], ["Bubble.io"], ["No-Code", "Low-Code"]];
+
+type Dict = {
+  meta: { title: string; description: string };
+  nav: { services: string; projects: string; stack: string; process: string; cta: string };
+  hero: { badge: string; title: [string, string]; subtitle: string; primaryCta: string; secondaryCta: string };
+  flow: { file: string; status: string; nodes: [string, string, string, string]; logs: string[] };
+  stats: { value: string; label: string }[];
+  services: { eyebrow: string; title: string; subtitle: string; items: { title: string; description: string }[] };
+  projects: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    items: { tag: string; title: string; description: string; highlights: string[] }[];
+  };
+  stack: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    capabilities: { title: string; description: string }[];
+    toolsLabel: string;
+    toolCategories: Record<ToolCategory, string>;
+  };
+  process: { eyebrow: string; title: string; steps: { title: string; description: string }[] };
+  contact: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    languages: string;
+    fields: { name: string; namePh: string; company: string; companyPh: string; service: string; budget: string; message: string; messagePh: string };
+    serviceOptions: string[];
+    budgetOptions: string[];
+    submit: string;
+    privacy: string;
+    // Modelo da mensagem que chega no WhatsApp
+    wa: { greeting: string; name: string; company: string; service: string; budget: string; about: string };
+  };
+  footer: { rights: string };
+};
+
+const pt: Dict = {
+  meta: {
+    title: "Felipe Silva · Desenvolvedor Full Stack No-Code e Low-Code",
+    description:
+      "Sistemas web, apps em Bubble.io, automações com N8N e soluções com IA. Fale com Felipe Silva e tire seu projeto do papel.",
+  },
+  nav: { services: "Serviços", projects: "Projetos", stack: "Stack", process: "Processo", cta: "Fale comigo" },
+  hero: {
+    badge: "Disponível para novos projetos",
+    title: ["Sistemas, apps e automações", "do rascunho à produção."],
+    subtitle:
+      "Sou Felipe Silva, desenvolvedor Full Stack No-Code e Low-Code. Uso Bubble.io, Supabase, Xano, N8N e inteligência artificial para entregar produtos completos, rápidos e prontos para crescer.",
+    primaryCta: "Começar um projeto",
+    secondaryCta: "Ver projetos",
+  },
+  flow: {
+    file: "novo-lead.workflow",
+    status: "ativo",
+    nodes: ["Formulário", "N8N", "Supabase", "WhatsApp"],
+    logs: ["lead recebido via formulário", "dados validados e enriquecidos", "registro salvo no banco", "mensagem enviada ao cliente"],
+  },
+  stats: [
+    { value: "4 anos", label: "construindo produtos digitais" },
+    { value: "20 mil+", label: "pedidos processados por um app que desenvolvi" },
+    { value: "2 anos", label: "de operação contínua em produção" },
+    { value: "MTE", label: "sistema de ponto em homologação no Ministério do Trabalho" },
+  ],
+  services: {
+    eyebrow: "Serviços",
+    title: "O que eu construo para você",
+    subtitle:
+      "Produtos digitais completos, do banco de dados à interface, com a velocidade do No-Code e a flexibilidade do Low-Code.",
+    items: [
+      { title: "Sistemas web", description: "Painéis, ERPs enxutos, áreas de cliente e ferramentas internas com banco de dados, regras de negócio e controle de acesso." },
+      { title: "Apps completos em Bubble.io", description: "Do MVP ao produto em operação: front-end, back-end, pagamentos e integrações em um só lugar." },
+      { title: "Automações com N8N", description: "Fluxos que conectam seus sistemas e eliminam tarefas manuais: CRM, planilhas, e-mail, WhatsApp e APIs." },
+      { title: "Soluções com IA", description: "Agentes, assistentes e automações inteligentes integrados ao seu processo, com Claude Code e Codex no desenvolvimento." },
+      { title: "Landing pages", description: "Páginas rápidas e focadas em conversão para lançar um produto, captar leads ou validar uma ideia." },
+      { title: "Portfólios", description: "Sites pessoais e profissionais que apresentam seu trabalho com clareza e levam o visitante ao contato." },
+    ],
+  },
+  projects: {
+    eyebrow: "Projetos",
+    title: "Produtos que estão (ou estiveram) no ar",
+    subtitle: "Projetos reais, com usuários reais e resultados que dá para contar.",
+    items: [
+      {
+        tag: "Atual · Parcela Mais",
+        title: "Desenvolvimento na Parcela Mais",
+        description: "Construo back-end e front-end em Bubble.io e com vibe coding, do cadastro comercial às campanhas financeiras da empresa.",
+        highlights: [
+          "Cadastro comercial e onboardings",
+          "Campanhas de bonificação com transferências e comunicação financeira",
+          "Estrutura de dados, tabelas, integrações, CRUD e API REST",
+          "Segurança de dados, autenticação e 2FA",
+          "Dashboards, gráficos e análise de dados",
+          "Automações com IA e N8N",
+        ],
+      },
+      {
+        tag: "Restaurante · App de pedidos",
+        title: "App de pedidos para restaurante",
+        description: "Aplicativo de pedidos desenvolvido para um restaurante, usado pelos clientes no dia a dia da operação.",
+        highlights: ["Mais de 20 mil pedidos", "2 anos ativo em produção"],
+      },
+      {
+        tag: "RH · Controle de jornada",
+        title: "Sistema de ponto eletrônico",
+        description: "Sistema de registro de ponto que, depois de desenvolvido, participou do processo de homologação junto ao Ministério do Trabalho.",
+        highlights: ["Homologação no Ministério do Trabalho", "Regras de jornada e registros"],
+      },
+    ],
+  },
+  stack: {
+    eyebrow: "Stack",
+    title: "Como eu entrego",
+    subtitle:
+      "Quatro anos construindo produtos me deram o que mais importa em um projeto: saber arquitetar, desenhar e colocar no ar.",
+    capabilities: [
+      { title: "Arquitetura de sistemas", description: "Modelagem de dados, regras de negócio e estrutura pensada para escalar." },
+      { title: "UI/UX", description: "Interfaces claras, fluxos simples e telas que as pessoas entendem de primeira." },
+      { title: "Integrações e APIs", description: "Conexão entre plataformas, webhooks, pagamentos e serviços de terceiros." },
+      { title: "Automação de processos", description: "Tarefas repetitivas transformadas em fluxos automáticos e confiáveis." },
+      { title: "Desenvolvimento com IA", description: "Uso de agentes de código e modelos de IA para construir mais rápido e melhor." },
+      { title: "Banco de dados", description: "Estruturação, segurança e performance com Supabase e Xano." },
+    ],
+    toolsLabel: "Ferramentas do dia a dia",
+    toolCategories: {
+      apps: "Apps", database: "Banco de dados", backend: "Back-end", automation: "Automação", sites: "Sites",
+      ai: "IA", payments: "Pagamentos", whatsapp: "WhatsApp", apis: "APIs", versioning: "Versionamento", deploy: "Deploy",
+    },
+  },
+  process: {
+    eyebrow: "Processo",
+    title: "Do primeiro papo ao produto no ar",
+    steps: [
+      { title: "Conversa", description: "Entendo o seu objetivo, o público e o que precisa existir primeiro." },
+      { title: "Arquitetura", description: "Desenho as telas, os dados e as integrações antes de construir." },
+      { title: "Construção", description: "Entregas curtas, com versões navegáveis para você acompanhar." },
+      { title: "Lançamento", description: "Publicação, ajustes finais e suporte para o produto rodar bem." },
+    ],
+  },
+  contact: {
+    eyebrow: "Contato",
+    title: "Vamos tirar sua ideia do papel?",
+    subtitle: "Conte um pouco sobre o projeto. Ao enviar, o WhatsApp abre com a sua mensagem pronta para mim.",
+    languages: "Atendo em português e, por mensagem, em inglês.",
+    fields: {
+      name: "Nome", namePh: "Seu nome", company: "Empresa", companyPh: "Opcional", service: "Serviço",
+      budget: "Orçamento estimado", message: "Sobre o projeto", messagePh: "O que você precisa construir? Tem prazo?",
+    },
+    serviceOptions: ["Sistema web", "App em Bubble.io", "Automação com N8N", "Solução com IA", "Landing page", "Portfólio", "Outro"],
+    budgetOptions: ["Ainda não sei", "R$ 1.000 a R$ 3.000", "R$ 3.000 a R$ 5.000", "Mensal (projeto contínuo)"],
+    submit: "Enviar pelo WhatsApp",
+    privacy: "Nenhum dado é armazenado. A conversa acontece direto no WhatsApp.",
+    wa: { greeting: "Olá, Felipe! Vim pelo seu portfólio.", name: "Nome", company: "Empresa", service: "Serviço", budget: "Orçamento", about: "Sobre o projeto" },
+  },
+  footer: { rights: "Todos os direitos reservados." },
+};
+
+const en: Dict = {
+  meta: {
+    title: "Felipe Silva · Full Stack No-Code & Low-Code Developer",
+    description: "Web systems, Bubble.io apps, N8N automations and AI solutions. Talk to Felipe Silva and get your project off the ground.",
+  },
+  nav: { services: "Services", projects: "Projects", stack: "Stack", process: "Process", cta: "Get in touch" },
+  hero: {
+    badge: "Available for new projects",
+    title: ["Systems, apps and automations", "from sketch to production."],
+    subtitle:
+      "I'm Felipe Silva, a Full Stack No-Code and Low-Code developer. I use Bubble.io, Supabase, Xano, N8N and artificial intelligence to ship complete products that are fast and ready to grow.",
+    primaryCta: "Start a project",
+    secondaryCta: "See projects",
+  },
+  flow: {
+    file: "new-lead.workflow",
+    status: "active",
+    nodes: ["Form", "N8N", "Supabase", "WhatsApp"],
+    logs: ["lead received from form", "data validated and enriched", "record saved to database", "message sent to client"],
+  },
+  stats: [
+    { value: "4 years", label: "building digital products" },
+    { value: "20k+", label: "orders processed by an app I built" },
+    { value: "2 years", label: "of continuous operation in production" },
+    { value: "MTE", label: "time-tracking system in certification with Brazil's Ministry of Labor" },
+  ],
+  services: {
+    eyebrow: "Services",
+    title: "What I build for you",
+    subtitle: "Complete digital products, from database to interface, with the speed of No-Code and the flexibility of Low-Code.",
+    items: [
+      { title: "Web systems", description: "Dashboards, lean ERPs, client portals and internal tools with databases, business rules and access control." },
+      { title: "Full apps in Bubble.io", description: "From MVP to a product in operation: front end, back end, payments and integrations in one place." },
+      { title: "N8N automations", description: "Workflows that connect your systems and remove manual work: CRM, spreadsheets, email, WhatsApp and APIs." },
+      { title: "AI solutions", description: "Agents, assistants and smart automations built into your process, developed with Claude Code and Codex." },
+      { title: "Landing pages", description: "Fast, conversion-focused pages to launch a product, capture leads or validate an idea." },
+      { title: "Portfolios", description: "Personal and professional sites that present your work clearly and lead visitors to contact you." },
+    ],
+  },
+  projects: {
+    eyebrow: "Projects",
+    title: "Products that are (or were) live",
+    subtitle: "Real projects, with real users and results worth telling.",
+    items: [
+      {
+        tag: "Current · Parcela Mais",
+        title: "Development at Parcela Mais",
+        description: "I build back end and front end in Bubble.io and with vibe coding, from sales onboarding to the company's financial campaigns.",
+        highlights: [
+          "Sales registration and onboarding flows",
+          "Bonus campaigns with transfers and financial communication",
+          "Data structure, tables, integrations, CRUD and REST APIs",
+          "Data security, authentication and 2FA",
+          "Dashboards, charts and data analysis",
+          "AI automations and N8N",
+        ],
+      },
+      {
+        tag: "Restaurant · Ordering app",
+        title: "Restaurant ordering app",
+        description: "An ordering app built for a restaurant, used by its customers in day-to-day operations.",
+        highlights: ["More than 20,000 orders", "2 years live in production"],
+      },
+      {
+        tag: "HR · Time tracking",
+        title: "Electronic time-clock system",
+        description: "A time-tracking system that, once built, went through the certification process with Brazil's Ministry of Labor.",
+        highlights: ["Ministry of Labor certification", "Work-hour rules and records"],
+      },
+    ],
+  },
+  stack: {
+    eyebrow: "Stack",
+    title: "How I deliver",
+    subtitle: "Four years of building products taught me what matters most in a project: knowing how to architect, design and ship.",
+    capabilities: [
+      { title: "Systems architecture", description: "Data modeling, business rules and a structure designed to scale." },
+      { title: "UI/UX", description: "Clear interfaces, simple flows and screens people understand at first glance." },
+      { title: "Integrations and APIs", description: "Connecting platforms, webhooks, payments and third-party services." },
+      { title: "Process automation", description: "Repetitive tasks turned into reliable automated workflows." },
+      { title: "AI-assisted development", description: "Coding agents and AI models to build faster and better." },
+      { title: "Databases", description: "Structure, security and performance with Supabase and Xano." },
+    ],
+    toolsLabel: "Everyday tools",
+    toolCategories: {
+      apps: "Apps", database: "Database", backend: "Back end", automation: "Automation", sites: "Sites",
+      ai: "AI", payments: "Payments", whatsapp: "WhatsApp", apis: "APIs", versioning: "Version control", deploy: "Deploy",
+    },
+  },
+  process: {
+    eyebrow: "Process",
+    title: "From first chat to live product",
+    steps: [
+      { title: "Conversation", description: "I learn your goal, your audience and what needs to exist first." },
+      { title: "Architecture", description: "I design the screens, data and integrations before building." },
+      { title: "Build", description: "Short iterations, with clickable versions so you can follow along." },
+      { title: "Launch", description: "Publishing, final tweaks and support so the product runs well." },
+    ],
+  },
+  contact: {
+    eyebrow: "Contact",
+    title: "Let's get your idea off the ground",
+    subtitle: "Tell me a bit about the project. When you submit, WhatsApp opens with your message ready to send.",
+    languages: "I'm a native Portuguese speaker and reply in English by message.",
+    fields: {
+      name: "Name", namePh: "Your name", company: "Company", companyPh: "Optional", service: "Service",
+      budget: "Estimated budget", message: "About the project", messagePh: "What do you need built? Any deadline?",
+    },
+    serviceOptions: ["Web system", "Bubble.io app", "N8N automation", "AI solution", "Landing page", "Portfolio", "Other"],
+    budgetOptions: ["Not sure yet", "Up to US$ 750", "US$ 750 to 1,500", "Monthly (ongoing project)"],
+    submit: "Send via WhatsApp",
+    privacy: "No data is stored. The conversation happens directly on WhatsApp.",
+    wa: { greeting: "Hi Felipe! I found you through your portfolio.", name: "Name", company: "Company", service: "Service", budget: "Budget", about: "About the project" },
+  },
+  footer: { rights: "All rights reserved." },
+};
+
+const es: Dict = {
+  meta: {
+    title: "Felipe Silva · Desarrollador Full Stack No-Code y Low-Code",
+    description: "Sistemas web, apps en Bubble.io, automatizaciones con N8N y soluciones con IA. Habla con Felipe Silva y haz realidad tu proyecto.",
+  },
+  nav: { services: "Servicios", projects: "Proyectos", stack: "Stack", process: "Proceso", cta: "Contáctame" },
+  hero: {
+    badge: "Disponible para nuevos proyectos",
+    title: ["Sistemas, apps y automatizaciones", "del boceto a producción."],
+    subtitle:
+      "Soy Felipe Silva, desarrollador Full Stack No-Code y Low-Code. Uso Bubble.io, Supabase, Xano, N8N e inteligencia artificial para entregar productos completos, rápidos y listos para crecer.",
+    primaryCta: "Iniciar un proyecto",
+    secondaryCta: "Ver proyectos",
+  },
+  flow: {
+    file: "nuevo-lead.workflow",
+    status: "activo",
+    nodes: ["Formulario", "N8N", "Supabase", "WhatsApp"],
+    logs: ["lead recibido desde el formulario", "datos validados y enriquecidos", "registro guardado en la base", "mensaje enviado al cliente"],
+  },
+  stats: [
+    { value: "4 años", label: "construyendo productos digitales" },
+    { value: "20 mil+", label: "pedidos procesados por una app que desarrollé" },
+    { value: "2 años", label: "de operación continua en producción" },
+    { value: "MTE", label: "sistema de control horario en homologación con el Ministerio de Trabajo de Brasil" },
+  ],
+  services: {
+    eyebrow: "Servicios",
+    title: "Lo que construyo para ti",
+    subtitle: "Productos digitales completos, de la base de datos a la interfaz, con la velocidad del No-Code y la flexibilidad del Low-Code.",
+    items: [
+      { title: "Sistemas web", description: "Paneles, ERPs ligeros, portales de clientes y herramientas internas con base de datos, reglas de negocio y control de acceso." },
+      { title: "Apps completas en Bubble.io", description: "Del MVP al producto en operación: front-end, back-end, pagos e integraciones en un solo lugar." },
+      { title: "Automatizaciones con N8N", description: "Flujos que conectan tus sistemas y eliminan tareas manuales: CRM, hojas de cálculo, correo, WhatsApp y APIs." },
+      { title: "Soluciones con IA", description: "Agentes, asistentes y automatizaciones inteligentes integrados a tu proceso, desarrollados con Claude Code y Codex." },
+      { title: "Landing pages", description: "Páginas rápidas y enfocadas en conversión para lanzar un producto, captar leads o validar una idea." },
+      { title: "Portafolios", description: "Sitios personales y profesionales que presentan tu trabajo con claridad y llevan al visitante al contacto." },
+    ],
+  },
+  projects: {
+    eyebrow: "Proyectos",
+    title: "Productos que están (o estuvieron) en línea",
+    subtitle: "Proyectos reales, con usuarios reales y resultados que se pueden contar.",
+    items: [
+      {
+        tag: "Actual · Parcela Mais",
+        title: "Desarrollo en Parcela Mais",
+        description: "Construyo back-end y front-end en Bubble.io y con vibe coding, desde el registro comercial hasta las campañas financieras de la empresa.",
+        highlights: [
+          "Registro comercial y onboardings",
+          "Campañas de bonificación con transferencias y comunicación financiera",
+          "Estructura de datos, tablas, integraciones, CRUD y API REST",
+          "Seguridad de datos, autenticación y 2FA",
+          "Dashboards, gráficos y análisis de datos",
+          "Automatizaciones con IA y N8N",
+        ],
+      },
+      {
+        tag: "Restaurante · App de pedidos",
+        title: "App de pedidos para restaurante",
+        description: "Aplicación de pedidos desarrollada para un restaurante, usada por sus clientes en el día a día.",
+        highlights: ["Más de 20 mil pedidos", "2 años activa en producción"],
+      },
+      {
+        tag: "RR. HH. · Control horario",
+        title: "Sistema de control horario",
+        description: "Sistema de registro de jornada que, una vez desarrollado, participó del proceso de homologación con el Ministerio de Trabajo de Brasil.",
+        highlights: ["Homologación con el Ministerio de Trabajo", "Reglas de jornada y registros"],
+      },
+    ],
+  },
+  stack: {
+    eyebrow: "Stack",
+    title: "Cómo entrego",
+    subtitle: "Cuatro años construyendo productos me dieron lo más importante en un proyecto: saber arquitectar, diseñar y lanzar.",
+    capabilities: [
+      { title: "Arquitectura de sistemas", description: "Modelado de datos, reglas de negocio y una estructura pensada para escalar." },
+      { title: "UI/UX", description: "Interfaces claras, flujos simples y pantallas que se entienden a la primera." },
+      { title: "Integraciones y APIs", description: "Conexión entre plataformas, webhooks, pagos y servicios de terceros." },
+      { title: "Automatización de procesos", description: "Tareas repetitivas convertidas en flujos automáticos y confiables." },
+      { title: "Desarrollo con IA", description: "Agentes de código y modelos de IA para construir más rápido y mejor." },
+      { title: "Bases de datos", description: "Estructura, seguridad y rendimiento con Supabase y Xano." },
+    ],
+    toolsLabel: "Herramientas del día a día",
+    toolCategories: {
+      apps: "Apps", database: "Base de datos", backend: "Back-end", automation: "Automatización", sites: "Sitios",
+      ai: "IA", payments: "Pagos", whatsapp: "WhatsApp", apis: "APIs", versioning: "Versionado", deploy: "Deploy",
+    },
+  },
+  process: {
+    eyebrow: "Proceso",
+    title: "De la primera charla al producto en línea",
+    steps: [
+      { title: "Conversación", description: "Entiendo tu objetivo, tu público y lo que debe existir primero." },
+      { title: "Arquitectura", description: "Diseño las pantallas, los datos y las integraciones antes de construir." },
+      { title: "Construcción", description: "Entregas cortas, con versiones navegables para que sigas el avance." },
+      { title: "Lanzamiento", description: "Publicación, ajustes finales y soporte para que el producto funcione bien." },
+    ],
+  },
+  contact: {
+    eyebrow: "Contacto",
+    title: "¿Hacemos realidad tu idea?",
+    subtitle: "Cuéntame un poco sobre el proyecto. Al enviar, WhatsApp se abre con tu mensaje listo.",
+    languages: "Mi idioma nativo es el portugués; por mensaje también respondo en inglés.",
+    fields: {
+      name: "Nombre", namePh: "Tu nombre", company: "Empresa", companyPh: "Opcional", service: "Servicio",
+      budget: "Presupuesto estimado", message: "Sobre el proyecto", messagePh: "¿Qué necesitas construir? ¿Tienes plazo?",
+    },
+    serviceOptions: ["Sistema web", "App en Bubble.io", "Automatización con N8N", "Solución con IA", "Landing page", "Portafolio", "Otro"],
+    budgetOptions: ["Aún no lo sé", "Hasta US$ 750", "US$ 750 a 1.500", "Mensual (proyecto continuo)"],
+    submit: "Enviar por WhatsApp",
+    privacy: "No se guarda ningún dato. La conversación ocurre directamente en WhatsApp.",
+    wa: { greeting: "¡Hola, Felipe! Te encontré por tu portafolio.", name: "Nombre", company: "Empresa", service: "Servicio", budget: "Presupuesto", about: "Sobre el proyecto" },
+  },
+  footer: { rights: "Todos los derechos reservados." },
+};
+
+const fr: Dict = {
+  meta: {
+    title: "Felipe Silva · Développeur Full Stack No-Code et Low-Code",
+    description: "Systèmes web, apps Bubble.io, automatisations N8N et solutions d'IA. Contactez Felipe Silva pour concrétiser votre projet.",
+  },
+  nav: { services: "Services", projects: "Projets", stack: "Stack", process: "Méthode", cta: "Me contacter" },
+  hero: {
+    badge: "Disponible pour de nouveaux projets",
+    title: ["Systèmes, apps et automatisations", "de l'esquisse à la production."],
+    subtitle:
+      "Je suis Felipe Silva, développeur Full Stack No-Code et Low-Code. J'utilise Bubble.io, Supabase, Xano, N8N et l'intelligence artificielle pour livrer des produits complets, rapides et prêts à grandir.",
+    primaryCta: "Démarrer un projet",
+    secondaryCta: "Voir les projets",
+  },
+  flow: {
+    file: "nouveau-lead.workflow",
+    status: "actif",
+    nodes: ["Formulaire", "N8N", "Supabase", "WhatsApp"],
+    logs: ["lead reçu via le formulaire", "données validées et enrichies", "enregistrement sauvegardé", "message envoyé au client"],
+  },
+  stats: [
+    { value: "4 ans", label: "à créer des produits numériques" },
+    { value: "20 000+", label: "commandes traitées par une app que j'ai développée" },
+    { value: "2 ans", label: "de fonctionnement continu en production" },
+    { value: "MTE", label: "système de pointage en homologation auprès du ministère du Travail brésilien" },
+  ],
+  services: {
+    eyebrow: "Services",
+    title: "Ce que je construis pour vous",
+    subtitle: "Des produits numériques complets, de la base de données à l'interface, avec la rapidité du No-Code et la souplesse du Low-Code.",
+    items: [
+      { title: "Systèmes web", description: "Tableaux de bord, ERP légers, espaces clients et outils internes avec base de données, règles métier et contrôle d'accès." },
+      { title: "Apps complètes sur Bubble.io", description: "Du MVP au produit en exploitation : front-end, back-end, paiements et intégrations au même endroit." },
+      { title: "Automatisations N8N", description: "Des workflows qui relient vos systèmes et suppriment les tâches manuelles : CRM, tableurs, e-mail, WhatsApp et API." },
+      { title: "Solutions d'IA", description: "Agents, assistants et automatisations intelligentes intégrés à vos processus, développés avec Claude Code et Codex." },
+      { title: "Landing pages", description: "Des pages rapides et orientées conversion pour lancer un produit, capter des leads ou valider une idée." },
+      { title: "Portfolios", description: "Des sites personnels et professionnels qui présentent votre travail clairement et mènent au contact." },
+    ],
+  },
+  projects: {
+    eyebrow: "Projets",
+    title: "Des produits en ligne (ou qui l'ont été)",
+    subtitle: "Des projets réels, avec de vrais utilisateurs et des résultats concrets.",
+    items: [
+      {
+        tag: "Actuel · Parcela Mais",
+        title: "Développement chez Parcela Mais",
+        description: "Je développe le back-end et le front-end sur Bubble.io et en vibe coding, de l'inscription commerciale aux campagnes financières de l'entreprise.",
+        highlights: [
+          "Inscription commerciale et onboardings",
+          "Campagnes de bonus avec virements et communication financière",
+          "Structure de données, tables, intégrations, CRUD et API REST",
+          "Sécurité des données, authentification et 2FA",
+          "Tableaux de bord, graphiques et analyse de données",
+          "Automatisations IA et N8N",
+        ],
+      },
+      {
+        tag: "Restaurant · App de commande",
+        title: "App de commande pour restaurant",
+        description: "Une application de commande développée pour un restaurant, utilisée au quotidien par ses clients.",
+        highlights: ["Plus de 20 000 commandes", "2 ans en production"],
+      },
+      {
+        tag: "RH · Gestion du temps",
+        title: "Système de pointage électronique",
+        description: "Un système de pointage qui, une fois développé, a participé au processus d'homologation auprès du ministère du Travail brésilien.",
+        highlights: ["Homologation par le ministère du Travail", "Règles horaires et enregistrements"],
+      },
+    ],
+  },
+  stack: {
+    eyebrow: "Stack",
+    title: "Ma façon de livrer",
+    subtitle: "Quatre ans à créer des produits m'ont appris l'essentiel d'un projet : savoir l'architecturer, le concevoir et le mettre en ligne.",
+    capabilities: [
+      { title: "Architecture de systèmes", description: "Modélisation des données, règles métier et structure pensée pour évoluer." },
+      { title: "UI/UX", description: "Des interfaces claires, des parcours simples et des écrans compris du premier coup." },
+      { title: "Intégrations et API", description: "Connexion entre plateformes, webhooks, paiements et services tiers." },
+      { title: "Automatisation des processus", description: "Des tâches répétitives transformées en workflows automatiques et fiables." },
+      { title: "Développement assisté par IA", description: "Agents de code et modèles d'IA pour construire plus vite et mieux." },
+      { title: "Bases de données", description: "Structure, sécurité et performance avec Supabase et Xano." },
+    ],
+    toolsLabel: "Outils du quotidien",
+    toolCategories: {
+      apps: "Apps", database: "Base de données", backend: "Back-end", automation: "Automatisation", sites: "Sites",
+      ai: "IA", payments: "Paiements", whatsapp: "WhatsApp", apis: "API", versioning: "Versionnage", deploy: "Déploiement",
+    },
+  },
+  process: {
+    eyebrow: "Méthode",
+    title: "Du premier échange au produit en ligne",
+    steps: [
+      { title: "Échange", description: "Je comprends votre objectif, votre public et ce qui doit exister en premier." },
+      { title: "Architecture", description: "Je conçois les écrans, les données et les intégrations avant de construire." },
+      { title: "Construction", description: "Des livraisons courtes, avec des versions navigables pour suivre l'avancement." },
+      { title: "Lancement", description: "Mise en ligne, derniers ajustements et support pour que tout fonctionne bien." },
+    ],
+  },
+  contact: {
+    eyebrow: "Contact",
+    title: "Concrétisons votre idée",
+    subtitle: "Parlez-moi un peu du projet. À l'envoi, WhatsApp s'ouvre avec votre message prêt.",
+    languages: "Ma langue maternelle est le portugais ; je réponds aussi en anglais par message.",
+    fields: {
+      name: "Nom", namePh: "Votre nom", company: "Entreprise", companyPh: "Facultatif", service: "Service",
+      budget: "Budget estimé", message: "À propos du projet", messagePh: "Que souhaitez-vous construire ? Une échéance ?",
+    },
+    serviceOptions: ["Système web", "App Bubble.io", "Automatisation N8N", "Solution d'IA", "Landing page", "Portfolio", "Autre"],
+    budgetOptions: ["Je ne sais pas encore", "Jusqu'à 750 €", "750 € à 1 500 €", "Mensuel (projet continu)"],
+    submit: "Envoyer via WhatsApp",
+    privacy: "Aucune donnée n'est stockée. La conversation se fait directement sur WhatsApp.",
+    wa: { greeting: "Bonjour Felipe ! Je vous ai trouvé via votre portfolio.", name: "Nom", company: "Entreprise", service: "Service", budget: "Budget", about: "À propos du projet" },
+  },
+  footer: { rights: "Tous droits réservés." },
+};
+
+// Seção "Sobre mim" e habilidades interpessoais
+const about: Record<Locale, { eyebrow: string; title: string; text: string; skills: { title: string; description: string }[] }> = {
+  pt: {
+    eyebrow: "Sobre mim",
+    title: "Técnica para construir, comunicação para entregar",
+    text: "Há quatro anos transformo ideias em produtos digitais. Além de arquitetar e construir, gosto de estar perto das pessoas do projeto: explico decisões com clareza, apresento resultados e trabalho bem em equipe.",
+    skills: [
+      { title: "Apresentações", description: "Demonstro entregas e resultados de forma clara para clientes e times." },
+      { title: "Comunicação", description: "Sou comunicativo e mantenho todos alinhados durante o projeto." },
+      { title: "Oratória e escrita", description: "Explico ideias técnicas com simplicidade, falando ou por escrito." },
+      { title: "Trabalho em equipe", description: "Gosto de construir junto, trocando ideias com quem está no projeto." },
+    ],
+  },
+  en: {
+    eyebrow: "About me",
+    title: "Technical skills to build, communication to deliver",
+    text: "For four years I've been turning ideas into digital products. Beyond architecting and building, I like staying close to the people on the project: I explain decisions clearly, present results and work well in a team.",
+    skills: [
+      { title: "Presentations", description: "I demo deliverables and results clearly to clients and teams." },
+      { title: "Communication", description: "I'm outgoing and keep everyone aligned throughout the project." },
+      { title: "Speaking and writing", description: "I explain technical ideas simply, out loud or in writing." },
+      { title: "Teamwork", description: "I enjoy building together and trading ideas with everyone involved." },
+    ],
+  },
+  es: {
+    eyebrow: "Sobre mí",
+    title: "Técnica para construir, comunicación para entregar",
+    text: "Desde hace cuatro años transformo ideas en productos digitales. Además de diseñar la arquitectura y construir, me gusta estar cerca de las personas del proyecto: explico las decisiones con claridad, presento resultados y trabajo bien en equipo.",
+    skills: [
+      { title: "Presentaciones", description: "Muestro entregas y resultados con claridad a clientes y equipos." },
+      { title: "Comunicación", description: "Soy comunicativo y mantengo a todos alineados durante el proyecto." },
+      { title: "Oratoria y escritura", description: "Explico ideas técnicas con sencillez, de forma oral o escrita." },
+      { title: "Trabajo en equipo", description: "Me gusta construir en conjunto e intercambiar ideas con todos." },
+    ],
+  },
+  fr: {
+    eyebrow: "À propos",
+    title: "La technique pour construire, la communication pour livrer",
+    text: "Depuis quatre ans, je transforme des idées en produits numériques. Au-delà de l'architecture et du développement, j'aime rester proche des personnes du projet : j'explique mes choix clairement, je présente les résultats et j'aime travailler en équipe.",
+    skills: [
+      { title: "Présentations", description: "Je présente livrables et résultats clairement aux clients et aux équipes." },
+      { title: "Communication", description: "Je suis communicatif et je garde tout le monde aligné pendant le projet." },
+      { title: "Expression orale et écrite", description: "J'explique simplement des idées techniques, à l'oral comme à l'écrit." },
+      { title: "Travail d'équipe", description: "J'aime construire à plusieurs et échanger avec toutes les parties." },
+    ],
+  },
+};
+
+const navAbout: Record<Locale, string> = { pt: "Sobre", en: "About", es: "Sobre mí", fr: "À propos" };
+
+const dictionaries: Record<Locale, Dict> = { pt, en, es, fr };
+
+export function getContent(locale: Locale) {
+  const t = dictionaries[locale];
+  return {
+    ...t,
+    nav: { ...t.nav, about: navAbout[locale] },
+    about: about[locale],
+    services: { ...t.services, items: t.services.items.map((s, i) => ({ ...s, icon: serviceIcons[i] })) },
+    projects: { ...t.projects, items: t.projects.items.map((p, i) => ({ ...p, stack: projectStacks[i] })) },
+  };
+}
+
+export type Content = ReturnType<typeof getContent>;
