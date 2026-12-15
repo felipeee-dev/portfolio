@@ -42,6 +42,15 @@ const mirrorPath = (d: string) =>
 
 const ACCENT = "#ffffff";
 
+// No celular o palco fica em pé: as coordenadas são transpostas (x <-> y),
+// as ferramentas da esquerda vão para cima e as da direita para baixo.
+const M_W = VB_H; // 520
+const M_Y0 = 120;
+const M_H = VB_W - M_Y0 * 2; // 760
+// comprime a vertical para o palco não ficar alto demais
+const sq = (x: number) => 500 + (x - 500) * 0.8;
+const transposePath = (d: string) => d.replace(/(-?\d+(?:\.\d+)?) (-?\d+(?:\.\d+)?)/g, (_, x, y) => `${y} ${sq(Number(x))}`);
+
 const nodes = hubNodes.map((n, i) => {
   const left = n.side === "left";
   const [sx, sy] = LEFT_START[n.slot];
@@ -51,6 +60,7 @@ const nodes = hubNodes.map((n, i) => {
     x: left ? sx : VB_W - sx,
     y: sy,
     port: { x: left ? 500 - HUB / 2 - 5 : 500 + HUB / 2, y: PORTS_Y[n.slot] },
+    mPath: transposePath(left ? LEFT_PATHS[n.slot] : mirrorPath(LEFT_PATHS[n.slot])),
     dur: 2.6 + (i % 3) * 0.35,
     begin: i * 0.35,
   };
@@ -145,11 +155,12 @@ export function Starfield({ count = 90 }: { count?: number }) {
 }
 
 /* --------------------------------- Circuitos ------------------------------ */
-function Circuits({ active, reduced }: { active: HubNodeId | null; reduced: boolean }) {
+function Circuits({ active, reduced, vertical }: { active: HubNodeId | null; reduced: boolean; vertical: boolean }) {
+  const vias = [...LEFT_VIAS, ...LEFT_VIAS.map(([x, y]) => [VB_W - x, y])].map(([x, y]) => (vertical ? [y, sq(x)] : [x, y]));
   return (
-    <svg viewBox={`0 0 ${VB_W} ${VB_H}`} aria-hidden className="pointer-events-none absolute inset-0 h-full w-full">
+    <svg viewBox={vertical ? `0 ${M_Y0} ${M_W} ${M_H}` : `0 0 ${VB_W} ${VB_H}`} aria-hidden className="pointer-events-none absolute inset-0 h-full w-full">
 
-      {[...LEFT_VIAS, ...LEFT_VIAS.map(([x, y]) => [VB_W - x, y])].map(([x, y], i) => (
+      {vias.map(([x, y], i) => (
         <g key={i}>
           <circle cx={x} cy={y} r="4.5" fill="#0b0c10" stroke="#22252f" strokeWidth="1.5" />
           <circle cx={x} cy={y} r="1.6" fill={ACCENT} fillOpacity="0.55" />
@@ -159,11 +170,12 @@ function Circuits({ active, reduced }: { active: HubNodeId | null; reduced: bool
       {nodes.map((n) => {
         const on = active === n.id;
         const dur = on ? 1.4 : n.dur;
+        const path = vertical ? n.mPath : n.path;
         return (
           <g key={n.id}>
-            <path d={n.path} fill="none" stroke="#15171e" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
+            <path d={path} fill="none" stroke="#15171e" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
             <path
-              d={n.path}
+              d={path}
               fill="none"
               stroke={on ? n.color : "rgba(255,255,255, 0.22)"}
               strokeWidth={on ? 2 : 1.4}
@@ -174,7 +186,7 @@ function Circuits({ active, reduced }: { active: HubNodeId | null; reduced: bool
             {!reduced && (
               <>
                 <path
-                  d={n.path}
+                  d={path}
                   fill="none"
                   stroke={on ? n.color : ACCENT}
                   strokeOpacity={on ? 1 : 0.8}
@@ -185,15 +197,15 @@ function Circuits({ active, reduced }: { active: HubNodeId | null; reduced: bool
                   <animate attributeName="stroke-dashoffset" values="340;0" dur={`${dur}s`} begin={`${n.begin}s`} repeatCount="indefinite" />
                 </path>
                 <circle r={on ? 4 : 2.8} fill="#fff">
-                  <animateMotion path={n.path} dur={`${dur}s`} begin={`${n.begin}s`} repeatCount="indefinite" />
+                  <animateMotion path={path} dur={`${dur}s`} begin={`${n.begin}s`} repeatCount="indefinite" />
                 </circle>
               </>
             )}
             <rect
-              x={n.port.x}
-              y={n.port.y - 3}
-              width="5"
-              height="6"
+              x={vertical ? n.port.y - 3 : n.port.x}
+              y={vertical ? sq(n.port.x) : n.port.y - 3}
+              width={vertical ? 6 : 5}
+              height={vertical ? 5 : 6}
               rx="1"
               fill={on ? n.color : ACCENT}
               style={{ transition: "fill 200ms" }}
@@ -208,7 +220,7 @@ function Circuits({ active, reduced }: { active: HubNodeId | null; reduced: bool
 /* ------------------------- Núcleo: banco de dados 3D ---------------------- */
 // Monocromático, no espírito do Resend: vidro escuro, traço branco fino e um
 // "líquido" de dados que enche e esvazia. Sem filtros SVG (mais leve).
-function DatabaseCore({ energized, reduced }: { energized: boolean; reduced: boolean }) {
+function DatabaseCore({ energized, reduced, vertical }: { energized: boolean; reduced: boolean; vertical: boolean }) {
   const id = useId().replace(/:/g, "");
   // Cilindro em perspectiva: topo em y=34, base em y=126, raio 46 x 13.
   const cx = 70;
@@ -221,7 +233,7 @@ function DatabaseCore({ energized, reduced }: { energized: boolean; reduced: boo
   const rows = [10, 20, 30, 40, 50, 60, 70, 80];
 
   return (
-    <div className="absolute left-1/2 top-1/2 z-20 aspect-[140/160] w-[15%] -translate-x-1/2 -translate-y-1/2">
+    <div className={`absolute left-1/2 top-1/2 z-20 aspect-[140/160] -translate-x-1/2 -translate-y-1/2 ${vertical ? "w-[30%]" : "w-[15%]"}`}>
       <div
         aria-hidden
         className={`absolute -inset-[60%] rounded-full transition-opacity duration-700 ${energized ? "opacity-100" : "opacity-60"}`}
@@ -321,8 +333,21 @@ function DatabaseCore({ energized, reduced }: { energized: boolean; reduced: boo
 }
 
 /* --------------------------------- Stage ---------------------------------- */
+function useIsNarrow() {
+  const [narrow, setNarrow] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 639px)");
+    const on = () => setNarrow(mq.matches);
+    on();
+    mq.addEventListener("change", on);
+    return () => mq.removeEventListener("change", on);
+  }, []);
+  return narrow;
+}
+
 export function StackHub({ text }: { text: HubText }) {
   const reduced = usePrefersReducedMotion();
+  const vertical = useIsNarrow();
   const [active, setActive] = useState<HubNodeId | null>(null);
   const [auto, setAuto] = useState<HubNodeId | null>(null);
   const userTouched = useRef(false);
@@ -363,19 +388,18 @@ export function StackHub({ text }: { text: HubText }) {
 
   return (
     <div className="relative mx-auto w-full max-w-5xl">
-      <div ref={stageRef} className="relative w-full" style={{ aspectRatio: `${VB_W} / ${VB_H}` }}>
-        <Circuits active={current} reduced={reduced} />
-        <DatabaseCore energized={!!current} reduced={reduced} />
+      <div ref={stageRef} className="relative w-full" style={{ aspectRatio: vertical ? `${M_W} / ${M_H}` : `${VB_W} / ${VB_H}` }}>
+        <Circuits active={current} reduced={reduced} vertical={vertical} />
+        <DatabaseCore energized={!!current} reduced={reduced} vertical={vertical} />
 
         {nodes.map((n) => {
           const on = current === n.id;
           const left = n.side === "left";
+          const pos = vertical
+            ? { left: `${(n.y / M_W) * 100}%`, top: `${((sq(n.x) - M_Y0) / M_H) * 100}%` }
+            : { left: `${(n.x / VB_W) * 100}%`, top: `${(n.y / VB_H) * 100}%` };
           return (
-            <div
-              key={n.id}
-              className="absolute z-20 h-0 w-0"
-              style={{ left: `${(n.x / VB_W) * 100}%`, top: `${(n.y / VB_H) * 100}%` }}
-            >
+            <div key={n.id} className="absolute z-20 h-0 w-0" style={pos}>
               <button
                 type="button"
                 aria-pressed={active === n.id}
@@ -389,7 +413,7 @@ export function StackHub({ text }: { text: HubText }) {
                 className="group absolute left-0 top-0 block"
               >
                 <span
-                  className={`absolute left-0 top-0 block h-8 w-8 -translate-x-1/2 -translate-y-1/2 sm:h-12 sm:w-12`}
+                  className={`absolute left-0 top-0 block h-12 w-12 -translate-x-1/2 -translate-y-1/2`}
                 >
                   <span className={`relative block h-full w-full ${reduced ? "" : "float-node"}`}>
                     <span
@@ -408,8 +432,10 @@ export function StackHub({ text }: { text: HubText }) {
                   </span>
                 </span>
                 <span
-                  className={`absolute top-0 hidden -translate-y-1/2 whitespace-nowrap rounded-full border bg-zinc-950/95 px-2.5 py-1 text-xs font-medium transition-colors duration-300 sm:block ${
-                    left ? "right-[34px]" : "left-[34px]"
+                  className={`absolute whitespace-nowrap rounded-full border bg-zinc-950/95 px-2.5 py-1 font-medium transition-colors duration-300 ${
+                    vertical
+                      ? `left-0 -translate-x-1/2 text-[11px] ${left ? "bottom-[32px]" : "top-[32px]"}`
+                      : `top-0 -translate-y-1/2 text-xs ${left ? "right-[34px]" : "left-[34px]"}`
                   } ${on ? "border-[color:var(--node)] text-white" : "border-white/10 text-zinc-300"}`}
                 >
                   {n.name}

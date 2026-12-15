@@ -76,7 +76,7 @@ type Dict = {
     toolsLabel: string;
     toolCategories: Record<ToolCategory, string>;
   };
-  process: { eyebrow: string; title: string; steps: { title: string; description: string }[] };
+  process: { eyebrow: string; title: string; subtitle: string; steps: { title: string; description: string }[]; finale: { title: string; description: string } };
   contact: {
     eyebrow: string;
     title: string;
@@ -90,7 +90,7 @@ type Dict = {
     // Modelo da mensagem que chega no WhatsApp
     wa: { greeting: string; name: string; company: string; service: string; budget: string; about: string };
   };
-  footer: { rights: string };
+  footer: { rights: string; top: string };
 };
 
 const pt: Dict = {
@@ -191,13 +191,20 @@ const pt: Dict = {
   process: {
     eyebrow: "Processo",
     title: "Do primeiro papo ao produto no ar",
+    subtitle: "Uma linha do tempo do jeito que eu trabalho, da primeira conversa até o produto final.",
     steps: [
-      { title: "Conversa", description: "Entendo o seu objetivo, o público e o que precisa existir primeiro." },
-      { title: "Arquitetura", description: "Desenho as telas, os dados e as integrações antes de construir." },
+      { title: "Conversa inicial", description: "Entendo o seu objetivo, o público e o problema que o produto precisa resolver." },
+      { title: "Escopo e proposta", description: "Defino o que entra na primeira versão, o prazo e o investimento, tudo em contrato." },
+      { title: "Arquitetura", description: "Desenho a estrutura de dados, as integrações e o fluxo das telas." },
+      { title: "Protótipo", description: "Você navega pelas telas e aprova o caminho antes da construção." },
       { title: "Construção", description: "Entregas curtas, com versões navegáveis para você acompanhar." },
-      { title: "Lançamento", description: "Publicação, ajustes finais e suporte para o produto rodar bem." },
+      { title: "Testes e ajustes", description: "Valido regras, segurança e desempenho, e ajusto com o seu retorno." },
+      { title: "Lançamento", description: "Publicação, domínio e configurações finais para o produto ir ao ar." },
+      { title: "Suporte e evolução", description: "3 meses de suporte incluso e melhorias conforme o negócio cresce." },
     ],
+    finale: { title: "Produto final", description: "No ar, estável e pronto para crescer." },
   },
+
   contact: {
     eyebrow: "Contato",
     title: "Vamos tirar sua ideia do papel?",
@@ -213,7 +220,7 @@ const pt: Dict = {
     privacy: "Nenhum dado é armazenado. A conversa acontece direto no WhatsApp.",
     wa: { greeting: "Olá, Felipe! Vim pelo seu portfólio.", name: "Nome", company: "Empresa", service: "Serviço", budget: "Orçamento", about: "Sobre o projeto" },
   },
-  footer: { rights: "Todos os direitos reservados." },
+  footer: { rights: "Todos os direitos reservados.", top: "Voltar ao topo" },
 };
 
 const en: Dict = {
@@ -311,13 +318,20 @@ const en: Dict = {
   process: {
     eyebrow: "Process",
     title: "From first chat to live product",
+    subtitle: "A timeline of how I work, from the first conversation to the final product.",
     steps: [
-      { title: "Conversation", description: "I learn your goal, your audience and what needs to exist first." },
-      { title: "Architecture", description: "I design the screens, data and integrations before building." },
-      { title: "Build", description: "Short iterations, with clickable versions so you can follow along." },
-      { title: "Launch", description: "Publishing, final tweaks and support so the product runs well." },
+      { title: "First conversation", description: "I understand your goal, your audience and the problem the product needs to solve." },
+      { title: "Scope and proposal", description: "I define what goes into the first version, the timeline and the budget, all under contract." },
+      { title: "Architecture", description: "I design the data structure, the integrations and the screen flow." },
+      { title: "Prototype", description: "You click through the screens and approve the direction before the build." },
+      { title: "Build", description: "Short deliveries, with working versions you can follow along." },
+      { title: "Testing and tweaks", description: "I check rules, security and performance, and adjust based on your feedback." },
+      { title: "Launch", description: "Publishing, domain and final settings to put the product live." },
+      { title: "Support and growth", description: "3 months of support included, plus improvements as the business grows." },
     ],
+    finale: { title: "Final product", description: "Live, stable and ready to grow." },
   },
+
   contact: {
     eyebrow: "Contact",
     title: "Let's get your idea off the ground",
@@ -333,7 +347,7 @@ const en: Dict = {
     privacy: "No data is stored. The conversation happens directly on WhatsApp.",
     wa: { greeting: "Hi Felipe! I found you through your portfolio.", name: "Name", company: "Company", service: "Service", budget: "Budget", about: "About the project" },
   },
-  footer: { rights: "All rights reserved." },
+  footer: { rights: "All rights reserved.", top: "Back to top" },
 };
 
 const es: Dict = {
@@ -431,13 +445,20 @@ const es: Dict = {
   process: {
     eyebrow: "Proceso",
     title: "De la primera charla al producto en línea",
+    subtitle: "Una línea de tiempo de cómo trabajo, desde la primera conversación hasta el producto final.",
     steps: [
-      { title: "Conversación", description: "Entiendo tu objetivo, tu público y lo que debe existir primero." },
-      { title: "Arquitectura", description: "Diseño las pantallas, los datos y las integraciones antes de construir." },
+      { title: "Primera conversación", description: "Entiendo tu objetivo, tu público y el problema que el producto debe resolver." },
+      { title: "Alcance y propuesta", description: "Defino qué entra en la primera versión, el plazo y la inversión, todo por contrato." },
+      { title: "Arquitectura", description: "Diseño la estructura de datos, las integraciones y el flujo de pantallas." },
+      { title: "Prototipo", description: "Navegas por las pantallas y apruebas el camino antes de construir." },
       { title: "Construcción", description: "Entregas cortas, con versiones navegables para que sigas el avance." },
-      { title: "Lanzamiento", description: "Publicación, ajustes finales y soporte para que el producto funcione bien." },
+      { title: "Pruebas y ajustes", description: "Valido reglas, seguridad y rendimiento, y ajusto con tu feedback." },
+      { title: "Lanzamiento", description: "Publicación, dominio y configuraciones finales para poner el producto en línea." },
+      { title: "Soporte y evolución", description: "3 meses de soporte incluidos y mejoras a medida que crece el negocio." },
     ],
+    finale: { title: "Producto final", description: "En línea, estable y listo para crecer." },
   },
+
   contact: {
     eyebrow: "Contacto",
     title: "¿Hacemos realidad tu idea?",
@@ -453,7 +474,7 @@ const es: Dict = {
     privacy: "No se guarda ningún dato. La conversación ocurre directamente en WhatsApp.",
     wa: { greeting: "¡Hola, Felipe! Te encontré por tu portafolio.", name: "Nombre", company: "Empresa", service: "Servicio", budget: "Presupuesto", about: "Sobre el proyecto" },
   },
-  footer: { rights: "Todos los derechos reservados." },
+  footer: { rights: "Todos los derechos reservados.", top: "Volver arriba" },
 };
 
 const fr: Dict = {
@@ -551,13 +572,20 @@ const fr: Dict = {
   process: {
     eyebrow: "Méthode",
     title: "Du premier échange au produit en ligne",
+    subtitle: "Une frise de ma façon de travailler, du premier échange jusqu'au produit final.",
     steps: [
-      { title: "Échange", description: "Je comprends votre objectif, votre public et ce qui doit exister en premier." },
-      { title: "Architecture", description: "Je conçois les écrans, les données et les intégrations avant de construire." },
-      { title: "Construction", description: "Des livraisons courtes, avec des versions navigables pour suivre l'avancement." },
-      { title: "Lancement", description: "Mise en ligne, derniers ajustements et support pour que tout fonctionne bien." },
+      { title: "Premier échange", description: "Je comprends votre objectif, votre public et le problème que le produit doit résoudre." },
+      { title: "Périmètre et proposition", description: "Je définis le contenu de la première version, le délai et le budget, le tout sous contrat." },
+      { title: "Architecture", description: "Je conçois la structure des données, les intégrations et le parcours des écrans." },
+      { title: "Prototype", description: "Vous parcourez les écrans et validez la direction avant le développement." },
+      { title: "Développement", description: "Des livraisons courtes, avec des versions navigables pour suivre l'avancement." },
+      { title: "Tests et ajustements", description: "Je vérifie les règles, la sécurité et la performance, et j'ajuste selon vos retours." },
+      { title: "Mise en ligne", description: "Publication, domaine et réglages finaux pour mettre le produit en ligne." },
+      { title: "Support et évolution", description: "3 mois de support inclus et des améliorations au fil de la croissance." },
     ],
+    finale: { title: "Produit final", description: "En ligne, stable et prêt à grandir." },
   },
+
   contact: {
     eyebrow: "Contact",
     title: "Concrétisons votre idée",
@@ -573,7 +601,7 @@ const fr: Dict = {
     privacy: "Aucune donnée n'est stockée. La conversation se fait directement sur WhatsApp.",
     wa: { greeting: "Bonjour Felipe ! Je vous ai trouvé via votre portfolio.", name: "Nom", company: "Entreprise", service: "Service", budget: "Budget", about: "À propos du projet" },
   },
-  footer: { rights: "Tous droits réservés." },
+  footer: { rights: "Tous droits réservés.", top: "Retour en haut" },
 };
 
 // Seção "Sobre mim" e habilidades interpessoais

@@ -1,3 +1,5 @@
+import { HorizontalTimeline } from "./ui/timeline";
+import { BackToTop } from "./ui/back-to-top";
 import { Fragment } from "react";
 import { type Content, type Locale, localeMeta, locales, profile, tools } from "@/content/site";
 import { ArrowRight, CheckIcon, HiringIcon, type HiringIconName, LinkedInIcon, ServiceIcon } from "./icons";
@@ -568,18 +570,13 @@ export function Stack({ t }: { t: Content }) {
 
 export function Process({ t }: { t: Content }) {
   return (
-    <section id="processo" className="scroll-mt-28 border-t border-line py-24 sm:py-32">
+    <section id="processo" className="scroll-mt-28 border-t border-line pb-24 sm:pb-32">
+      <HorizontalTimeline
+        header={<SectionHeader eyebrow={t.process.eyebrow} title={t.process.title} subtitle={t.process.subtitle} />}
+        steps={t.process.steps}
+        finale={t.process.finale}
+      />
       <Container>
-        <SectionHeader eyebrow={t.process.eyebrow} title={t.process.title} />
-        <ol className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {t.process.steps.map((p, i) => (
-            <li key={p.title} data-reveal style={{ ["--delay" as string]: `${i * 90}ms` }} className="card rounded-2xl p-6">
-              <span className="font-mono text-sm text-accent">{String(i + 1).padStart(2, "0")}</span>
-              <h3 className="mt-6 text-lg font-medium">{p.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted">{p.description}</p>
-            </li>
-          ))}
-        </ol>
         <div className="mx-auto mt-10 max-w-4xl" data-reveal>
           <FlowVisual flow={t.flow} />
         </div>
@@ -632,6 +629,7 @@ export function Footer({ t }: { t: Content }) {
           © {new Date().getFullYear()} {profile.name}. {t.footer.rights}
         </p>
         <div className="flex items-center gap-5">
+          <BackToTop label={t.footer.top} />
           <a href={`mailto:${profile.email}`} className="transition-colors hover:text-white">
             {profile.email}
           </a>
