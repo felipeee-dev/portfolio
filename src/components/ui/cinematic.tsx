@@ -149,15 +149,15 @@ export function StackingCards({ items }: { items: { title: string; description: 
   }, !reduced);
 
   return (
-    <div key={String(reduced)} ref={wrap} className="relative">
+    <div key={String(reduced)} ref={wrap} className="relative [--stack-step:14px] [--stack-top:84px] sm:[--stack-step:22px] sm:[--stack-top:110px]">
       {items.map((s, i) => (
         <div
           key={s.title}
           data-stack-card
-          className={reduced ? "mb-4" : "sticky mb-[18vh] last:mb-0"}
-          style={reduced ? undefined : { top: `calc(110px + ${i * 22}px)` }}
+          className={reduced ? "mb-4" : "sticky mb-[12vh] last:mb-0 sm:mb-[18vh]"}
+          style={reduced ? undefined : { top: `calc(var(--stack-top) + ${i} * var(--stack-step))` }}
         >
-          <article className="card relative origin-top overflow-hidden rounded-3xl !bg-[linear-gradient(180deg,#111216,#0a0a0c)] flex min-h-[300px] flex-col justify-end p-8 sm:min-h-[380px] shadow-[0_-20px_60px_rgba(0,0,0,0.6)] will-change-transform sm:p-12">
+          <article className="card relative origin-top overflow-hidden rounded-3xl !bg-[linear-gradient(180deg,#111216,#0a0a0c)] flex min-h-[260px] flex-col justify-end p-7 sm:min-h-[380px] shadow-[0_-20px_60px_rgba(0,0,0,0.6)] will-change-transform sm:p-12">
             <div aria-hidden className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-[radial-gradient(closest-side,rgb(56_189_248/0.10),transparent)]" />
             <div aria-hidden data-shade className="pointer-events-none absolute inset-0 z-10 bg-black opacity-0" />
             <div className="relative flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">

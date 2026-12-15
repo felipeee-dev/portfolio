@@ -12,10 +12,13 @@
 
 html {
   scroll-behavior: smooth;
+  /* nada pode alargar a página no celular (clip não quebra o sticky) */
+  overflow-x: clip;
   color-scheme: dark;
 }
 
 body {
+  overflow-x: clip;
   background: var(--color-ink);
   color: #fafafa;
   -webkit-font-smoothing: antialiased;
