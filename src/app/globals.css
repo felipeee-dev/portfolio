@@ -726,7 +726,6 @@ html[data-scroll="down"] .bottom-bar { transform: none; opacity: 1; pointer-even
 /* ------------------------------------------------------------------ */
 /* Linha do tempo horizontal (Processo)                               */
 /* ------------------------------------------------------------------ */
-.timeline-track, .timeline-grid { will-change: transform; }
 .timeline-fill { transform: scaleX(0); transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
 .timeline-grid {
   background-image:
@@ -752,10 +751,8 @@ html[data-scroll="down"] .bottom-bar { transform: none; opacity: 1; pointer-even
   box-shadow: 0 0 0 6px rgb(var(--fg-rgb) / 0.06), 0 0 24px rgb(var(--fg-rgb) / 0.45);
 }
 .timeline-step.is-finale .timeline-card { border-color: rgb(var(--fg-rgb) / 0.22); background: linear-gradient(180deg, rgb(var(--fg-rgb) / 0.06), rgb(var(--fg-rgb) / 0.015)); }
-/* sem movimento: faixa com rolagem horizontal comum */
-.timeline-outer[data-static] .timeline-sticky { position: relative; height: auto; padding-block: 6rem 0; }
-.timeline-outer[data-static] .timeline-viewport { overflow-x: auto; }
-.timeline-outer[data-static] .timeline-step { opacity: 1; transform: none; }
+.timeline-viewport { scroll-snap-type: x proximity; scrollbar-width: none; overscroll-behavior-x: contain; }
+.timeline-viewport::-webkit-scrollbar { display: none; }
 
 /* abas do FAQ */
 .faq-tabs-scroll { scrollbar-width: none; }

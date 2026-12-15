@@ -1084,6 +1084,13 @@ const stackSplit: Record<Locale, { tools: { eyebrow: string; title: string; subt
   fr: { tools: { eyebrow: "Stack", title: "Outils du quotidien", subtitle: "Les plateformes que j'utilise pour construire, intégrer et mettre des produits en ligne." }, deliveryEyebrow: "Livraison" },
 };
 
+const processNav: Record<Locale, { prev: string; next: string }> = {
+  pt: { prev: "Etapa anterior", next: "Próxima etapa" },
+  en: { prev: "Previous step", next: "Next step" },
+  es: { prev: "Etapa anterior", next: "Siguiente etapa" },
+  fr: { prev: "Étape précédente", next: "Étape suivante" },
+};
+
 // Chamadas para o formulário (abaixo dele) e chamada final antes do rodapé.
 type CtaStrip = { text: string; button: string };
 const ctas: Record<Locale, { strips: [CtaStrip, CtaStrip, CtaStrip]; final: { eyebrow: string; title: string; text: string; button: string; alt: string } }> = {
@@ -1496,6 +1503,7 @@ export function getContent(locale: Locale) {
     languageLabel: languageLabel[locale],
     themeLabels: themeLabels[locale],
     ctas: ctas[locale],
+    process: { ...t.process, nav: processNav[locale] },
     stackSplit: stackSplit[locale],
     terminal: terminal[locale],
     story: story[locale],
