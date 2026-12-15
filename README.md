@@ -30,7 +30,10 @@ pnpm build       # gera a pasta out/
 Configuração igual nas três opções: comando de build `pnpm run build`,
 pasta de saída `out`. A versão do Node (22) está em `.node-version`.
 
-- **Cloudflare Pages**: gratuito, permite uso comercial, banda ilimitada.
+- **Cloudflare (Workers)**: gratuito, permite uso comercial. O arquivo
+  `wrangler.jsonc` já publica a pasta `out/`. No painel, use build command
+  `pnpm run build` e deploy command `npx wrangler deploy`. O `name` do
+  `wrangler.jsonc` precisa ser igual ao nome do projeto na Cloudflare.
 - **Netlify**: plano gratuito permite uso comercial.
 - **Vercel**: o plano Hobby (gratuito) é só para uso pessoal e não comercial;
   para uso comercial é preciso o plano Pro.

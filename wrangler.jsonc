@@ -1,0 +1,10 @@
+// Publica o site estático (pasta out/) na Cloudflare como Worker de assets.
+// O "name" precisa ser igual ao nome do projeto no painel da Cloudflare.
+{
+  "name": "portfolio",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page"
+  }
+}
