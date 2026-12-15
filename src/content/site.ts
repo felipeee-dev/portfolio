@@ -889,6 +889,14 @@ const awards: Record<Locale, Awards> = {
   },
 };
 
+// Terminal do hero: comandos que "rodam" em loop.
+const terminal: Record<Locale, string[]> = {
+  pt: ["conectar bubble.io --api rest", "n8n workflow ativar --whatsapp", "supabase auth --2fa ✓", "deploy --producao ✓"],
+  en: ["connect bubble.io --rest-api", "n8n workflow enable --whatsapp", "supabase auth --2fa ✓", "deploy --production ✓"],
+  es: ["conectar bubble.io --api rest", "n8n workflow activar --whatsapp", "supabase auth --2fa ✓", "deploy --produccion ✓"],
+  fr: ["connecter bubble.io --api rest", "n8n workflow activer --whatsapp", "supabase auth --2fa ✓", "deploy --production ✓"],
+};
+
 const navAbout: Record<Locale, string> = { pt: "Sobre", en: "About", es: "Sobre mí", fr: "À propos" };
 
 const dictionaries: Record<Locale, Dict> = { pt, en, es, fr };
@@ -903,6 +911,7 @@ export function getContent(locale: Locale) {
     statement: statement[locale],
     hiring: hiring[locale],
     intro: intro[locale],
+    terminal: terminal[locale],
     story: story[locale],
     awards: awards[locale],
     services: { ...t.services, items: t.services.items.map((s, i) => ({ ...s, icon: serviceIcons[i] })) },

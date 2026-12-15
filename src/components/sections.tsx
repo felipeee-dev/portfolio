@@ -4,6 +4,7 @@ import { ArrowRight, CheckIcon, HiringIcon, type HiringIconName, LinkedInIcon, S
 import { CountUp } from "./ui/motion";
 import { StackHub, Starfield } from "./ui/stack-hub";
 import { ParallaxOut, ScrollLitText, StackingCards } from "./ui/cinematic";
+import { HeroTerminal, ScrambleText } from "./ui/hero-tech";
 
 export function Container({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return <div className={`mx-auto w-full max-w-6xl px-5 sm:px-8 ${className}`}>{children}</div>;
@@ -82,7 +83,7 @@ export function Nav({ t, locale }: { t: Content; locale: Locale }) {
     { href: "#processo", label: t.nav.process },
   ];
   return (
-    <header className="sticky top-0 z-50 border-b border-line bg-ink/85 backdrop-blur-md">
+    <header className="hero-land sticky top-0 z-50 border-b border-line bg-ink/85 backdrop-blur-md">
       <Container className="flex h-16 items-center justify-between">
         <a href="#" className="flex items-center gap-2 font-medium tracking-tight">
           <span className="grid h-7 w-7 place-items-center rounded-md border border-line bg-white/5 font-mono text-xs">
@@ -153,14 +154,38 @@ function FlowVisual({ flow }: { flow: Content["flow"] }) {
   );
 }
 
+/** Moldura de "interface": cantos e rótulos técnicos, no mesmo traço da intro. */
+function HeroHud() {
+  const corner = "absolute h-5 w-5 border-white/25";
+  const label = "absolute font-mono text-[10px] uppercase tracking-[0.25em] text-zinc-500";
+  return (
+    <div aria-hidden className="pointer-events-none absolute inset-x-5 bottom-6 top-6 hidden sm:block lg:inset-x-10">
+      <span className={`${corner} left-0 top-0 border-l border-t`} />
+      <span className={`${corner} right-0 top-0 border-r border-t`} />
+      <span className={`${corner} bottom-0 left-0 border-b border-l`} />
+      <span className={`${corner} bottom-0 right-0 border-b border-r`} />
+      <span className={`${label} left-8 top-[3px]`}>FS / Portfolio</span>
+      <span className={`${label} right-8 top-[3px]`}>BR · UTC−3</span>
+      <span className={`${label} bottom-[3px] left-8`}>No-code · Low-code · IA</span>
+      <span className={`${label} bottom-[3px] right-8 flex items-center gap-2`}>
+        <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-emerald-400" /> Online
+      </span>
+    </div>
+  );
+}
+
 export function Hero({ t }: { t: Content }) {
   const hero = t.hero;
   return (
-    <section className="relative isolate overflow-hidden">
+    <section className="hero-land relative isolate overflow-hidden">
       <Starfield />
       <div className="bg-grid pointer-events-none absolute inset-0" />
-      <Aurora />
+      <Aurora className="opacity-70" />
+      <div aria-hidden className="hero-floor pointer-events-none absolute inset-x-0 bottom-0 h-[55%]">
+        <div className="hero-floor-plane" />
+      </div>
       <div className="scanline pointer-events-none absolute inset-x-0 top-0 h-40" aria-hidden />
+      <HeroHud />
       <Container className="relative pb-12 pt-14 sm:pt-16">
         <ParallaxOut>
         <div className="mx-auto max-w-5xl text-center" data-reveal>
@@ -169,7 +194,7 @@ export function Hero({ t }: { t: Content }) {
             {hero.badge}
           </span>
           <h1 className="text-gradient mt-6 pb-2 text-4xl font-semibold leading-[1.08] tracking-tight sm:text-6xl lg:text-[4.25rem]">
-            {hero.title[0]}
+            <ScrambleText text={hero.title[0]} />
             <br />
             <span className="text-shimmer">{hero.title[1]}</span>
           </h1>
@@ -189,6 +214,7 @@ export function Hero({ t }: { t: Content }) {
               {hero.secondaryCta}
             </a>
           </div>
+          <HeroTerminal lines={t.terminal} />
         </div>
         </ParallaxOut>
         <div className="-mx-[10%] mt-10 sm:mx-0 sm:mt-4" data-reveal style={{ ["--delay" as string]: "150ms" }}>
