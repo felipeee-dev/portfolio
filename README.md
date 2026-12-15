@@ -16,16 +16,19 @@ em `src/content/site.ts`, troque `photo: null` por `photo: "/felipe.jpg"`.
 
 ## Rodar localmente
 
+O projeto usa **pnpm** (versão fixada em `package.json`, campo `packageManager`).
+Com o Node 22 instalado, ative o pnpm uma vez com `corepack enable`.
+
 ```bash
-npm install
-npm run dev      # http://localhost:3000
-npm run build    # gera a pasta out/
+pnpm install
+pnpm dev         # http://localhost:3000
+pnpm build       # gera a pasta out/
 ```
 
 ## Publicar
 
-Configuração igual nas três opções: comando de build `npm run build`,
-pasta de saída `out`.
+Configuração igual nas três opções: comando de build `pnpm run build`,
+pasta de saída `out`. A versão do Node (22) está em `.node-version`.
 
 - **Cloudflare Pages**: gratuito, permite uso comercial, banda ilimitada.
 - **Netlify**: plano gratuito permite uso comercial.
