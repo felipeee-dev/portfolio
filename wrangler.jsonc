@@ -3,8 +3,15 @@
 {
   "name": "portfolio",
   "compatibility_date": "2026-12-01",
+  // Gera a pasta out/ antes de cada deploy ou preview, mesmo que o painel
+  // não tenha um build command configurado.
+  "build": {
+    "command": "pnpm run build"
+  },
   "assets": {
     "directory": "./out",
     "not_found_handling": "404-page"
-  }
+  },
+  // Necessário para os previews de pull request (`wrangler preview`).
+  "previews": {}
 }
