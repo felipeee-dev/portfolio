@@ -119,48 +119,6 @@ export function Nav({ t, locale }: { t: Content; locale: Locale }) {
   );
 }
 
-function FlowVisual({ flow }: { flow: Content["flow"] }) {
-  const subs = ["trigger", "workflow", "database", "notify"];
-  const nodes = flow.nodes.map((label, i) => ({ label, sub: subs[i] }));
-  const logs = flow.logs;
-  return (
-    <div className="card overflow-hidden rounded-2xl shadow-2xl shadow-black/50">
-      <div className="flex items-center gap-2 border-b border-line px-4 py-3">
-        <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
-        <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
-        <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
-        <span className="ml-3 font-mono text-xs text-muted">{flow.file}</span>
-        <span className="ml-auto flex items-center gap-1.5 font-mono text-[11px] text-zinc-200">
-          <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-zinc-200" /> {flow.status}
-        </span>
-      </div>
-      <div className="grid gap-4 p-5 sm:grid-cols-4 sm:gap-0">
-        {nodes.map((n, i) => (
-          <div key={n.label} className="relative flex items-center sm:justify-center">
-            <div className="relative z-10 w-full rounded-xl border border-line bg-panel px-3 py-3 sm:w-[85%]">
-              <p className="font-mono text-[10px] uppercase tracking-widest text-muted">{n.sub}</p>
-              <p className="mt-1 text-sm font-medium">{n.label}</p>
-            </div>
-            {i < nodes.length - 1 && (
-              <svg className="absolute -right-[7.5%] top-1/2 hidden h-2 w-[15%] -translate-y-1/2 sm:block" aria-hidden>
-                <line x1="0" y1="4" x2="100%" y2="4" stroke="#ffffff" strokeOpacity="0.6" className="flow-line" />
-              </svg>
-            )}
-          </div>
-        ))}
-      </div>
-      <div className="border-t border-line bg-black/40 px-5 py-4 font-mono text-xs leading-6">
-        {logs.map((l) => (
-          <p key={l} className="flex items-center gap-2 text-muted">
-            <CheckIcon className="h-3.5 w-3.5 text-zinc-200" />
-            <span>{l}</span>
-          </p>
-        ))}
-      </div>
-    </div>
-  );
-}
-
 /** Moldura de "interface": cantos e rótulos técnicos, no mesmo traço da intro. */
 function HeroHud() {
   const corner = "absolute h-5 w-5 border-white/25";
@@ -576,11 +534,6 @@ export function Process({ t }: { t: Content }) {
         steps={t.process.steps}
         finale={t.process.finale}
       />
-      <Container>
-        <div className="mx-auto mt-10 max-w-4xl" data-reveal>
-          <FlowVisual flow={t.flow} />
-        </div>
-      </Container>
     </section>
   );
 }

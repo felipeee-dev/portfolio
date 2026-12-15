@@ -742,3 +742,67 @@ html[data-scroll="down"] .bottom-bar { transform: none; opacity: 1; pointer-even
 @media (prefers-reduced-motion: reduce) {
   .faq-trigger .metal-text { animation: none; }
 }
+
+/* ------------------------------------------------------------------ */
+/* Exemplos: fluxo do lead                                            */
+/* ------------------------------------------------------------------ */
+.ex-rail, .ex-pipe { transition: transform 0.7s cubic-bezier(0.65, 0, 0.35, 1); }
+.ex-packet { transition: left 0.7s cubic-bezier(0.65, 0, 0.35, 1); }
+.ex-timer { transform: scaleX(0); }
+.ex.is-running .ex-timer { animation: ex-timer linear forwards; }
+@keyframes ex-timer { to { transform: scaleX(1); } }
+.ex-panel {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0) scale(0.98);
+  pointer-events: none;
+  transition: opacity 0.45s ease, transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.ex-panel.is-active { opacity: 1; transform: none; pointer-events: auto; transition-delay: 0.12s; }
+
+/* 1. formulário sendo preenchido */
+.ex-panel .ex-field { opacity: 0; transform: translate3d(0, 6px, 0); }
+.ex-panel.is-active .ex-field { animation: ex-up 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d) both; }
+.ex-panel .ex-type { clip-path: inset(0 100% 0 0); }
+.ex-panel.is-active .ex-type { animation: ex-type 0.7s steps(var(--n)) var(--d) both; }
+@keyframes ex-type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+.ex-caret { animation: ex-blink 0.9s steps(1) infinite; }
+@keyframes ex-blink { 50% { opacity: 0; } }
+.ex-panel .ex-submit { opacity: 0; }
+.ex-panel.is-active .ex-submit { animation: ex-press 0.6s ease 2.3s both; }
+@keyframes ex-press { 0% { opacity: 0; transform: translateY(4px); } 50% { opacity: 1; transform: none; } 70% { transform: scale(0.94); } 100% { opacity: 1; transform: none; } }
+
+/* 2. validação e enriquecimento */
+.ex-panel .ex-line, .ex-panel .ex-check { opacity: 0; }
+.ex-panel.is-active .ex-line { animation: ex-up 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d) both; }
+.ex-panel.is-active .ex-check { animation: ex-pop 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d) both; }
+.ex-panel.is-active .ex-enrich { animation: ex-up 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d) both, ex-flash 1.2s ease var(--d); border-radius: 6px; }
+@keyframes ex-flash { 0%, 100% { background: transparent; } 30% { background: rgb(255 255 255 / 0.08); } }
+
+/* 3. linha nova no banco */
+.ex-panel .ex-row-new { opacity: 0; }
+.ex-panel.is-active .ex-row-new { animation: ex-row 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 0.35s both, ex-flash 1.6s ease 0.6s; }
+@keyframes ex-row { from { opacity: 0; transform: translate3d(0, -100%, 0); } to { opacity: 1; transform: none; } }
+.ex-panel.is-active .ex-row-old { animation: ex-push 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 0.35s both; }
+@keyframes ex-push { from { transform: translate3d(0, -100%, 0); } to { transform: none; } }
+
+/* 4. WhatsApp */
+.ex-panel .ex-bubble { opacity: 0; }
+.ex-panel.is-active .ex-typing { animation: ex-typing 1.3s ease both; }
+@keyframes ex-typing { 0% { opacity: 0; transform: translateY(6px); } 15%, 80% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+.ex-dot { animation: ex-dot 0.9s ease-in-out infinite; }
+@keyframes ex-dot { 0%, 100% { transform: translateY(0); opacity: 0.5; } 50% { transform: translateY(-3px); opacity: 1; } }
+.ex-panel.is-active .ex-bubble { animation: ex-pop 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) 1.2s both; transform-origin: top left; }
+.ex-panel .ex-ticks { color: rgb(113 113 122); }
+.ex-panel.is-active .ex-ticks { animation: ex-read 0.4s ease 2.4s both; }
+@keyframes ex-read { to { color: #fff; } }
+
+@keyframes ex-up { from { opacity: 0; transform: translate3d(0, 8px, 0); } to { opacity: 1; transform: none; } }
+@keyframes ex-pop { from { opacity: 0; transform: scale(0.85); } to { opacity: 1; transform: none; } }
+.ex-spin { animation: ex-spin 0.8s linear infinite; }
+@keyframes ex-spin { to { transform: rotate(360deg); } }
+.offscreen .ex-dot, .offscreen .ex-spin, .offscreen .ex-caret { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .ex-panel, .ex-rail, .ex-pipe, .ex-packet { transition: none; }
+  .ex-panel *, .ex-panel.is-active * { animation: none !important; opacity: 1 !important; clip-path: none !important; transform: none !important; }
+  .ex-typing { display: none; }
+}
