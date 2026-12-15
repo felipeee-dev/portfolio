@@ -1,3 +1,4 @@
+import { ThemeToggle } from "./ui/theme-toggle";
 import { HorizontalTimeline } from "./ui/timeline";
 import { BackToTop } from "./ui/back-to-top";
 import { Fragment } from "react";
@@ -18,9 +19,9 @@ export function Container({ children, className = "" }: { children: React.ReactN
 export function Aurora({ className = "" }: { className?: string }) {
   return (
     <div aria-hidden className={`pointer-events-none absolute inset-0 -z-10 overflow-hidden ${className}`}>
-      <div className="aurora-blob left-[4%] top-[2%] h-[520px] w-[520px]" style={{ ["--blob" as string]: "rgb(255 255 255 / 0.06)" }} />
-      <div className="aurora-blob right-[2%] top-[18%] h-[620px] w-[620px] [animation-delay:-8s]" style={{ ["--blob" as string]: "rgb(255 255 255 / 0.045)" }} />
-      <div className="aurora-blob left-[34%] top-[40%] h-[460px] w-[460px] [animation-delay:-16s]" style={{ ["--blob" as string]: "rgb(255 255 255 / 0.03)" }} />
+      <div className="aurora-blob left-[4%] top-[2%] h-[520px] w-[520px]" style={{ ["--blob" as string]: "rgb(var(--fg-rgb) / 0.06)" }} />
+      <div className="aurora-blob right-[2%] top-[18%] h-[620px] w-[620px] [animation-delay:-8s]" style={{ ["--blob" as string]: "rgb(var(--fg-rgb) / 0.045)" }} />
+      <div className="aurora-blob left-[34%] top-[40%] h-[460px] w-[460px] [animation-delay:-16s]" style={{ ["--blob" as string]: "rgb(var(--fg-rgb) / 0.03)" }} />
     </div>
   );
 }
@@ -104,6 +105,7 @@ export function Nav({ t, locale }: { t: Content; locale: Locale }) {
           ))}
         </nav>
         <div className="flex items-center gap-3">
+          <ThemeToggle labels={t.themeLabels} className="h-9 w-9 border border-line text-zinc-300 transition-colors hover:text-white" />
           <LangSwitcher locale={locale} />
           <a
             href="#contato"
@@ -167,7 +169,7 @@ export function Hero({ t }: { t: Content }) {
           <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <a
               href="#contato"
-              className="btn-shine group inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-medium text-black shadow-[0_0_30px_-6px_rgba(255,255,255,0.6)] transition-opacity hover:opacity-90"
+              className="btn-shine group inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-medium text-black shadow-[0_0_30px_-6px_rgb(var(--fg-rgb)/0.6)] transition-opacity hover:opacity-90"
             >
               {hero.primaryCta}
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
@@ -291,11 +293,11 @@ export function Story({ t }: { t: Content }) {
 function Medal({ n }: { n: string }) {
   return (
     <svg viewBox="0 0 120 156" className="h-full w-full" aria-hidden>
-      <path d="M38 6h18l10 40H48z" fill="#18181b" stroke="#fff" strokeOpacity="0.25" />
-      <path d="M82 6H64L54 46h18z" fill="#27272a" stroke="#fff" strokeOpacity="0.25" />
-      <circle cx="60" cy="92" r="44" fill="#0b0b0d" stroke="#fff" strokeOpacity="0.5" strokeWidth="1.5" />
-      <circle cx="60" cy="92" r="35" fill="none" stroke="#fff" strokeOpacity="0.18" strokeDasharray="2 4" className="medal-ring" />
-      <path d="M60 64l7.6 15.4 17 2.5-12.3 12 2.9 16.9L60 102.8l-15.2 8 2.9-16.9-12.3-12 17-2.5z" fill="#fff" fillOpacity="0.08" stroke="#fff" strokeOpacity="0.7" strokeWidth="1.2" strokeLinejoin="round" />
+      <path d="M38 6h18l10 40H48z" fill="var(--s2)" stroke="var(--fg)" strokeOpacity="0.25" />
+      <path d="M82 6H64L54 46h18z" fill="var(--s2)" stroke="var(--fg)" strokeOpacity="0.25" />
+      <circle cx="60" cy="92" r="44" fill="var(--s0)" stroke="var(--fg)" strokeOpacity="0.5" strokeWidth="1.5" />
+      <circle cx="60" cy="92" r="35" fill="none" stroke="var(--fg)" strokeOpacity="0.18" strokeDasharray="2 4" className="medal-ring" />
+      <path d="M60 64l7.6 15.4 17 2.5-12.3 12 2.9 16.9L60 102.8l-15.2 8 2.9-16.9-12.3-12 17-2.5z" fill="var(--fg)" fillOpacity="0.08" stroke="var(--fg)" strokeOpacity="0.7" strokeWidth="1.2" strokeLinejoin="round" />
       <text x="60" y="152" textAnchor="middle" className="fill-zinc-500 font-mono text-[10px] tracking-[0.2em]">
         #{n}
       </text>
@@ -311,7 +313,7 @@ export function Awards({ t }: { t: Content }) {
       <Container>
         <SectionHeader eyebrow={a.eyebrow} title={a.title} subtitle={a.subtitle} />
         <div data-reveal style={{ ["--delay" as string]: "150ms" }} className="award-border relative mt-14 rounded-3xl p-px">
-          <div className="relative overflow-hidden rounded-[calc(1.5rem-1px)] bg-[linear-gradient(180deg,#101114,#08080a)]">
+          <div className="relative overflow-hidden rounded-[calc(1.5rem-1px)] bg-[linear-gradient(180deg,var(--s1),var(--s0))]">
             <div aria-hidden className="award-sweep pointer-events-none absolute inset-0" />
             <div className="relative grid items-center gap-10 p-8 sm:p-12 lg:grid-cols-[auto_1fr_auto]">
               <div className="flex items-end gap-4">
@@ -377,7 +379,7 @@ export function Services({ t }: { t: Content }) {
         <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {services.map((s, i) => (
             <article key={s.title} data-reveal style={{ ["--delay" as string]: `${(i % 3) * 90}ms` }} className="card group rounded-2xl p-6">
-              <div className="grid h-10 w-10 place-items-center rounded-lg border border-line bg-white/[0.04] text-accent transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:rotate-[-6deg] group-hover:shadow-[0_0_20px_-4px_rgba(255,255,255,0.7)]">
+              <div className="grid h-10 w-10 place-items-center rounded-lg border border-line bg-white/[0.04] text-accent transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:rotate-[-6deg] group-hover:shadow-[0_0_20px_-4px_rgb(var(--fg-rgb)/0.7)]">
                 <ServiceIcon name={s.icon} className="h-5 w-5" />
               </div>
               <h3 className="mt-5 text-lg font-medium">{s.title}</h3>
@@ -393,8 +395,8 @@ export function Services({ t }: { t: Content }) {
 export function Delivery({ t }: { t: Content }) {
   const d = t.delivery;
   const charts = [
-    { key: "time", data: d.time, values: [94, 58, 40, 18], color: "#a1a1aa", arrow: "↓" },
-    { key: "quality", data: d.quality, values: [42, 64, 78, 94], color: "#ffffff", arrow: "↑" },
+    { key: "time", data: d.time, values: [94, 58, 40, 18], color: "var(--color-zinc-400)", arrow: "↓" },
+    { key: "quality", data: d.quality, values: [42, 64, 78, 94], color: "var(--fg)", arrow: "↑" },
   ];
   return (
     <section id="prazo" className="relative isolate scroll-mt-28 overflow-hidden border-t border-line py-24 sm:py-32">

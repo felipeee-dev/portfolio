@@ -40,7 +40,7 @@ const PORTS_Y = [225, 260, 295];
 const mirrorPath = (d: string) =>
   d.replace(/(-?\d+(?:\.\d+)?) (-?\d+(?:\.\d+)?)/g, (_, x, y) => `${VB_W - Number(x)} ${y}`);
 
-const ACCENT = "#ffffff";
+const ACCENT = "var(--fg)";
 
 // No celular o palco fica em pé: as coordenadas são transpostas (x <-> y),
 // as ferramentas da esquerda vão para cima e as da direita para baixo.
@@ -105,7 +105,7 @@ export function Starfield({ count = 90 }: { count?: number }) {
 
     const draw = () => {
       ctx.clearRect(0, 0, w, h);
-      ctx.fillStyle = "rgb(226, 240, 255)";
+      ctx.fillStyle = `rgb(${getComputedStyle(document.documentElement).getPropertyValue("--fg-rgb").trim() || "255 255 255"})`;
       mouse.x += (mouse.tx - mouse.x) * 0.05;
       mouse.y += (mouse.ty - mouse.y) * 0.05;
       for (let i = 0; i < stars.length; i++) {
@@ -162,7 +162,7 @@ function Circuits({ active, reduced, vertical }: { active: HubNodeId | null; red
 
       {vias.map(([x, y], i) => (
         <g key={i}>
-          <circle cx={x} cy={y} r="4.5" fill="#0b0c10" stroke="#22252f" strokeWidth="1.5" />
+          <circle cx={x} cy={y} r="4.5" fill="var(--s0)" stroke="var(--s2)" strokeWidth="1.5" />
           <circle cx={x} cy={y} r="1.6" fill={ACCENT} fillOpacity="0.55" />
         </g>
       ))}
@@ -173,11 +173,11 @@ function Circuits({ active, reduced, vertical }: { active: HubNodeId | null; red
         const path = vertical ? n.mPath : n.path;
         return (
           <g key={n.id}>
-            <path d={path} fill="none" stroke="#15171e" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
+            <path d={path} fill="none" stroke="var(--s1)" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
             <path
               d={path}
               fill="none"
-              stroke={on ? n.color : "rgba(255,255,255, 0.22)"}
+              stroke={on ? n.color : "rgb(var(--fg-rgb)/0.22)"}
               strokeWidth={on ? 2 : 1.4}
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -196,7 +196,7 @@ function Circuits({ active, reduced, vertical }: { active: HubNodeId | null; red
                 >
                   <animate attributeName="stroke-dashoffset" values="340;0" dur={`${dur}s`} begin={`${n.begin}s`} repeatCount="indefinite" />
                 </path>
-                <circle r={on ? 4 : 2.8} fill="#fff">
+                <circle r={on ? 4 : 2.8} fill="var(--fg)">
                   <animateMotion path={path} dur={`${dur}s`} begin={`${n.begin}s`} repeatCount="indefinite" />
                 </circle>
               </>
@@ -237,23 +237,43 @@ function DatabaseCore({ energized, reduced, vertical }: { energized: boolean; re
       <div
         aria-hidden
         className={`absolute -inset-[60%] rounded-full transition-opacity duration-700 ${energized ? "opacity-100" : "opacity-60"}`}
-        style={{ background: "radial-gradient(closest-side, rgb(255 255 255 / 0.14), transparent)" }}
+        style={{ background: "radial-gradient(closest-side, rgb(var(--fg-rgb) / 0.14), transparent)" }}
       />
       <svg viewBox="0 0 140 160" className="db-core relative h-full w-full overflow-visible" aria-hidden>
         <defs>
           <linearGradient id={`${id}-glass`} x1="0" x2="1">
-            <stop offset="0" stopColor="#0a0a0c" />
-            <stop offset="0.5" stopColor="#17181c" />
-            <stop offset="1" stopColor="#0a0a0c" />
+            <stop offset="0" stopColor="var(--s0)" />
+            <stop offset="0.5" stopColor="var(--s1)" />
+            <stop offset="1" stopColor="var(--s0)" />
           </linearGradient>
           <linearGradient id={`${id}-liquid`} x1="0" x2="0" y1="0" y2="1">
-            <stop offset="0" stopColor="#ffffff" stopOpacity="0.28" />
-            <stop offset="1" stopColor="#ffffff" stopOpacity="0.04" />
+            <stop offset="0" stopColor="var(--fg)" stopOpacity="0.28" />
+            <stop offset="1" stopColor="var(--fg)" stopOpacity="0.04" />
           </linearGradient>
           <linearGradient id={`${id}-shine`} x1="0" x2="1">
-            <stop offset="0" stopColor="#fff" stopOpacity="0" />
-            <stop offset="0.22" stopColor="#fff" stopOpacity="0.14" />
-            <stop offset="0.34" stopColor="#fff" stopOpacity="0" />
+            <stop offset="0" stopColor="var(--fg)" stopOpacity="0" />
+            <stop offset="0.22" stopColor="var(--fg)" stopOpacity="0.14" />
+            <stop offset="0.34" stopColor="var(--fg)" stopOpacity="0" />
+          </linearGradient>
+          {/* metal prateado (tema claro) — ids fixos para o CSS poder referenciar */}
+          <linearGradient id="db-silver-body" x1="0" x2="1">
+            <stop offset="0" stopColor="#71717a" />
+            <stop offset="0.14" stopColor="#c4c4cc" />
+            <stop offset="0.3" stopColor="#fbfbfc" />
+            <stop offset="0.46" stopColor="#d4d4d8" />
+            <stop offset="0.62" stopColor="#a1a1aa" />
+            <stop offset="0.8" stopColor="#e4e4e7" />
+            <stop offset="1" stopColor="#6b6b74" />
+          </linearGradient>
+          <linearGradient id="db-silver-cap" x1="0" x2="1" y1="0" y2="1">
+            <stop offset="0" stopColor="#ffffff" />
+            <stop offset="0.45" stopColor="#d9d9de" />
+            <stop offset="1" stopColor="#9a9aa3" />
+          </linearGradient>
+          <linearGradient id="db-silver-line" x1="0" x2="1" y1="0" y2="1">
+            <stop offset="0" stopColor="#3f3f46" />
+            <stop offset="0.5" stopColor="#8b8b94" />
+            <stop offset="1" stopColor="#27272a" />
           </linearGradient>
           <clipPath id={`${id}-clip`}>
             <path d={body} />
@@ -262,15 +282,16 @@ function DatabaseCore({ energized, reduced, vertical }: { energized: boolean; re
 
         {/* corpo de vidro */}
         <path d={body} fill={`url(#${id}-glass)`} />
+        <path d={body} fill="url(#db-silver-body)" className="db-silver" />
 
         {/* dados que enchem e esvaziam */}
         <g clipPath={`url(#${id}-clip)`}>
           <g>
             <rect x={cx - rx - 2} y="0" width={rx * 2 + 4} height="200" fill={`url(#${id}-liquid)`} />
             {rows.map((y) => (
-              <line key={y} x1={cx - rx} x2={cx + rx} y1={y} y2={y} stroke="#fff" strokeOpacity="0.12" strokeDasharray="2 3" />
+              <line key={y} x1={cx - rx} x2={cx + rx} y1={y} y2={y} stroke="var(--fg)" strokeOpacity="0.12" strokeDasharray="2 3" />
             ))}
-            <ellipse cx={cx} cy="0" rx={rx} ry={ry} fill="#fff" fillOpacity="0.1" stroke="#fff" strokeOpacity="0.85" strokeWidth="1.2" />
+            <ellipse cx={cx} cy="0" rx={rx} ry={ry} fill="var(--fg)" fillOpacity="0.1" stroke="var(--fg)" strokeOpacity="0.85" strokeWidth="1.2" />
             {!reduced && (
               <animateTransform
                 attributeName="transform"
@@ -288,13 +309,13 @@ function DatabaseCore({ energized, reduced, vertical }: { energized: boolean; re
         </g>
 
         {/* contorno energizado: halo fixo + pulsos de luz percorrendo as bordas */}
-        <path d={body} fill="none" stroke="#fff" strokeOpacity={energized ? 0.95 : 0.75} strokeWidth="1.6" className="db-outline" style={{ transition: "stroke-opacity 500ms" }} />
+        <path d={body} fill="none" stroke="var(--fg)" strokeOpacity={energized ? 0.95 : 0.75} strokeWidth="1.6" className="db-outline db-line" style={{ transition: "stroke-opacity 500ms" }} />
         {!reduced && (
           <>
-            <path d={body} fill="none" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" strokeDasharray="22 300" pathLength={322}>
+            <path d={body} fill="none" stroke="var(--fg)" strokeWidth="2.4" strokeLinecap="round" strokeDasharray="22 300" className="db-pulse" pathLength={322}>
               <animate attributeName="stroke-dashoffset" values="322;0" dur="2.6s" repeatCount="indefinite" />
             </path>
-            <path d={body} fill="none" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" strokeDasharray="14 308" pathLength={322}>
+            <path d={body} fill="none" stroke="var(--fg)" strokeWidth="2.4" strokeLinecap="round" strokeDasharray="14 308" className="db-pulse" pathLength={322}>
               <animate attributeName="stroke-dashoffset" values="161;-161" dur="2.6s" repeatCount="indefinite" />
             </path>
           </>
@@ -302,19 +323,19 @@ function DatabaseCore({ energized, reduced, vertical }: { energized: boolean; re
 
         {/* anéis dos discos e laterais */}
         {levels.map((y) => (
-          <path key={y} d={`M ${cx - rx} ${y} A ${rx} ${ry} 0 0 0 ${cx + rx} ${y}`} fill="none" stroke="#fff" strokeOpacity="0.22" strokeWidth="1" />
+          <path key={y} d={`M ${cx - rx} ${y} A ${rx} ${ry} 0 0 0 ${cx + rx} ${y}`} fill="none" stroke="var(--fg)" strokeOpacity="0.22" strokeWidth="1" />
         ))}
-        <path d={`M ${cx - rx} ${bottom} A ${rx} ${ry} 0 0 0 ${cx + rx} ${bottom}`} fill="none" stroke="#fff" strokeOpacity="0.45" strokeWidth="1.2" />
-        <path d={`M ${cx - rx} ${top} V ${bottom} M ${cx + rx} ${top} V ${bottom}`} stroke="#fff" strokeOpacity="0.35" strokeWidth="1" />
+        <path d={`M ${cx - rx} ${bottom} A ${rx} ${ry} 0 0 0 ${cx + rx} ${bottom}`} fill="none" stroke="var(--fg)" strokeOpacity="0.45" strokeWidth="1.2" />
+        <path d={`M ${cx - rx} ${top} V ${bottom} M ${cx + rx} ${top} V ${bottom}`} stroke="var(--fg)" strokeOpacity="0.35" strokeWidth="1" />
 
         {/* tampa */}
-        <ellipse cx={cx} cy={top} rx={rx} ry={ry} fill="#0c0d10" stroke="#fff" strokeOpacity="1" strokeWidth="1.6" />
+        <ellipse cx={cx} cy={top} rx={rx} ry={ry} fill="var(--s0)" stroke="var(--fg)" strokeOpacity="1" strokeWidth="1.6" className="db-cap db-line" />
         {!reduced && (
-          <ellipse cx={cx} cy={top} rx={rx} ry={ry} fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeDasharray="16 140" pathLength={156}>
+          <ellipse cx={cx} cy={top} rx={rx} ry={ry} fill="none" stroke="var(--fg)" strokeWidth="2.6" strokeLinecap="round" strokeDasharray="16 140" pathLength={156} className="db-pulse">
             <animate attributeName="stroke-dashoffset" values="0;-156" dur="1.8s" repeatCount="indefinite" />
           </ellipse>
         )}
-        <ellipse cx={cx} cy={top} rx={rx - 12} ry={ry - 4} fill="none" stroke="#fff" strokeOpacity="0.25" strokeDasharray="3 4">
+        <ellipse cx={cx} cy={top} rx={rx - 12} ry={ry - 4} fill="none" stroke="var(--fg)" strokeOpacity="0.25" strokeDasharray="3 4">
           {!reduced && <animate attributeName="stroke-dashoffset" values="0;-28" dur="3s" repeatCount="indefinite" />}
         </ellipse>
 
@@ -323,7 +344,7 @@ function DatabaseCore({ energized, reduced, vertical }: { energized: boolean; re
 
         {/* luzes de atividade */}
         {levels.concat([bottom - 14]).map((y, i) => (
-          <circle key={y} cx={cx + rx - 10} cy={y - 10} r="1.6" fill="#fff">
+          <circle key={y} cx={cx + rx - 10} cy={y - 10} r="1.6" fill="var(--fg)" className="db-led">
             {!reduced && <animate attributeName="opacity" values="0.9;0.15;0.9" dur={`${1.4 + i * 0.5}s`} repeatCount="indefinite" />}
           </circle>
         ))}
@@ -419,10 +440,10 @@ export function StackHub({ text }: { text: HubText }) {
                     <span
                       aria-hidden
                       className={`absolute inset-0 rounded-full transition-opacity duration-300 ${on ? "opacity-100" : "opacity-0"}`}
-                      style={{ boxShadow: "0 0 22px 3px rgb(255 255 255 / 0.45)" }}
+                      style={{ boxShadow: "0 0 22px 3px rgb(var(--fg-rgb) / 0.45)" }}
                     />
                     <span
-                      className={`relative grid h-full w-full place-items-center rounded-full bg-white shadow-[0_6px_20px_rgba(0,0,0,0.45)] ring-2 transition-all duration-300 ${
+                      className={`relative grid h-full w-full place-items-center rounded-full bg-[#fff] shadow-[0_6px_20px_rgba(0,0,0,0.25)] ring-2 transition-all duration-300 ${
                         on ? "scale-110 ring-[color:var(--node)]" : "ring-white/10"
                       }`}
                     >

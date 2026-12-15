@@ -54,7 +54,7 @@ export function TrendChart({ values, steps, details, color, high, low, title }: 
 
         {/* grade recessiva */}
         {[0, 0.5, 1].map((f) => (
-          <line key={f} x1={PAD.l} x2={W - PAD.r} y1={PAD.t + ih * f} y2={PAD.t + ih * f} stroke="#fff" strokeOpacity={f === 1 ? 0.14 : 0.06} strokeDasharray={f === 1 ? undefined : "3 5"} />
+          <line key={f} x1={PAD.l} x2={W - PAD.r} y1={PAD.t + ih * f} y2={PAD.t + ih * f} stroke="var(--fg)" strokeOpacity={f === 1 ? 0.14 : 0.06} strokeDasharray={f === 1 ? undefined : "3 5"} />
         ))}
         <text x={PAD.l} y={PAD.t - 8} className="fill-zinc-500 font-mono text-[10px] uppercase tracking-[0.15em]">
           {high}
@@ -66,11 +66,11 @@ export function TrendChart({ values, steps, details, color, high, low, title }: 
         <path d={area} fill={`url(#${id}-area)`} className="trend-area" />
         <path d={line} fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" pathLength={1} className="trend-line" />
 
-        {h && <line x1={h.x} x2={h.x} y1={PAD.t} y2={PAD.t + ih} stroke="#fff" strokeOpacity="0.25" strokeDasharray="2 3" />}
+        {h && <line x1={h.x} x2={h.x} y1={PAD.t} y2={PAD.t + ih} stroke="var(--fg)" strokeOpacity="0.25" strokeDasharray="2 3" />}
 
         {pts.map((p, i) => (
           <g key={i} className="trend-dot" style={{ ["--i" as string]: i }}>
-            <circle cx={p.x} cy={p.y} r={hover === i ? 6 : 4} fill={color} stroke="#0a0a0c" strokeWidth="2" style={{ transition: "r 150ms" }} />
+            <circle cx={p.x} cy={p.y} r={hover === i ? 6 : 4} fill={color} stroke="var(--s0)" strokeWidth="2" style={{ transition: "r 150ms" }} />
             <text x={p.x} y={H - 14} textAnchor={i === 0 ? "start" : i === pts.length - 1 ? "end" : "middle"} className="fill-zinc-400 text-[11px]">
               {steps[i]}
             </text>

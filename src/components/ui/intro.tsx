@@ -30,7 +30,7 @@ function pickQuote(quotes: Quote[]): number {
 }
 
 // Depois da última palavra, a frase inteira fica nítida por este tempo.
-const REVEAL_MS = 2500;
+const REVEAL_MS = 1700;
 
 export function Intro({ quotes, skip }: { quotes: Quote[]; skip: string }) {
   const [phase, setPhase] = useState<Phase>("quote");
@@ -78,7 +78,7 @@ export function Intro({ quotes, skip }: { quotes: Quote[]; skip: string }) {
     }
   }, [phase]);
 
-  // Frase completa e nítida por 2,5 s, depois o logo.
+  // Frase completa e nítida por 1,7 s, depois o logo.
   const onQuoteDone = useCallback(() => {
     later(() => {
       setPhase("logo");
@@ -100,7 +100,7 @@ export function Intro({ quotes, skip }: { quotes: Quote[]; skip: string }) {
           loop={false}
           onComplete={onQuoteDone}
           blurAmount={6}
-          borderColor="#ffffff"
+          borderColor="var(--fg)"
           animationDuration={0.12}
           pauseBetweenAnimations={0.08}
           className="intro-focus px-6 text-[2rem] font-semibold leading-tight tracking-tight sm:text-5xl lg:text-6xl"
