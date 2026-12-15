@@ -19,7 +19,8 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "tailwindcss": "^4.3.5",
-    "typescript": "^5"
+    "typescript": "^5",
+    "wrangler": "4.173.1"
   },
   "packageManager": "pnpm@12.29.0",
   "engines": {
