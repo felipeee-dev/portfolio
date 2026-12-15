@@ -100,7 +100,7 @@ export function HorizontalTimeline({ header, steps, finale }: { header: ReactNod
               return (
                 <li key={s.title} data-step className={`timeline-step w-[76vw] max-w-[320px] shrink-0 sm:w-[300px] ${last ? "is-finale" : ""}`}>
                   <div className="flex items-center gap-3">
-                    <span className="timeline-dot relative grid h-12 w-12 shrink-0 place-items-center rounded-full border border-white/15 bg-[#0b0b0e] font-mono text-xs text-zinc-400">
+                    <span className="timeline-dot relative grid h-12 w-12 shrink-0 place-items-center rounded-full border border-white/15 bg-[var(--s0)] font-mono text-xs text-zinc-400">
                       {last ? "★" : String(i + 1).padStart(2, "0")}
                     </span>
                     <span className="h-px flex-1 bg-gradient-to-r from-white/15 to-transparent" aria-hidden />

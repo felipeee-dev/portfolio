@@ -83,7 +83,7 @@ export function Examples({ t }: { t: Content }) {
                     <span
                       className={cn(
                         "relative z-10 grid h-[22px] w-[22px] shrink-0 translate-x-[1px] place-items-center rounded-full border font-mono text-[10px] transition-all duration-500",
-                        on ? "scale-125 border-white bg-white text-black shadow-[0_0_18px_rgba(255,255,255,0.5)]" : done ? "border-white/60 bg-black text-white" : "border-white/20 bg-black text-zinc-500",
+                        on ? "scale-125 border-white bg-white text-black shadow-[0_0_18px_rgb(var(--fg-rgb)/0.5)]" : done ? "border-white/60 bg-black text-white" : "border-white/20 bg-black text-zinc-500",
                       )}
                       style={{ marginLeft: 12 }}
                     >
@@ -136,9 +136,9 @@ export function Examples({ t }: { t: Content }) {
               <div className="relative flex items-center justify-between">
                 <span aria-hidden className="absolute inset-x-4 top-1/2 h-px -translate-y-1/2 bg-white/10" />
                 <span aria-hidden className="ex-pipe absolute left-4 top-1/2 h-px -translate-y-1/2 origin-left bg-white" style={{ width: "calc(100% - 2rem)", transform: `translateY(-50%) scaleX(${step / 3})` }} />
-                <span aria-hidden className="ex-packet absolute top-1/2 h-2 w-2 -translate-y-1/2 rounded-full bg-white shadow-[0_0_12px_3px_rgba(255,255,255,0.6)]" style={{ left: `calc(1rem + (100% - 2rem) * ${step / 3} - 4px)` }} />
+                <span aria-hidden className="ex-packet absolute top-1/2 h-2 w-2 -translate-y-1/2 rounded-full bg-white shadow-[0_0_12px_3px_rgb(var(--fg-rgb)/0.6)]" style={{ left: `calc(1rem + (100% - 2rem) * ${step / 3} - 4px)` }} />
                 {["form", "n8n", "db", "wa"].map((k, i) => (
-                  <span key={k} className={cn("relative z-10 grid h-9 w-9 place-items-center rounded-xl border bg-[#0b0b0e] transition-all duration-500", i <= step ? "border-white/70 text-white" : "border-white/10 text-zinc-600", i === step && "scale-110 shadow-[0_0_20px_rgba(255,255,255,0.25)]")}>
+                  <span key={k} className={cn("relative z-10 grid h-9 w-9 place-items-center rounded-xl border bg-[var(--s0)] transition-all duration-500", i <= step ? "border-white/70 text-white" : "border-white/10 text-zinc-600", i === step && "scale-110 shadow-[0_0_20px_rgb(var(--fg-rgb)/0.25)]")}>
                     <StageIcon k={k} />
                   </span>
                 ))}

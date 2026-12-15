@@ -656,12 +656,12 @@ const about: Record<Locale, { eyebrow: string; title: string; text: string; skil
 // Hub de stacks do hero: nós ligados à foto por circuitos animados.
 // `side` e `slot` definem a posição (3 de cada lado). `color` é a cor do nó.
 export const hubNodes = [
-  { id: "bubble", name: "Bubble.io", logo: "/logos/bubble.svg", color: "#ffffff", side: "left", slot: 0 },
-  { id: "n8n", name: "N8N", logo: "/logos/n8n.svg", color: "#ffffff", side: "left", slot: 1 },
-  { id: "supabase", name: "Supabase", logo: "/logos/supabase.svg", color: "#ffffff", side: "left", slot: 2 },
-  { id: "xano", name: "Xano", logo: "/logos/xano.svg", color: "#ffffff", side: "right", slot: 0 },
-  { id: "claude", name: "Claude Code", logo: "/logos/claude-code.svg", color: "#ffffff", side: "right", slot: 1 },
-  { id: "cursor", name: "Cursor", logo: "/logos/cursor.svg", color: "#ffffff", side: "right", slot: 2 },
+  { id: "bubble", name: "Bubble.io", logo: "/logos/bubble.svg", color: "var(--fg)", side: "left", slot: 0 },
+  { id: "n8n", name: "N8N", logo: "/logos/n8n.svg", color: "var(--fg)", side: "left", slot: 1 },
+  { id: "supabase", name: "Supabase", logo: "/logos/supabase.svg", color: "var(--fg)", side: "left", slot: 2 },
+  { id: "xano", name: "Xano", logo: "/logos/xano.svg", color: "var(--fg)", side: "right", slot: 0 },
+  { id: "claude", name: "Claude Code", logo: "/logos/claude-code.svg", color: "var(--fg)", side: "right", slot: 1 },
+  { id: "cursor", name: "Cursor", logo: "/logos/cursor.svg", color: "var(--fg)", side: "right", slot: 2 },
 ] as const;
 export type HubNodeId = (typeof hubNodes)[number]["id"];
 
@@ -1070,6 +1070,12 @@ const delivery: Record<Locale, Delivery> = {
   },
 };
 
+const themeLabels: Record<Locale, { light: string; dark: string }> = {
+  pt: { light: "Ativar tema claro", dark: "Ativar tema escuro" },
+  en: { light: "Switch to light theme", dark: "Switch to dark theme" },
+  es: { light: "Activar tema claro", dark: "Activar tema oscuro" },
+  fr: { light: "Activer le thème clair", dark: "Activer le thème sombre" },
+};
 const languageLabel: Record<Locale, string> = { pt: "Idioma", en: "Language", es: "Idioma", fr: "Langue" };
 
 // Próximos passos (mapa 3D).
@@ -1420,6 +1426,7 @@ export function getContent(locale: Locale) {
     roadmap: roadmap[locale],
     delivery: delivery[locale],
     languageLabel: languageLabel[locale],
+    themeLabels: themeLabels[locale],
     terminal: terminal[locale],
     story: story[locale],
     awards: awards[locale],

@@ -38,7 +38,7 @@ export function Home({ locale }: { locale: Locale }) {
       <MotionEffects />
       <ScrollProgress />
       <ScrollDirection />
-      <MobileBottomBar locale={locale} languageLabel={t.languageLabel} />
+      <MobileBottomBar locale={locale} languageLabel={t.languageLabel} themeLabels={t.themeLabels} />
     </>
   );
 }

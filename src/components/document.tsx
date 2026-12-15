@@ -1,3 +1,4 @@
+import { themeInitScript } from "@/lib/theme";
 import type { Metadata } from "next";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
@@ -17,7 +18,10 @@ export function buildMetadata(locale: Locale): Metadata {
 
 export function Document({ locale, children }: { locale: Locale; children: React.ReactNode }) {
   return (
-    <html lang={localeMeta[locale].htmlLang} className={`${GeistSans.variable} ${GeistMono.variable}`}>
+    <html lang={localeMeta[locale].htmlLang} className={`${GeistSans.variable} ${GeistMono.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body className="font-sans">{children}</body>
     </html>
   );

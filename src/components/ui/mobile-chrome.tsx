@@ -1,5 +1,6 @@
 "use client";
 
+import { ThemeToggle } from "./theme-toggle";
 // Comportamento do topo e da barra inferior conforme a direção da rolagem.
 // Desktop: o header fica sempre fixo. Celular: ao descer, o header sai e
 // entra a barra inferior de vidro; ao subir, o header volta e a barra sai.
@@ -115,7 +116,7 @@ function LanguageDropdown({ locale, label }: { locale: Locale; label: string }) 
 }
 
 /** Barra inferior de vidro líquido (só celular): redes sociais + idioma. */
-export function MobileBottomBar({ locale, languageLabel }: { locale: Locale; languageLabel: string }) {
+export function MobileBottomBar({ locale, languageLabel, themeLabels }: { locale: Locale; languageLabel: string; themeLabels: { light: string; dark: string } }) {
   const social = [
     { href: `https://wa.me/${profile.whatsapp}`, label: "WhatsApp", icon: <WhatsAppIcon className="h-[18px] w-[18px]" /> },
     { href: profile.linkedin, label: "LinkedIn", icon: <LinkedInIcon className="h-4 w-4" /> },
@@ -140,7 +141,10 @@ export function MobileBottomBar({ locale, languageLabel }: { locale: Locale; lan
             </a>
           ))}
         </div>
-        <LanguageDropdown locale={locale} label={languageLabel} />
+        <div className="flex items-center gap-1">
+          <ThemeToggle labels={themeLabels} className="h-11 w-11 text-zinc-200 active:bg-white/10" />
+          <LanguageDropdown locale={locale} label={languageLabel} />
+        </div>
       </nav>
     </div>
   );

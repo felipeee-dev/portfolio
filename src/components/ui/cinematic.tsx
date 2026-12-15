@@ -157,8 +157,8 @@ export function StackingCards({ items }: { items: { title: string; description: 
           className={reduced ? "mb-4" : "sticky mb-[12vh] last:mb-0 sm:mb-[18vh]"}
           style={reduced ? undefined : { top: `calc(var(--stack-top) + ${i} * var(--stack-step))` }}
         >
-          <article className="card relative origin-top overflow-hidden rounded-3xl !bg-[linear-gradient(180deg,#111216,#0a0a0c)] flex min-h-[260px] flex-col justify-end p-7 sm:min-h-[380px] shadow-[0_-20px_60px_rgba(0,0,0,0.6)] will-change-transform sm:p-12">
-            <div aria-hidden className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-[radial-gradient(closest-side,rgb(56_189_248/0.10),transparent)]" />
+          <article className="card relative origin-top overflow-hidden rounded-3xl !bg-[linear-gradient(180deg,var(--s1),var(--s0))] flex min-h-[260px] flex-col justify-end p-7 sm:min-h-[380px] shadow-[0_-20px_60px_rgba(0,0,0,0.6)] will-change-transform sm:p-12">
+            <div aria-hidden className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-[radial-gradient(closest-side,rgb(var(--fg-rgb)/0.06),transparent)]" />
             <div aria-hidden data-shade className="pointer-events-none absolute inset-0 z-10 bg-black opacity-0" />
             <div className="relative flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
               <div className="max-w-xl">
@@ -244,7 +244,7 @@ export function FluidHover({ children, className = "" }: { children: ReactNode; 
     };
   }, [reduced]);
 
-  const colors = ["rgba(255,255,255,0.35)", "rgba(255,255,255,0.30)", "rgba(255,255,255,0.22)"];
+  const colors = ["rgb(var(--fg-rgb)/0.35)", "rgb(var(--fg-rgb)/0.30)", "rgb(var(--fg-rgb)/0.22)"];
   const sizes = [220, 320, 420];
 
   return (
