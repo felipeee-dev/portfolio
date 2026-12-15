@@ -44,7 +44,7 @@ export function Contact({ t }: { t: Content }) {
   }
 
   return (
-    <section id="contato" className="relative isolate scroll-mt-16 overflow-hidden border-t border-line py-24 sm:py-32">
+    <section id="contato" className="relative isolate scroll-mt-28 overflow-hidden border-t border-line py-24 sm:py-32">
       <Aurora />
       <Container className="relative grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
         <div data-reveal>

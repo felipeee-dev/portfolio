@@ -1058,6 +1058,15 @@ const roadmap: Record<Locale, Roadmap> = {
   },
 };
 
+// Abas de seção (carrossel abaixo do header), na ordem da página.
+export const sectionIds = ["inicio", "sobre-mim", "premios", "manifesto", "sobre", "servicos", "prazo", "projetos", "stack", "processo", "proximos-passos", "contratacao", "contato"] as const;
+const sectionTabs: Record<Locale, string[]> = {
+  pt: ["Início", "Sobre mim", "Prêmios", "Manifesto", "Habilidades", "Serviços", "Prazo", "Projetos", "Stack", "Processo", "Próximos passos", "Contratação", "Contato"],
+  en: ["Home", "About me", "Awards", "Manifesto", "Skills", "Services", "Timing", "Projects", "Stack", "Process", "Next steps", "Hiring", "Contact"],
+  es: ["Inicio", "Sobre mí", "Premios", "Manifiesto", "Habilidades", "Servicios", "Plazo", "Proyectos", "Stack", "Proceso", "Próximos pasos", "Contratación", "Contacto"],
+  fr: ["Accueil", "Qui suis-je", "Prix", "Manifeste", "Compétences", "Services", "Délais", "Projets", "Stack", "Méthode", "Prochaines étapes", "Collaboration", "Contact"],
+};
+
 const navAbout: Record<Locale, string> = { pt: "Sobre", en: "About", es: "Sobre mí", fr: "À propos" };
 
 const dictionaries: Record<Locale, Dict> = { pt, en, es, fr };
@@ -1072,6 +1081,7 @@ export function getContent(locale: Locale) {
     statement: statement[locale],
     hiring: hiring[locale],
     intro: intro[locale],
+    sectionTabs: sectionTabs[locale],
     roadmap: roadmap[locale],
     delivery: delivery[locale],
     languageLabel: languageLabel[locale],
