@@ -1,0 +1,274 @@
+"use client";
+
+// Efeitos de rolagem "cinematográficos": rolagem suave, barra de progresso,
+// parallax do hero, texto que acende com a rolagem, cards de habilidades que
+// se empilham e o brilho fluido do formulário. Todos respeitam
+// prefers-reduced-motion: nesse caso, o conteúdo aparece parado e completo.
+
+import Lenis from "lenis";
+import { useEffect, useRef, type ReactNode } from "react";
+import { usePrefersReducedMotion } from "./use-reduced-motion";
+
+const clamp = (v: number, min = 0, max = 1) => Math.min(max, Math.max(min, v));
+
+/** Executa `fn` a cada frame de rolagem (e no resize), só quando necessário. */
+function useScrollFrame(fn: () => void, enabled: boolean) {
+  const fnRef = useRef(fn);
+  fnRef.current = fn;
+  useEffect(() => {
+    if (!enabled || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let raf = 0;
+    const tick = () => {
+      raf = 0;
+      fnRef.current();
+    };
+    const request = () => {
+      if (!raf) raf = requestAnimationFrame(tick);
+    };
+    request();
+    window.addEventListener("scroll", request, { passive: true });
+    window.addEventListener("resize", request);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", request);
+      window.removeEventListener("resize", request);
+    };
+  }, [enabled]);
+}
+
+/* ------------------------------ Rolagem suave ----------------------------- */
+export function SmoothScroll() {
+  const reduced = usePrefersReducedMotion();
+  useEffect(() => {
+    if (reduced) return;
+    const lenis = new Lenis({ duration: 1.15, anchors: { offset: -64 }, smoothWheel: true });
+    let raf = 0;
+    const loop = (time: number) => {
+      lenis.raf(time);
+      raf = requestAnimationFrame(loop);
+    };
+    raf = requestAnimationFrame(loop);
+    return () => {
+      cancelAnimationFrame(raf);
+      lenis.destroy();
+    };
+  }, [reduced]);
+  return null;
+}
+
+/* --------------------------- Barra de progresso --------------------------- */
+export function ScrollProgress() {
+  const ref = useRef<HTMLDivElement | null>(null);
+  useScrollFrame(() => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    if (ref.current) ref.current.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`;
+  }, true);
+  return (
+    <div
+      ref={ref}
+      aria-hidden
+      className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-[2px] origin-left bg-gradient-to-r from-sky-300 via-sky-400 to-violet-400"
+      style={{ transform: "scaleX(0)" }}
+    />
+  );
+}
+
+/* ------------------------------ Parallax hero ----------------------------- */
+/** Conforme a página rola, o conteúdo sobe mais devagar, encolhe e desfoca. */
+export function ParallaxOut({ children, strength = 1, className = "" }: { children: ReactNode; strength?: number; className?: string }) {
+  const reduced = usePrefersReducedMotion();
+  const ref = useRef<HTMLDivElement | null>(null);
+  useScrollFrame(() => {
+    const el = ref.current;
+    if (!el) return;
+    const p = clamp(window.scrollY / (window.innerHeight * 0.9));
+    el.style.transform = `translate3d(0, ${p * 120 * strength}px, 0) scale(${1 - p * 0.08 * strength})`;
+    el.style.opacity = String(1 - p * 0.9);
+    el.style.filter = `blur(${p * 6 * strength}px)`;
+  }, !reduced);
+  return (
+    <div key={String(reduced)} ref={ref} className={`will-change-transform ${className}`}>
+      {children}
+    </div>
+  );
+}
+
+/* ------------------------- Texto que acende no scroll ---------------------- */
+export function ScrollLitText({ eyebrow, text }: { eyebrow: string; text: string }) {
+  const reduced = usePrefersReducedMotion();
+  const wrap = useRef<HTMLDivElement | null>(null);
+  const words = text.split(" ");
+
+  useScrollFrame(() => {
+    const el = wrap.current;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    const total = r.height - window.innerHeight;
+    const p = clamp(-r.top / (total > 0 ? total : 1));
+    const spans = el.querySelectorAll<HTMLSpanElement>("[data-word]");
+    const lit = p * (spans.length + 2);
+    spans.forEach((s, i) => {
+      const v = clamp(lit - i);
+      s.style.opacity = String(0.14 + v * 0.86);
+      s.style.filter = `blur(${(1 - v) * 3}px)`;
+      s.style.textShadow = v > 0.5 && v < 1 ? "0 0 24px rgba(125,211,252,0.6)" : "none";
+    });
+  }, !reduced);
+
+  useEffect(() => {
+    if (!reduced || !wrap.current) return;
+    wrap.current.querySelectorAll<HTMLElement>("[data-word]").forEach((el) => el.removeAttribute("style"));
+  }, [reduced]);
+
+  return (
+    <div key={String(reduced)} ref={wrap} className={reduced ? "py-28" : "relative h-[220vh]"}>
+      <div className={reduced ? "" : "sticky top-0 flex h-screen items-center"}>
+        <div className="mx-auto w-full max-w-5xl px-5 sm:px-8">
+          <p className="font-mono text-xs uppercase tracking-[0.3em] text-accent">{eyebrow}</p>
+          <p className="mt-8 text-3xl font-semibold leading-[1.15] tracking-tight text-white sm:text-5xl lg:text-6xl">
+            {words.map((w, i) => (
+              <span key={i} data-word className="inline-block transition-[filter] duration-200" style={reduced ? undefined : { opacity: 0.14 }}>
+                {w}
+                {i < words.length - 1 ? " " : ""}
+              </span>
+            ))}
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ---------------------- Cards de habilidades empilhados -------------------- */
+export function StackingCards({ items }: { items: { title: string; description: string }[] }) {
+  const reduced = usePrefersReducedMotion();
+  const wrap = useRef<HTMLDivElement | null>(null);
+  const n = items.length;
+
+  useScrollFrame(() => {
+    const el = wrap.current;
+    if (!el) return;
+    const cards = el.querySelectorAll<HTMLElement>("[data-stack-card]");
+    cards.forEach((card, i) => {
+      const next = cards[i + 1];
+      if (!next) return;
+      // quanto o próximo card já cobriu este (0 a 1)
+      const a = card.getBoundingClientRect();
+      const b = next.getBoundingClientRect();
+      const cover = clamp(1 - (b.top - a.top) / a.height);
+      const depth = n - 1 - i;
+      const inner = card.firstElementChild as HTMLElement | null;
+      if (!inner) return;
+      inner.style.transform = `scale(${1 - cover * 0.04 * Math.min(depth, 3)})`;
+      inner.style.filter = `brightness(${1 - cover * 0.45})`;
+    });
+  }, !reduced);
+
+  return (
+    <div key={String(reduced)} ref={wrap} className="relative">
+      {items.map((s, i) => (
+        <div
+          key={s.title}
+          data-stack-card
+          className={reduced ? "mb-4" : "sticky mb-[18vh] last:mb-0"}
+          style={reduced ? undefined : { top: `calc(110px + ${i * 22}px)` }}
+        >
+          <article className="card relative origin-top overflow-hidden rounded-3xl !bg-[linear-gradient(180deg,#111216,#0a0a0c)] flex min-h-[300px] flex-col justify-end p-8 sm:min-h-[380px] shadow-[0_-20px_60px_rgba(0,0,0,0.6)] will-change-transform sm:p-12">
+            <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-sky-400/10 blur-3xl" />
+            <div className="relative flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
+              <div className="max-w-xl">
+                <span className="font-mono text-sm text-accent">{String(i + 1).padStart(2, "0")} / {String(n).padStart(2, "0")}</span>
+                <h3 className="text-gradient mt-6 text-3xl font-semibold tracking-tight sm:text-5xl">{s.title}</h3>
+                <p className="mt-4 text-base leading-relaxed text-muted sm:text-lg">{s.description}</p>
+              </div>
+              <span aria-hidden className="font-mono text-[96px] font-semibold leading-none text-white/[0.04] sm:text-[160px]">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+            </div>
+          </article>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/* ----------------------------- Brilho fluido ------------------------------ */
+/** Manchas de luz que seguem o cursor com atraso, como um líquido. */
+export function FluidHover({ children, className = "" }: { children: ReactNode; className?: string }) {
+  const reduced = usePrefersReducedMotion();
+  const ref = useRef<HTMLDivElement | null>(null);
+  const blobs = useRef<(HTMLDivElement | null)[]>([]);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || reduced) return;
+    const target = { x: 0, y: 0, on: 0 };
+    const pos = [
+      { x: 0, y: 0, k: 0.12 },
+      { x: 0, y: 0, k: 0.06 },
+      { x: 0, y: 0, k: 0.035 },
+    ];
+    let o = 0;
+    let raf = 0;
+    const loop = () => {
+      o += (target.on - o) * 0.08;
+      pos.forEach((p, i) => {
+        p.x += (target.x - p.x) * p.k;
+        p.y += (target.y - p.y) * p.k;
+        const b = blobs.current[i];
+        if (b) {
+          b.style.transform = `translate3d(${p.x}px, ${p.y}px, 0) translate(-50%, -50%)`;
+          b.style.opacity = String(o * (1 - i * 0.2));
+        }
+      });
+      raf = requestAnimationFrame(loop);
+    };
+    const move = (e: PointerEvent) => {
+      const r = el.getBoundingClientRect();
+      target.x = e.clientX - r.left;
+      target.y = e.clientY - r.top;
+    };
+    const enter = (e: PointerEvent) => {
+      move(e);
+      pos.forEach((p) => {
+        if (o < 0.05) {
+          p.x = target.x;
+          p.y = target.y;
+        }
+      });
+      target.on = 1;
+    };
+    const leave = () => (target.on = 0);
+    el.addEventListener("pointermove", move);
+    el.addEventListener("pointerenter", enter);
+    el.addEventListener("pointerleave", leave);
+    raf = requestAnimationFrame(loop);
+    return () => {
+      cancelAnimationFrame(raf);
+      el.removeEventListener("pointermove", move);
+      el.removeEventListener("pointerenter", enter);
+      el.removeEventListener("pointerleave", leave);
+    };
+  }, [reduced]);
+
+  const colors = ["rgba(125,211,252,0.35)", "rgba(167,139,250,0.30)", "rgba(52,211,153,0.22)"];
+  const sizes = [220, 320, 420];
+
+  return (
+    <div ref={ref} className={`relative isolate overflow-hidden ${className}`}>
+      {!reduced &&
+        colors.map((c, i) => (
+          <div
+            key={i}
+            ref={(node) => {
+              blobs.current[i] = node;
+            }}
+            aria-hidden
+            className="pointer-events-none absolute left-0 top-0 -z-10 rounded-full blur-3xl"
+            style={{ width: sizes[i], height: sizes[i], background: c, opacity: 0 }}
+          />
+        ))}
+      {children}
+    </div>
+  );
+}

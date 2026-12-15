@@ -1,7 +1,8 @@
 import { getContent, type Locale } from "@/content/site";
 import { Contact } from "./contact";
 import { MotionEffects } from "./ui/motion";
-import { About, Footer, Hero, Nav, Process, Projects, Services, Stack, Stats } from "./sections";
+import { About, Footer, Hero, Nav, Process, Projects, Services, Stack, Statement, Stats } from "./sections";
+import { ScrollProgress, SmoothScroll } from "./ui/cinematic";
 
 export function Home({ locale }: { locale: Locale }) {
   const t = getContent(locale);
@@ -11,6 +12,7 @@ export function Home({ locale }: { locale: Locale }) {
       <main>
         <Hero t={t} />
         <Stats t={t} />
+        <Statement t={t} />
         <About t={t} />
         <Services t={t} />
         <Projects t={t} />
@@ -20,6 +22,8 @@ export function Home({ locale }: { locale: Locale }) {
       </main>
       <Footer t={t} />
       <MotionEffects />
+      <SmoothScroll />
+      <ScrollProgress />
     </>
   );
 }

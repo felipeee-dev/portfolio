@@ -1,10 +1,41 @@
+import { Fragment } from "react";
 import { type Content, type Locale, localeMeta, locales, profile, tools } from "@/content/site";
 import { ArrowRight, CheckIcon, LinkedInIcon, ServiceIcon } from "./icons";
 import { CountUp } from "./ui/motion";
 import { StackHub, Starfield } from "./ui/stack-hub";
+import { ParallaxOut, ScrollLitText, StackingCards } from "./ui/cinematic";
 
 export function Container({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return <div className={`mx-auto w-full max-w-6xl px-5 sm:px-8 ${className}`}>{children}</div>;
+}
+
+/** Manchas de luz desfocadas que flutuam devagar (substituem os degradês secos). */
+export function Aurora({ className = "" }: { className?: string }) {
+  return (
+    <div aria-hidden className={`pointer-events-none absolute inset-0 -z-10 ${className}`}>
+      <div className="aurora-blob left-[10%] top-[12%] h-[340px] w-[340px] bg-sky-400/[0.13]" />
+      <div className="aurora-blob right-[8%] top-[25%] h-[420px] w-[420px] bg-violet-500/[0.10] [animation-delay:-6s]" />
+      <div className="aurora-blob left-[38%] top-[45%] h-[300px] w-[300px] bg-emerald-400/[0.07] [animation-delay:-12s]" />
+    </div>
+  );
+}
+
+/** Divide o título em palavras para revelá-las uma a uma. */
+function Words({ text }: { text: string }) {
+  return (
+    <>
+      {text.split(" ").map((w, i, all) => (
+        <Fragment key={i}>
+          <span className="word-mask">
+            <span className="word text-gradient" style={{ ["--i" as string]: i }}>
+              {w}
+            </span>
+          </span>
+          {i < all.length - 1 ? " " : ""}
+        </Fragment>
+      ))}
+    </>
+  );
 }
 
 function SectionHeader({ eyebrow, title, subtitle }: { eyebrow: string; title: string; subtitle?: string }) {
@@ -14,7 +45,9 @@ function SectionHeader({ eyebrow, title, subtitle }: { eyebrow: string; title: s
         <span className="beam-line h-px w-8 bg-accent/30" aria-hidden />
         {eyebrow}
       </p>
-      <h2 className="text-gradient mt-4 text-3xl font-semibold tracking-tight sm:text-5xl">{title}</h2>
+      <h2 className="mt-4 text-3xl font-semibold tracking-tight sm:text-5xl lg:text-6xl">
+        <Words text={title} />
+      </h2>
       {subtitle && <p className="mt-4 text-base leading-relaxed text-muted sm:text-lg">{subtitle}</p>}
     </div>
   );
@@ -123,12 +156,13 @@ function FlowVisual({ flow }: { flow: Content["flow"] }) {
 export function Hero({ t }: { t: Content }) {
   const hero = t.hero;
   return (
-    <section className="relative overflow-hidden">
+    <section className="relative isolate overflow-hidden">
       <Starfield />
       <div className="bg-grid pointer-events-none absolute inset-0" />
-      <div className="glow pointer-events-none absolute inset-x-0 top-0 h-[520px]" />
+      <Aurora />
       <div className="scanline pointer-events-none absolute inset-x-0 top-0 h-40" aria-hidden />
       <Container className="relative pb-12 pt-14 sm:pt-16">
+        <ParallaxOut>
         <div className="mx-auto max-w-5xl text-center" data-reveal>
           <span className="inline-flex items-center gap-2 rounded-full border border-line bg-white/[0.03] px-3 py-1 text-xs text-muted">
             <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-emerald-400" />
@@ -156,8 +190,9 @@ export function Hero({ t }: { t: Content }) {
             </a>
           </div>
         </div>
+        </ParallaxOut>
         <div className="-mx-[10%] mt-10 sm:mx-0 sm:mt-4" data-reveal style={{ ["--delay" as string]: "150ms" }}>
-          <StackHub text={t.hub} photo={profile.photo} name={profile.name} />
+          <StackHub text={t.hub} />
         </div>
       </Container>
     </section>
@@ -195,21 +230,27 @@ export function Stats({ t }: { t: Content }) {
 export function About({ t }: { t: Content }) {
   const a = t.about;
   return (
-    <section id="sobre" className="scroll-mt-16 py-24 sm:py-32">
-      <Container className="grid gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
-        <div>
+    <section id="sobre" className="relative scroll-mt-16 py-24 sm:py-32">
+      <Container>
+        <div className="grid gap-8 lg:grid-cols-[1.2fr_1fr] lg:items-end lg:gap-16">
           <SectionHeader eyebrow={a.eyebrow} title={a.title} />
-          <p className="mt-6 text-base leading-relaxed text-muted sm:text-lg">{a.text}</p>
+          <p data-reveal className="text-base leading-relaxed text-muted sm:text-lg">
+            {a.text}
+          </p>
         </div>
-        <div className="grid gap-4 sm:grid-cols-2">
-          {a.skills.map((s, i) => (
-            <div key={s.title} data-reveal style={{ ["--delay" as string]: `${i * 80}ms` }} className="card rounded-2xl p-6">
-              <h3 className="font-medium">{s.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted">{s.description}</p>
-            </div>
-          ))}
+        <div className="mt-16">
+          <StackingCards items={a.skills} />
         </div>
       </Container>
+    </section>
+  );
+}
+
+export function Statement({ t }: { t: Content }) {
+  return (
+    <section className="relative isolate border-t border-line">
+      <Aurora className="opacity-70" />
+      <ScrollLitText eyebrow={t.statement.eyebrow} text={t.statement.text} />
     </section>
   );
 }
