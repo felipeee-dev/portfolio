@@ -786,11 +786,51 @@ const hiring: Record<Locale, { eyebrow: string; title: string; subtitle: string;
 };
 
 // Intro: frase exibida na animação de entrada.
-const intro: Record<Locale, { quote: string; author: string; skip: string }> = {
-  pt: { quote: "Eu quero colocar uma marca no universo", author: "Steve Jobs", skip: "Pular" },
-  en: { quote: "I want to put a ding in the universe", author: "Steve Jobs", skip: "Skip" },
-  es: { quote: "Quiero dejar una marca en el universo", author: "Steve Jobs", skip: "Saltar" },
-  fr: { quote: "Je veux laisser une marque dans l'univers", author: "Steve Jobs", skip: "Passer" },
+type Quote = { quote: string; author: string };
+// Frases da intro: a cada carregamento uma é sorteada (sem repetir a última).
+export const introQuotes: Record<Locale, Quote[]> = {
+  pt: [
+    { quote: "Eu quero colocar uma marca no universo", author: "Steve Jobs" },
+    { quote: "A melhor maneira de prever o futuro é inventá-lo", author: "Alan Kay" },
+    { quote: "Uma mudança de perspectiva vale 80 pontos de QI", author: "Alan Kay" },
+    { quote: "Construa algo que as pessoas queiram", author: "Paul Graham" },
+    { quote: "Pense!", author: "Thomas J. Watson Sr." },
+    { quote: "Pense diferente", author: "Apple" },
+    { quote: "Se você pode sonhar, pode fazer", author: "Walt Disney" },
+  ],
+  en: [
+    { quote: "I want to put a ding in the universe", author: "Steve Jobs" },
+    { quote: "The best way to predict the future is to invent it", author: "Alan Kay" },
+    { quote: "Point of view is worth 80 IQ points", author: "Alan Kay" },
+    { quote: "Make something people want", author: "Paul Graham" },
+    { quote: "Think!", author: "Thomas J. Watson Sr." },
+    { quote: "Think different", author: "Apple" },
+    { quote: "If you can dream it, you can do it", author: "Walt Disney" },
+  ],
+  es: [
+    { quote: "Quiero dejar una marca en el universo", author: "Steve Jobs" },
+    { quote: "La mejor manera de predecir el futuro es inventarlo", author: "Alan Kay" },
+    { quote: "Un cambio de perspectiva vale 80 puntos de CI", author: "Alan Kay" },
+    { quote: "Construye algo que la gente quiera", author: "Paul Graham" },
+    { quote: "¡Piensa!", author: "Thomas J. Watson Sr." },
+    { quote: "Piensa diferente", author: "Apple" },
+    { quote: "Si puedes soñarlo, puedes hacerlo", author: "Walt Disney" },
+  ],
+  fr: [
+    { quote: "Je veux laisser une marque dans l'univers", author: "Steve Jobs" },
+    { quote: "La meilleure façon de prédire l'avenir, c'est de l'inventer", author: "Alan Kay" },
+    { quote: "Un changement de perspective vaut 80 points de QI", author: "Alan Kay" },
+    { quote: "Construisez quelque chose que les gens veulent", author: "Paul Graham" },
+    { quote: "Pensez !", author: "Thomas J. Watson Sr." },
+    { quote: "Pensez différent", author: "Apple" },
+    { quote: "Si vous pouvez le rêver, vous pouvez le faire", author: "Walt Disney" },
+  ],
+};
+const intro: Record<Locale, { quotes: Quote[]; skip: string }> = {
+  pt: { quotes: introQuotes.pt, skip: "Pular" },
+  en: { quotes: introQuotes.en, skip: "Skip" },
+  es: { quotes: introQuotes.es, skip: "Saltar" },
+  fr: { quotes: introQuotes.fr, skip: "Passer" },
 };
 
 // Sobre mim: história, propósito e como quero ser lembrado.
@@ -1037,6 +1077,7 @@ type Roadmap = {
   eyebrow: string;
   title: string;
   subtitle: string;
+  here: string;
   steps: { tag: string; title: string; description: string; topics?: string[] }[];
 };
 const roadmap: Record<Locale, Roadmap> = {
@@ -1044,6 +1085,7 @@ const roadmap: Record<Locale, Roadmap> = {
     eyebrow: "Próximos passos",
     title: "Para onde estou indo",
     subtitle: "Meu objetivo é me tornar cada vez mais um programador autossuficiente, que domina o que é necessário para construir um produto forte e bem posicionado.",
+    here: "Você está aqui",
     steps: [
       { tag: "Hoje", title: "Full Stack No-Code e Low-Code", description: "Sistemas, apps e automações em produção." },
       { tag: "Passo 01", title: "Engenharia de Software", description: "Formação como engenheiro de software." },
@@ -1055,6 +1097,7 @@ const roadmap: Record<Locale, Roadmap> = {
     eyebrow: "Next steps",
     title: "Where I'm heading",
     subtitle: "My goal is to become an ever more self-sufficient developer, mastering everything it takes to build a strong, well-positioned product.",
+    here: "You are here",
     steps: [
       { tag: "Today", title: "Full Stack No-Code & Low-Code", description: "Systems, apps and automations in production." },
       { tag: "Step 01", title: "Software Engineering", description: "Degree in software engineering." },
@@ -1066,6 +1109,7 @@ const roadmap: Record<Locale, Roadmap> = {
     eyebrow: "Próximos pasos",
     title: "Hacia dónde voy",
     subtitle: "Mi objetivo es ser un programador cada vez más autosuficiente, que domina lo necesario para construir un producto fuerte y bien posicionado.",
+    here: "Estás aquí",
     steps: [
       { tag: "Hoy", title: "Full Stack No-Code y Low-Code", description: "Sistemas, apps y automatizaciones en producción." },
       { tag: "Paso 01", title: "Ingeniería de Software", description: "Formación como ingeniero de software." },
@@ -1077,6 +1121,7 @@ const roadmap: Record<Locale, Roadmap> = {
     eyebrow: "Prochaines étapes",
     title: "Là où je vais",
     subtitle: "Mon objectif : devenir un développeur de plus en plus autonome, qui maîtrise tout ce qu'il faut pour construire un produit solide et bien positionné.",
+    here: "Vous êtes ici",
     steps: [
       { tag: "Aujourd'hui", title: "Full Stack No-Code et Low-Code", description: "Systèmes, apps et automatisations en production." },
       { tag: "Étape 01", title: "Génie logiciel", description: "Diplôme d'ingénieur logiciel." },

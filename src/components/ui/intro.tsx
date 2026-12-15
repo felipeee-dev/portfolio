@@ -12,8 +12,30 @@ import { Focus } from "./fancy-focus";
 
 type Phase = "quote" | "logo" | "exit" | "done";
 
-export function Intro({ quote, author, skip }: { quote: string; author: string; skip: string }) {
+type Quote = { quote: string; author: string };
+const LAST_KEY = "intro:last-quote";
+
+// Sorteia uma frase diferente da última exibida neste navegador.
+function pickQuote(quotes: Quote[]): number {
+  let last = -1;
+  try {
+    last = Number(localStorage.getItem(LAST_KEY) ?? -1);
+  } catch {}
+  let i = Math.floor(Math.random() * quotes.length);
+  if (quotes.length > 1 && i === last) i = (i + 1 + Math.floor(Math.random() * (quotes.length - 1))) % quotes.length;
+  try {
+    localStorage.setItem(LAST_KEY, String(i));
+  } catch {}
+  return i;
+}
+
+// Frases curtas ("Pense!") ficam na tela pelo menos este tempo.
+const MIN_QUOTE_MS = 1400;
+
+export function Intro({ quotes, skip }: { quotes: Quote[]; skip: string }) {
   const [phase, setPhase] = useState<Phase>("quote");
+  const [index, setIndex] = useState<number | null>(null);
+  const startedAt = useRef(0);
   const timers = useRef<number[]>([]);
 
   const later = (fn: () => void, ms: number) => {
@@ -43,6 +65,8 @@ export function Intro({ quote, author, skip }: { quote: string; author: string; 
     if (location.hash || location.search) history.replaceState(null, "", location.pathname);
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
     root.classList.add("intro-lock");
+    setIndex(pickQuote(quotes));
+    startedAt.current = performance.now();
     return () => {
       root.classList.remove("intro-lock");
       timers.current.forEach(clearTimeout);
@@ -57,18 +81,24 @@ export function Intro({ quote, author, skip }: { quote: string; author: string; 
   }, [phase]);
 
   const onQuoteDone = useCallback(() => {
-    setPhase("logo");
-    later(finish, 1400);
+    const wait = Math.max(0, MIN_QUOTE_MS - (performance.now() - startedAt.current));
+    later(() => {
+      setPhase("logo");
+      later(finish, 1400);
+    }, wait);
   }, [finish]);
 
   if (phase === "done") return null;
+  const current = index === null ? null : quotes[index];
 
   return (
     <div className="intro" data-phase={phase} role="presentation">
       <div aria-hidden className="bg-grid pointer-events-none absolute inset-0 opacity-70" />
-      <div className="intro-quote" aria-label={`${quote} - ${author}`}>
+      {current && (
+      <div className="intro-quote" aria-label={`${current.quote} - ${current.author}`}>
         <Focus
-          sentence={quote}
+          key={index}
+          sentence={current.quote}
           loop={false}
           onComplete={onQuoteDone}
           blurAmount={6}
@@ -77,8 +107,9 @@ export function Intro({ quote, author, skip }: { quote: string; author: string; 
           pauseBetweenAnimations={0.15}
           className="intro-focus px-6 text-[2rem] font-semibold leading-tight tracking-tight sm:text-5xl lg:text-6xl"
         />
-        <p className="mt-10 font-mono text-xs uppercase tracking-[0.35em] text-muted sm:text-sm">— {author}</p>
+        <p className="mt-10 font-mono text-xs uppercase tracking-[0.35em] text-muted sm:text-sm">— {current.author}</p>
       </div>
+      )}
 
       <div className="intro-logo" aria-hidden>
         <svg viewBox="0 0 120 120" className="h-24 w-24 sm:h-28 sm:w-28">
