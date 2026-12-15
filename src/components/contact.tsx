@@ -12,13 +12,14 @@ const fieldClass =
 export function Contact({ t }: { t: Content }) {
   const contact = t.contact;
   const f = contact.fields;
-  const [form, setForm] = useState({
+  const empty = {
     name: "",
     company: "",
     service: contact.serviceOptions[0],
     budget: contact.budgetOptions[0],
     message: "",
-  });
+  };
+  const [form, setForm] = useState(empty);
 
   const update =
     (key: keyof typeof form) =>
@@ -41,6 +42,8 @@ export function Contact({ t }: { t: Content }) {
     ].filter((l): l is string => l !== null);
     const text = encodeURIComponent(lines.join("\n"));
     window.open(`https://wa.me/${profile.whatsapp}?text=${text}`, "_blank", "noopener,noreferrer");
+    // a mensagem já foi para o WhatsApp: o formulário volta limpo
+    setForm(empty);
   }
 
   return (
