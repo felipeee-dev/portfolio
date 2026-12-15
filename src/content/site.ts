@@ -21,7 +21,7 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/felipe-silva-522a86220",
   // Foto do hero: coloque o arquivo em public/ (ex.: public/felipe.jpg) e
   // troque null por "/felipe.jpg". Enquanto for null, aparece um espaço reservado.
-  photo: null as string | null,
+  photo: "/felipe.webp" as string | null,
 };
 
 export type ServiceIconName = "system" | "landing" | "portfolio" | "automation" | "app" | "ai";

@@ -117,14 +117,14 @@ function FlowVisual({ flow }: { flow: Content["flow"] }) {
 
 function Photo() {
   return (
-    <div className="relative mx-auto mb-8 h-28 w-28 sm:h-32 sm:w-32">
+    <div className="relative mx-auto mb-8 h-32 w-32 sm:h-40 sm:w-40">
       <div className="absolute -inset-1 rounded-full bg-gradient-to-b from-accent/40 to-transparent blur-md" />
       {profile.photo ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img
           src={profile.photo}
           alt={profile.name}
-          className="relative h-full w-full rounded-full border border-white/15 object-cover"
+          className="relative h-full w-full rounded-full border border-white/15 bg-[radial-gradient(circle_at_50%_35%,#3f3f46,#18181b_70%)] object-cover"
         />
       ) : (
         <div className="relative grid h-full w-full place-items-center rounded-full border border-dashed border-white/20 bg-panel font-mono text-2xl text-muted">
